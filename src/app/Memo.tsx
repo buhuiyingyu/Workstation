@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
 import { Icon } from './Shared'
 import { useWorkspace } from './workspace'
 
@@ -12,17 +14,18 @@ export default function Memo({
   const text = data.drafts[draftKey] || ''
   const quick = draftKey === 'quick'
   return (
-    <div className={quick ? '' : 'detailfoot'}>
+    <div className={quick ? 'grid gap-4' : 'detailfoot grid gap-2'}>
       {!quick && (
         <div className="between">
           <h3>随手记</h3>
-          <button className="light" onClick={() => show('notes')}>
+          <Button variant="ghost" size="sm" onClick={() => show('notes')}>
             <Icon name="history" />
             历史记录
-          </button>
+          </Button>
         </div>
       )}
-      <textarea
+      <Textarea
+        className="max-h-[50dvh]"
         rows={quick ? 6 : 3}
         maxLength={4000}
         aria-label="随手记"
@@ -49,14 +52,13 @@ export default function Memo({
               : '草稿已暂存'
             : 'Ctrl + Enter 保存'}
         </span>
-        <button
-          className="primary"
+        <Button
           disabled={!text.trim()}
           onClick={() => saveNote(draftKey, source)}
         >
           保存笔记
           <Icon name="enter" />
-        </button>
+        </Button>
       </div>
     </div>
   )

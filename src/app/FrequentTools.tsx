@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useState, type SyntheticEvent } from 'react'
 import { tools } from './model'
 import { Icon, Open } from './Shared'
@@ -53,8 +54,9 @@ export default function FrequentTools() {
     <section className="utilities">
       <div className="secHead">
         <h2>常用工具</h2>
-        <button
-          className="light"
+        <Button
+          variant="ghost"
+          size="sm"
           data-do="pins"
           onClick={() => {
             setHint('')
@@ -63,7 +65,7 @@ export default function FrequentTools() {
         >
           <Icon name="tune" />
           自定义
-        </button>
+        </Button>
       </div>
       <div className="toolTray">
         <div
@@ -102,22 +104,26 @@ export default function FrequentTools() {
               ),
           )}
           {!data.tools.length && (
-            <button className="selectKeys soft" onClick={() => show('pins')}>
+            <Button
+              variant="secondary"
+              className="selectKeys"
+              onClick={() => show('pins')}
+            >
               <Icon name="plus" />
               选择常用工具
-            </button>
+            </Button>
           )}
         </div>
         <div className="allTools">
-          <button onClick={() => go('toolbox')}>
+          <Button variant="ghost" size="sm" onClick={() => go('toolbox')}>
             工具箱
             <Icon name="right" />
-          </button>
+          </Button>
           <span />
-          <button onClick={() => go('resource')}>
+          <Button variant="ghost" size="sm" onClick={() => go('resource')}>
             资源库
             <Icon name="right" />
-          </button>
+          </Button>
           <span className="hint enter" key={hint} aria-hidden="true">
             {hint}
           </span>

@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { clock, relativeTime, type Entry } from './model'
 import { useWorkspace } from './workspace'
@@ -93,6 +94,7 @@ export default function Recent() {
         >
           {filters.map((f, i) => (
             <button
+              className="control"
               key={f}
               aria-pressed={filter === i}
               onClick={() => setFilter(i)}
@@ -101,14 +103,15 @@ export default function Recent() {
             </button>
           ))}
         </div>
-        <button
-          className="light"
+        <Button
+          variant="ghost"
+          size="sm"
           data-do="recent"
           onClick={() => show('recent')}
         >
           查看全部
           <Icon name="right" />
-        </button>
+        </Button>
       </div>
       <div
         id="trail"

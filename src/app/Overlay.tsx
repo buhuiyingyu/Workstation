@@ -1,7 +1,17 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { pages } from './content'
 import { builtIn, clock, parseUrl, tools, type Panel } from './model'
-import { Icon, Open, Square } from './Shared'
+import { Icon, Open } from './Shared'
 import { arrowKeys } from './keyboard'
 import Memo from './Memo'
 import { useWorkspace } from './workspace'
@@ -24,6 +34,7 @@ function AddProject() {
   const [error, setError] = useState('')
   return (
     <form
+      className="grid gap-4"
       noValidate
       onSubmit={(e) => {
         e.preventDefault()
@@ -54,28 +65,28 @@ function AddProject() {
         }
       }}
     >
-      <label>
-        项目名称
-        <input
+      <div className="grid gap-2">
+        <Label htmlFor="projectname">项目名称</Label>
+        <Input
           required
           name="name"
           id="projectname"
           maxLength={48}
           placeholder="如 作品集"
         />
-      </label>
-      <label>
-        访问地址
-        <input
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="projecturl">访问地址</Label>
+        <Input
           required
           name="url"
           id="projecturl"
           type="url"
           placeholder="https://"
         />
-      </label>
+      </div>
       {error && <p role="alert">{error}</p>}
-      <button className="primary">添加到项目空间</button>
+      <Button>添加到项目空间</Button>
     </form>
   )
 }
@@ -83,6 +94,7 @@ function Pins() {
   const { data, change, show, notify } = useWorkspace()
   return (
     <form
+      className="grid gap-4"
       onSubmit={(e) => {
         e.preventDefault()
         const ids = new FormData(e.currentTarget).getAll('site').map(String)
@@ -93,19 +105,16 @@ function Pins() {
       }}
     >
       {tools.map((item) => (
-        <label key={item.id}>
-          <span className="flex">
-            <input
-              name="site"
-              type="checkbox"
-              defaultChecked={data.tools.includes(item.id)}
-              value={item.id}
-            />
-            {item.name}
-          </span>
-        </label>
+        <Label key={item.id}>
+          <Checkbox
+            name="site"
+            defaultChecked={data.tools.includes(item.id)}
+            value={item.id}
+          />
+          {item.name}
+        </Label>
       ))}
-      <button className="primary">保存选择</button>
+      <Button>保存选择</Button>
     </form>
   )
 }
@@ -119,7 +128,7 @@ function Search() {
     ...pages
       .filter(([, , title]) => matches(title, '页面'))
       .map(([id, , name]) => (
-        <button key={id} className="row" onClick={() => go(id)}>
+        <button key={id} className="control row" onClick={() => go(id)}>
           <span>
             {name}
             <small>页面</small>
@@ -129,7 +138,11 @@ function Search() {
       )),
     ...(matches('新建随手记', '快捷操作')
       ? [
-          <button key="quick" className="row" onClick={() => show('quick')}>
+          <button
+            key="quick"
+            className="control row"
+            onClick={() => show('quick')}
+          >
             <span>
               新建随手记<small>快捷操作</small>
             </span>
@@ -174,7 +187,7 @@ function Search() {
         } else arrowKeys(e, '#query,.row')
       }}
     >
-      <input
+      <Input
         type="search"
         id="query"
         aria-label="关键词"
@@ -196,6 +209,34 @@ function Search() {
         )}
       </div>
     </div>
+  )
+}
+function ThemePicker() {
+  const { theme, changeTheme } = useWorkspace()
+  const choices = [
+    ['light', 'sun', '浅色'],
+    ['dark', 'moon', '暗黑'],
+    ['system', 'monitor', '跟随系统'],
+  ] as const
+  return (
+    <fieldset className="themePicker">
+      <legend>外观</legend>
+      <div>
+        {choices.map(([value, icon, label]) => (
+          <label key={value}>
+            <input
+              type="radio"
+              name="theme"
+              value={value}
+              checked={theme === value}
+              onChange={(event) => changeTheme(value, event.currentTarget)}
+            />
+            <Icon name={icon} />
+            {label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   )
 }
 function PanelBody({ panel }: { panel: Panel }) {
@@ -225,7 +266,7 @@ function PanelBody({ panel }: { panel: Panel }) {
       return <Pins />
     case 'switcher':
       return pages.map(([id, , title]) => (
-        <button className="row" key={id} onClick={() => go(id)}>
+        <button className="control row" key={id} onClick={() => go(id)}>
           {title}
           <Icon name="right" />
         </button>
@@ -233,8 +274,9 @@ function PanelBody({ panel }: { panel: Panel }) {
     case 'settings':
       return (
         <>
+          <ThemePicker />
           {(['organize', 'pins', 'recent', 'help'] as const).map((key) => (
-            <button className="row" key={key} onClick={() => show(key)}>
+            <button className="control row" key={key} onClick={() => show(key)}>
               {titles[key]}
               <Icon name="right" />
             </button>
@@ -271,20 +313,20 @@ function PanelBody({ panel }: { panel: Panel }) {
               {index < builtIn.length ? (
                 <small>预设链接</small>
               ) : (
-                <button
-                  className="warn"
+                <Button
+                  variant="destructive"
                   onClick={() => show({ removeProject: item.id })}
                 >
                   移除
-                </button>
+                </Button>
               )}
             </div>
           ))}
           <div className="actions">
-            <button className="primary" onClick={() => show('addProject')}>
+            <Button onClick={() => show('addProject')}>
               <Icon name="plus" />
               添加项目
-            </button>
+            </Button>
           </div>
         </>
       )
@@ -324,14 +366,17 @@ function PanelBody({ panel }: { panel: Panel }) {
           )}
           <div className="actions">
             {isSample ? (
-              <button className="soft" onClick={clear}>
+              <Button variant="secondary" onClick={clear}>
                 隐藏示例
-              </button>
+              </Button>
             ) : (
               data.recent.length > 0 && (
-                <button className="warn" onClick={() => show('clearHistory')}>
+                <Button
+                  variant="destructive"
+                  onClick={() => show('clearHistory')}
+                >
                   清空记录
-                </button>
+                </Button>
               )
             )}
           </div>
@@ -342,12 +387,12 @@ function PanelBody({ panel }: { panel: Panel }) {
         <>
           <p>仅清空此浏览器中的访问记录，项目、工具和笔记将保留。</p>
           <div className="actions">
-            <button className="soft" onClick={() => show('recent')}>
+            <Button variant="secondary" onClick={() => show('recent')}>
               取消
-            </button>
-            <button className="warn" onClick={clear}>
+            </Button>
+            <Button variant="destructive" onClick={clear}>
               确认清空
-            </button>
+            </Button>
           </div>
         </>
       )
@@ -374,15 +419,15 @@ function PanelBody({ panel }: { panel: Panel }) {
               : '删除后无法恢复。'}
           </p>
           <div className="actions">
-            <button
-              className="soft"
+            <Button
+              variant="secondary"
               onClick={() => show(project ? 'organize' : null)}
             >
               取消
-            </button>
-            <button className="warn" onClick={remove}>
+            </Button>
+            <Button variant="destructive" onClick={remove}>
               {project ? '确认移除' : '确认删除'}
-            </button>
+            </Button>
           </div>
         </>
       )
@@ -392,7 +437,8 @@ function PanelBody({ panel }: { panel: Panel }) {
 
 export default function Overlay({ panel }: { panel: Panel }) {
   const { show } = useWorkspace()
-  const dialog = useRef<HTMLDialogElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const [trigger] = useState(() => document.activeElement)
   const title =
     typeof panel === 'string'
       ? titles[panel]
@@ -400,46 +446,40 @@ export default function Overlay({ panel }: { panel: Panel }) {
         ? '删除这条笔记？'
         : '移除项目入口？'
   useLayoutEffect(() => {
-    const el = dialog.current!
-    el.showModal()
-    return () => el.close()
-  }, [])
-  useLayoutEffect(() => {
-    const el = dialog.current!
+    const el = panelRef.current
+    if (!el) return
     el.scrollTop = 0
-    el.querySelector<HTMLElement>('#projectname,#quick,#query')?.focus()
-    if (!el.contains(document.activeElement))
-      el.querySelector('button')?.focus()
+    const target =
+      el.querySelector<HTMLElement>('#projectname,#quick,#query') ??
+      el.querySelector('button') ??
+      el
+    target.focus()
   }, [title])
   return (
-    <dialog
-      ref={dialog}
-      id="box"
-      className={panel === 'search' ? 'find' : ''}
-      aria-labelledby="title"
-      onCancel={(e) => {
-        e.preventDefault()
-        show(null)
-      }}
-      onClick={(e) => {
-        if (e.target !== e.currentTarget) return
-        const box = e.currentTarget.getBoundingClientRect()
-        if (
-          e.clientX < box.left ||
-          e.clientX > box.right ||
-          e.clientY < box.top ||
-          e.clientY > box.bottom
-        )
-          show(null)
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) show(null)
       }}
     >
-      <div className="bar">
-        <h3 id="title">{title}</h3>
-        <Square icon="x" label="关闭" onClick={() => show(null)} />
-      </div>
-      <div id="panel" key={title}>
-        <PanelBody panel={panel} />
-      </div>
-    </dialog>
+      <DialogContent
+        aria-describedby={undefined}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          if (
+            document.activeElement === document.body &&
+            trigger instanceof HTMLElement
+          )
+            trigger.focus()
+        }}
+      >
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+        </DialogHeader>
+        <div id="panel" ref={panelRef} key={title} tabIndex={-1}>
+          <PanelBody panel={panel} />
+        </div>
+      </DialogContent>
+    </Dialog>
   )
 }

@@ -1,11 +1,18 @@
-import type { ReactNode } from 'react'
+import { Button } from '@/components/ui/button'
+import type { MouseEventHandler, ReactNode } from 'react'
 import { paths, type IconName } from './icons'
 import type { Entry } from './model'
 import { useWorkspace } from './workspace'
 
 export function Icon({ name }: { name: IconName }) {
   return (
-    <svg className="i" aria-hidden="true" viewBox="0 0 24 24">
+    <svg
+      width="19"
+      height="19"
+      className="i"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+    >
       <path d={paths[name]} />
     </svg>
   )
@@ -18,25 +25,39 @@ export function Square({
 }: {
   label: string
   icon: IconName
-  onClick: () => void
+  onClick: MouseEventHandler<HTMLButtonElement>
   className?: string
 }) {
   return (
-    <button
-      className={'sq ' + className}
+    <Button
+      variant="ghost"
+      size="icon"
+      className={className}
       onClick={onClick}
       title={label}
       aria-label={label}
     >
       <Icon name={icon} />
-    </button>
+    </Button>
+  )
+}
+export function ThemeToggle() {
+  const { isDark, changeTheme } = useWorkspace()
+  return (
+    <Square
+      label={isDark ? '切换到浅色模式' : '切换到暗黑模式'}
+      icon={isDark ? 'sun' : 'moon'}
+      onClick={(event) =>
+        changeTheme(isDark ? 'light' : 'dark', event.currentTarget)
+      }
+    />
   )
 }
 export function Brand() {
   const { show } = useWorkspace()
   return (
     <button
-      className="brand"
+      className="control brand"
       onClick={() => show('switcher')}
       aria-label="Workstation 页面导航"
     >
@@ -64,7 +85,7 @@ export function Open({
   const { record, go, show } = useWorkspace()
   return item.url ? (
     <a
-      className={className}
+      className={`control ${className}`}
       data-hint={hint}
       href={item.url}
       target="_blank"
@@ -78,7 +99,7 @@ export function Open({
     </a>
   ) : (
     <button
-      className={className}
+      className={`control ${className}`}
       data-hint={hint}
       onClick={() => go(item.page, item, reveal)}
     >

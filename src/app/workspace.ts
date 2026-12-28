@@ -11,6 +11,7 @@ import {
   visited,
 } from './model'
 import type { Data, Entry, Page, Panel } from './model'
+import { useTheme } from './theme'
 
 export function useWorkspaceState() {
   const [initial] = useState(load)
@@ -23,6 +24,7 @@ export function useWorkspaceState() {
   const [question, setQuestion] = useState(0)
   const [selected, setSelected] = useState<Partial<Record<Page, string>>>({})
   const [message, setMessage] = useState('')
+  const theme = useTheme(notify)
   const timer = useRef<number>(0)
   const [unsaved, setUnsaved] = useState(false)
   const [filter, setFilter] = useState(0)
@@ -141,6 +143,7 @@ export function useWorkspaceState() {
     }
   }, [panel, focus])
   return {
+    ...theme,
     data,
     change,
     failed: initial.failed,

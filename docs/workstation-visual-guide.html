@@ -1,0 +1,5165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>工作台视觉规范 · 雪山与海 · Workstation</title>
+    <script>
+      document.documentElement.classList.toggle(
+        'dark',
+        matchMedia('(prefers-color-scheme: dark)').matches,
+      )
+    </script>
+    <style id="tokens">
+      :root {
+        --background: oklch(1 0 0);
+        --foreground: oklch(0.145 0 0);
+        --card: oklch(1 0 0);
+        --card-foreground: oklch(0.145 0 0);
+        --popover: oklch(1 0 0);
+        --popover-foreground: oklch(0.145 0 0);
+        --primary: oklch(0.205 0 0);
+        --primary-foreground: oklch(0.985 0 0);
+        --secondary: oklch(0.97 0 0);
+        --secondary-foreground: oklch(0.205 0 0);
+        --muted: oklch(0.97 0 0);
+        --muted-foreground: oklch(0.556 0 0);
+        --accent: oklch(0.97 0 0);
+        --accent-foreground: oklch(0.205 0 0);
+        --destructive: oklch(0.577 0.245 27.325);
+        --border: oklch(0.922 0 0);
+        --input: oklch(0.922 0 0);
+        --ring: oklch(0.708 0 0);
+        --chart-1: oklch(0.646 0.222 41.116);
+        --chart-2: oklch(0.6 0.118 184.704);
+        --chart-3: oklch(0.398 0.07 227.392);
+        --chart-4: oklch(0.828 0.189 84.429);
+        --chart-5: oklch(0.769 0.188 70.08);
+        --radius: 0.625rem;
+        --sidebar: oklch(0.985 0 0);
+        --sidebar-foreground: oklch(0.145 0 0);
+        --sidebar-primary: oklch(0.205 0 0);
+        --sidebar-primary-foreground: oklch(0.985 0 0);
+        --sidebar-accent: oklch(0.97 0 0);
+        --sidebar-accent-foreground: oklch(0.205 0 0);
+        --sidebar-border: oklch(0.922 0 0);
+        --sidebar-ring: oklch(0.708 0 0);
+      }
+
+      .dark {
+        --background: oklch(0.145 0 0);
+        --foreground: oklch(0.985 0 0);
+        --card: oklch(0.205 0 0);
+        --card-foreground: oklch(0.985 0 0);
+        --popover: oklch(0.205 0 0);
+        --popover-foreground: oklch(0.985 0 0);
+        --primary: oklch(0.922 0 0);
+        --primary-foreground: oklch(0.205 0 0);
+        --secondary: oklch(0.269 0 0);
+        --secondary-foreground: oklch(0.985 0 0);
+        --muted: oklch(0.269 0 0);
+        --muted-foreground: oklch(0.708 0 0);
+        --accent: oklch(0.269 0 0);
+        --accent-foreground: oklch(0.985 0 0);
+        --destructive: oklch(0.704 0.191 22.216);
+        --border: oklch(1 0 0 / 10%);
+        --input: oklch(1 0 0 / 15%);
+        --ring: oklch(0.556 0 0);
+        --chart-1: oklch(0.488 0.243 264.376);
+        --chart-2: oklch(0.696 0.17 162.48);
+        --chart-3: oklch(0.769 0.188 70.08);
+        --chart-4: oklch(0.627 0.265 303.9);
+        --chart-5: oklch(0.645 0.246 16.439);
+        --sidebar: oklch(0.205 0 0);
+        --sidebar-foreground: oklch(0.985 0 0);
+        --sidebar-primary: oklch(0.488 0.243 264.376);
+        --sidebar-primary-foreground: oklch(0.985 0 0);
+        --sidebar-accent: oklch(0.269 0 0);
+        --sidebar-accent-foreground: oklch(0.985 0 0);
+        --sidebar-border: oklch(1 0 0 / 10%);
+        --sidebar-ring: oklch(0.556 0 0);
+      }
+
+      :root {
+        /* 雪山与海 · Glacier Blue */
+        color-scheme: light;
+        --workspace-secondary: light-dark(#305573, #c3def3);
+        --hover: light-dark(#4992c814, #8dd0ff18);
+        --float-hover: light-dark(#ffffff99, #92caff1a);
+        --focus: light-dark(#086aab, #8dd0ff);
+        --danger: light-dark(#a83320, #ffab97);
+        --control: light-dark(#ffffffd9, #203e59);
+        --rim: light-dark(#ffffffab, #afdaf520);
+        --panel: light-dark(#ffffff, #203e59);
+        --raised: light-dark(#ffffff, #295171);
+        --selected: light-dark(#b8e3fc, #225781);
+        --ice: light-dark(#ceeafe, #20425f);
+        --sky: light-dark(#b8e3fc, #19527e);
+        --ridge: light-dark(#7eb3e3, #206da0);
+        --lake: light-dark(#4992c8, #8dd0ff);
+        --deep: light-dark(#086aab, #a6ddff);
+        --ink: light-dark(#103653, #ebf7ff);
+        --slate: light-dark(#42627c, #b5d1e6);
+        --line: light-dark(#d7eaf8, #345570);
+        --hairline: light-dark(#1e578624, #b3d7ff26);
+        --paper: light-dark(#ffffff, #203e59);
+        --canvas: light-dark(#f3faff, #10283e);
+        --reading-gradient: linear-gradient(
+          152deg,
+          var(--canvas),
+          light-dark(#e5f6ff, #17334d) 36%,
+          light-dark(#ceeafe, #1b3954) 81%,
+          light-dark(#b8e3fc, #203e59)
+        );
+        --lead-gradient: linear-gradient(
+          125deg,
+          var(--sky),
+          light-dark(#90cdf5, #1d6191) 56%,
+          var(--ridge)
+        );
+        --library-gradient: linear-gradient(
+          130deg,
+          light-dark(#e5f6ff, #203e59),
+          light-dark(#ceeafe, #284c6d) 45%,
+          light-dark(#b8e3fc, #315d85)
+        );
+        --palette-gradient: linear-gradient(
+          120deg,
+          light-dark(#e0efff, #203b57),
+          light-dark(#c6e0ff, #2b4c72)
+        );
+        --key-gradient: linear-gradient(
+          120deg,
+          light-dark(#effcff, #1c3b50),
+          light-dark(#cbf0fc, #21526b)
+        );
+        --tray-gradient: linear-gradient(
+          142deg,
+          light-dark(#e5f5ff, #20425f),
+          light-dark(#d6efff, #1b3954) 62%,
+          light-dark(#c6e8ff, #17334d)
+        );
+        --ease: cubic-bezier(0.2, 0.78, 0.2, 1);
+        --fast: 150ms;
+        --move: 265ms;
+      }
+      :root.dark {
+        color-scheme: dark;
+      }
+    </style>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --width: min(1140px, 88%);
+        --cardsGap: 18px;
+        --edge: 20px;
+        --offset: 96px;
+        --motion: cubic-bezier(0.22, 0.74, 0.2, 1);
+        --wash: light-dark(#eaf6ff, #17334d);
+        --glass: light-dark(#f3fafff2, #10283ef2);
+        --depth:
+          0 12px 48px light-dark(#285c890c, #03091145),
+          0 2px 5px light-dark(#17344f06, #03091145);
+      }
+      html {
+        font:
+          16px/1.55 'Segoe UI Variable',
+          'Segoe UI',
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        scroll-padding-top: var(--offset);
+        scrollbar-color: light-dark(#7eb3e3, #49779a) transparent;
+      }
+      body {
+        margin: 0;
+        background:
+          linear-gradient(
+              165deg,
+              light-dark(#e2f4ff, #10283e),
+              var(--canvas) 67%
+            )
+            no-repeat,
+          var(--canvas);
+        background-size: 100% 960px;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      button,
+      a,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a,
+      summary {
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button,
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 8px;
+        transition:
+          background-color var(--fast),
+          color var(--fast),
+          transform var(--fast);
+      }
+      button:not(:disabled):active {
+        transform: scale(0.976);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 3px;
+      }
+      svg.i {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+        display: block;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      pre {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.35;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(30px, 3vw, 39px);
+        font-weight: 670;
+      }
+      h2 {
+        font-size: 26px;
+        font-weight: 650;
+      }
+      h3 {
+        font-weight: 650;
+        font-size: 17px;
+        letter-spacing: -0.025em;
+      }
+      p {
+        line-height: 1.8;
+        color: var(--workspace-secondary);
+        text-wrap: pretty;
+      }
+      small,
+      .sub,
+      figcaption {
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--slate);
+      }
+      code,
+      pre,
+      .value {
+        font:
+          13px/1.65 Consolas,
+          'SFMono-Regular',
+          monospace;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      ::selection {
+        background: var(--sky);
+        color: var(--ink);
+      }
+      .frame {
+        width: var(--width);
+        margin: auto;
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        backdrop-filter: blur(18px);
+        background: var(--glass);
+        border-bottom: 1px solid var(--hairline);
+      }
+      .top > .frame,
+      .heading,
+      .between,
+      .line {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        justify-content: space-between;
+      }
+      .top > .frame {
+        min-height: 76px;
+      }
+      .brand {
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: -1px;
+        gap: 9px;
+      }
+      .brand b {
+        font:
+          900 italic 31px/1 Arial,
+          sans-serif;
+        color: var(--lake);
+        letter-spacing: -3px;
+        transform: skew(-5deg);
+        padding-right: 3px;
+      }
+      nav {
+        display: flex;
+        gap: clamp(4px, 1vw, 18px);
+        align-self: stretch;
+      }
+      nav a {
+        white-space: nowrap;
+        color: var(--workspace-secondary);
+        position: relative;
+        font-size: 14px;
+        padding: 0 8px;
+        font-weight: 500;
+      }
+      nav a:is(:hover, [aria-current]) {
+        color: var(--deep);
+      }
+      nav a[aria-current] {
+        font-weight: 650;
+      }
+      nav a[aria-current]:after {
+        content: '';
+        height: 3px;
+        border-radius: 4px;
+        position: absolute;
+        bottom: 0;
+        inset-inline: 8px;
+        background: var(--lake);
+      }
+      .segment {
+        display: inline-flex;
+        padding: 4px;
+        gap: 2px;
+        border-radius: 12px;
+        background: light-dark(#d9eeff, #0b2134);
+        vertical-align: middle;
+      }
+      .segment button {
+        min-height: 33px;
+        padding: 5px 12px;
+        font-size: 13px;
+        font-weight: 500;
+        gap: 6px;
+        color: var(--workspace-secondary);
+        white-space: nowrap;
+      }
+      .segment button:hover {
+        background: var(--hover);
+      }
+      .segment .i {
+        width: 16px;
+        height: 16px;
+      }
+      .segment [aria-pressed='true'],
+      .segment [aria-pressed='true']:hover {
+        color: var(--deep);
+        font-weight: 650;
+        background: var(--raised);
+        box-shadow: 0 1px 4px #0d426529;
+      }
+      #appear button {
+        padding-inline: 10px;
+      }
+      section {
+        padding-top: 52px;
+      }
+      section + section {
+        border-top: 1px solid var(--line);
+        margin-top: 54px;
+      }
+      #overview {
+        padding-top: 46px;
+      }
+      #colors {
+        margin-top: 0;
+        border: none;
+      }
+      .heading {
+        align-items: flex-end;
+        margin: 0 0 23px;
+        flex-wrap: wrap;
+      }
+      .heading p {
+        margin-top: 8px;
+        font-size: 14px;
+        max-width: 64ch;
+      }
+      #overview p {
+        font-size: 15px;
+      }
+      .action,
+      .textlink {
+        min-height: 38px;
+        padding: 8px 14px;
+        line-height: 1.4;
+        font-size: 14px;
+        font-weight: 550;
+        color: var(--deep);
+        white-space: nowrap;
+      }
+      .action {
+        background: var(--control);
+        border: 1px solid var(--hairline);
+        border-radius: 10px;
+      }
+      .action:hover,
+      .textlink:hover {
+        background: var(--ice);
+      }
+      .action .i,
+      .textlink .i {
+        width: 16px;
+        height: 16px;
+      }
+      #projectIndex .practice {
+        grid-row: 1/3;
+      }
+      #projectIndex .libraryCard {
+        grid-row: 1/3;
+      }
+      #projectIndex .lead {
+        gap: 0;
+      }
+      #projectIndex .webCard {
+        justify-content: center;
+        border-radius: 17px;
+      }
+      #projectIndex .webCard .coverDesc {
+        white-space: nowrap;
+      }
+      #projectIndex .webCard .coverTitle {
+        letter-spacing: -0.025em;
+      }
+      #projectIndex .lead .readLink {
+        margin-top: 0;
+      }
+      #projectIndex .question {
+        width: 100%;
+      }
+      #another {
+        display: inline-flex;
+        align-items: center;
+      }
+      #projectIndex .coverGo {
+        color: var(--ink);
+      }
+      #projectIndex .lead:active {
+        transform: none;
+      }
+      #projectIndex .webCard .i {
+        transform: rotate(45deg);
+      }
+      #projectIndex .webCard:is(:hover, :focus-visible) .i {
+        transform: rotate(45deg) translate(2px, -2px);
+      }
+      #projectIndex .webCard .coverTitle .i {
+        width: 17px;
+        height: 17px;
+      }
+      #projectIndex .webCard .coverDesc {
+        font-weight: 400;
+      }
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .swatch {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        text-align: left;
+        min-width: 0;
+        background: var(--paper);
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid var(--hairline);
+      }
+      .swatch:hover {
+        border-color: var(--lake);
+      }
+      .swatch .paint {
+        display: flex;
+        min-height: 88px;
+        padding: 13px;
+        align-items: flex-end;
+        justify-content: space-between;
+        color: var(--on);
+        border-bottom: 1px solid var(--line);
+      }
+      .paint .i {
+        width: 16px;
+        height: 16px;
+      }
+      .swatch strong {
+        font-weight: 600;
+        font-size: 15px;
+        padding: 12px 13px 2px;
+      }
+      .swatch .value {
+        padding: 0 13px 13px;
+        color: var(--slate);
+      }
+      .paint .value {
+        color: inherit;
+        padding: 0;
+      }
+      details {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        margin-top: 16px;
+        background: var(--paper);
+      }
+      summary {
+        padding: 15px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 9px;
+        font-weight: 600;
+        font-size: 14px;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary .i {
+        transition: transform 0.18s;
+        margin-left: auto;
+      }
+      details[open] > summary .i {
+        transform: rotate(180deg);
+      }
+      summary small {
+        font-weight: 400;
+      }
+      .detailsBody {
+        padding: 0 18px 16px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        text-align: left;
+        table-layout: fixed;
+      }
+      th,
+      td {
+        padding: 13px 12px;
+        border-bottom: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      th {
+        font-weight: 550;
+        font-size: 13px;
+        background: var(--wash);
+        color: var(--slate);
+      }
+      td {
+        color: var(--workspace-secondary);
+      }
+      td:first-child {
+        color: var(--ink);
+        font-weight: 550;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      td button {
+        gap: 8px;
+        justify-content: flex-start;
+        min-height: 30px;
+        text-align: left;
+      }
+      td button:hover {
+        color: var(--deep);
+        text-decoration: underline;
+      }
+      td i {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        flex: none;
+        border: 1px solid #829bbf40;
+        border-radius: 5px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 24px;
+      }
+      .box {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--paper);
+        padding: 24px;
+        min-width: 0;
+      }
+      .box p {
+        margin: 8px 0 14px;
+        font-size: 14px;
+      }
+      .ratios {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+      }
+      .ratios span {
+        padding: 7px 11px;
+        background: var(--paper);
+        border-radius: 8px;
+        box-shadow: 0 0 0 1px var(--line);
+        font-size: 13px;
+      }
+      .ratios b {
+        font-variant-numeric: tabular-nums;
+        margin-left: 6px;
+      }
+      .ramp {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--line);
+        padding: 18px 0;
+      }
+      .ramp:last-child {
+        border: 0;
+      }
+      .ramp > div {
+        flex: 1;
+        min-width: 230px;
+      }
+      .ramp > div:last-child {
+        flex: 0 1 265px;
+        text-align: right;
+      }
+      .ramp code {
+        display: block;
+        color: var(--slate);
+        font-size: 13px;
+      }
+      .ramp small {
+        font-size: 14px;
+        color: var(--workspace-secondary);
+      }
+      .rule {
+        padding: 16px 20px;
+        background: var(--wash);
+        border-radius: 13px;
+        color: var(--workspace-secondary);
+        font-size: 14px;
+        line-height: 1.85;
+        overflow-wrap: anywhere;
+      }
+      .rule b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .diagram {
+        background: var(--wash);
+        border-radius: 18px;
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        align-items: center;
+        gap: 32px;
+      }
+      .mock {
+        background: var(--paper);
+        border: 1px solid var(--hairline);
+        box-shadow: var(--depth);
+        width: 100%;
+        margin: auto;
+        border-radius: 14px;
+        padding: 17px;
+        display: grid;
+        grid-template-columns: 1.38fr 1.08fr 1fr;
+        gap: 9px;
+        font-size: 13px;
+        max-width: 580px;
+      }
+      .mock span {
+        display: grid;
+        place-items: center;
+        min-height: 46px;
+        text-align: center;
+        color: var(--ink);
+        background: var(--ice);
+        border-radius: 8px;
+      }
+      .mock span:first-child {
+        grid-column: 1/-1;
+        min-height: 30px;
+        background: transparent;
+        color: var(--slate);
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+      }
+      .mock span:nth-child(2) {
+        background: var(--lead-gradient);
+        color: var(--ink);
+        grid-row: 2/4;
+      }
+      .mock span:nth-child(3) {
+        background: var(--library-gradient);
+        color: var(--ink);
+        grid-row: 2/4;
+      }
+      .mock span:nth-child(6) {
+        grid-column: 1/3;
+      }
+      .mock.phone {
+        grid-template-columns: 1fr 1fr;
+        max-width: 260px;
+        padding: 11px;
+        gap: 6px;
+      }
+      .mock.phone span:not(:first-child) {
+        grid-row: auto;
+        grid-column: auto;
+      }
+      .mock.phone span:nth-child(-n + 3):not(:first-child) {
+        min-height: 84px;
+      }
+      .mock.phone span:nth-child(n + 6) {
+        grid-column: 1/-1;
+      }
+      .mock.phone span:nth-child(7) {
+        grid-row: 4;
+      }
+      .mock.phone span:nth-child(6) {
+        grid-row: 5;
+      }
+      #layout h3 {
+        margin-bottom: 10px;
+      }
+      .list {
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--workspace-secondary);
+      }
+      .list li + li {
+        margin-top: 8px;
+      }
+      .list b {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .scale {
+        display: flex;
+        align-items: flex-end;
+        gap: 14px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .scale span {
+        display: grid;
+        gap: 8px;
+        justify-items: center;
+        font-size: 12px;
+        color: var(--slate);
+      }
+      .scale i {
+        background: var(--sky);
+        border: 1px solid var(--hairline);
+        width: 35px;
+        height: var(--n);
+      }
+      .scale.corners i {
+        border-radius: var(--n);
+        width: 48px;
+        height: 48px;
+        background: var(--ice);
+        border-color: var(--lake);
+      }
+      .example {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      .neutral {
+        color: var(--foreground);
+        background: var(--background);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        margin: 14px 0;
+        display: grid;
+        gap: 14px;
+      }
+      .btn,
+      .field {
+        height: 36px;
+        font-size: 14px;
+        line-height: 20px;
+        border-radius: 8px;
+      }
+      .btn {
+        font-weight: 500;
+        padding: 0 16px;
+        background: var(--primary);
+        color: var(--primary-foreground);
+        white-space: nowrap;
+      }
+      .btn:hover:not(:disabled) {
+        opacity: 0.9;
+      }
+      .btn .i {
+        height: 16px;
+        width: 16px;
+      }
+      .btn.secondary {
+        color: var(--secondary-foreground);
+        background: var(--secondary);
+      }
+      .btn.outline,
+      .field {
+        background: light-dark(transparent, oklch(0.269 0 0/0.3));
+        border: 1px solid var(--input);
+        color: inherit;
+        box-shadow: 0 1px 2px #0000000d;
+      }
+      .btn.ghost,
+      .btn.link {
+        background: transparent;
+        color: var(--foreground);
+      }
+      .btn.link:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .btn.ghost:hover,
+      .btn.outline:hover {
+        background: var(--accent);
+        color: var(--accent-foreground);
+      }
+      .btn.destructive {
+        background: light-dark(
+          var(--destructive),
+          oklch(0.704 0.191 22.216/0.6)
+        );
+        color: white;
+      }
+      .btn:focus-visible,
+      .field:focus-visible {
+        box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent);
+        outline: none;
+        border-color: var(--ring);
+      }
+      .neutral .example {
+        margin: 0;
+      }
+      .neutral label {
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .field {
+        padding: 4px 12px;
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+        min-width: 0;
+        font-weight: 400;
+        caret-color: var(--primary);
+      }
+      .field::placeholder {
+        color: var(--muted-foreground);
+      }
+      textarea.field {
+        min-height: 64px;
+        padding-block: 8px;
+        resize: vertical;
+      }
+      .field[aria-invalid='true'] {
+        border-color: var(--destructive);
+      }
+      [type='checkbox'] {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--primary);
+        margin: 0;
+      }
+      .error {
+        font-size: 13px;
+        color: var(--danger);
+      }
+      .toolTray {
+        border-radius: 20px;
+        --unitGap: 11px;
+      }
+      #ground .toolTray {
+        padding: 16px;
+      }
+      #ground .launchTool {
+        min-height: 56px;
+        font-weight: 520;
+      }
+      #ground .launchTool .i {
+        color: var(--lake);
+      }
+      #ground .launchTool .i:last-child {
+        margin-left: auto;
+        width: 14px;
+      }
+      #ground .launchTool:active:after {
+        transform: translateY(2.5px);
+      }
+      #ground .launchTool:active {
+        transform: none;
+      }
+      .icons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+        gap: 10px;
+      }
+      .icons button {
+        min-height: 82px;
+        flex-direction: column;
+        background: var(--wash);
+        border: 1px solid transparent;
+        border-radius: 12px;
+      }
+      .icons button:hover {
+        border-color: var(--lake);
+        color: var(--deep);
+      }
+      .icons code {
+        font-size: 12px;
+        color: var(--slate);
+      }
+      #motion .sample {
+        height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        position: relative;
+        background: var(--wash);
+        border-radius: 14px;
+      }
+      #motion .sample .action {
+        background: var(--paper);
+      }
+      .sample .value {
+        color: var(--workspace-secondary);
+      }
+      dialog {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 24px;
+        color: var(--foreground);
+        background: var(--background);
+        width: min(512px, 100% - 32px);
+        max-height: 90dvh;
+        box-shadow: 0 10px 20px #0002;
+      }
+      dialog::backdrop {
+        background: #0008;
+      }
+      dialog[open] {
+        animation: pop 200ms ease-out;
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.95);
+          opacity: 0;
+        }
+      }
+      dialog h3 {
+        font-size: 18px;
+        margin-bottom: 14px;
+        padding-right: 28px;
+      }
+      dialog p {
+        color: var(--foreground);
+        font-size: 15px;
+        white-space: pre-line;
+      }
+      dialog .close {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        height: 34px;
+        width: 34px;
+      }
+      dialog .close:hover {
+        background: var(--accent);
+      }
+      #toast {
+        position: fixed;
+        z-index: 10;
+        bottom: 32px;
+        max-width: 90vw;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 12px;
+        box-shadow: var(--depth);
+        background: var(--ink);
+        color: var(--paper);
+        padding: 10px 18px;
+        pointer-events: none;
+        font-size: 14px;
+      }
+      #toast:empty,
+      [hidden] {
+        display: none !important;
+      }
+      footer {
+        margin-top: 54px;
+        padding: 26px 0 38px;
+        border-top: 1px solid var(--line);
+      }
+      footer p {
+        font-size: 13px;
+      }
+      @media (max-width: 1100px) {
+        :root {
+          --width: 92%;
+          --cardsGap: 14px;
+        }
+        nav {
+          gap: 1px;
+        }
+        .brand {
+          font-size: 21px;
+        }
+        .top > .frame {
+          gap: 9px;
+        }
+        #appear button {
+          padding-inline: 8px;
+        }
+      }
+      @media (min-width: 761px) and (max-width: 940px) {
+        #overview #projectIndex {
+          grid-template-columns: 1.2fr 1fr 1fr;
+        }
+      }
+      @media (max-width: 955px) {
+        #appear button span {
+          display: none;
+        }
+        #appear button {
+          width: 36px;
+        }
+        .palette {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .pair {
+          gap: 14px;
+        }
+        .box {
+          padding: 18px;
+        }
+        .diagram {
+          gap: 16px;
+          padding: 18px;
+        }
+        .mock {
+          padding: 10px;
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 820px) {
+        .pair,
+        .diagram {
+          grid-template-columns: 1fr;
+        }
+        .top > .frame {
+          flex-wrap: wrap;
+          gap: 0;
+          padding-top: 10px;
+        }
+        .top nav {
+          order: 3;
+          width: 100%;
+          justify-content: space-between;
+          height: 44px;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        .brand {
+          font-size: 20px;
+        }
+        .brand b {
+          font-size: 26px;
+        }
+        nav a {
+          flex: none;
+          padding-inline: 7px;
+          font-size: 13px;
+        }
+        nav a[aria-current]:after {
+          inset-inline: 7px;
+        }
+        :root {
+          --offset: 110px;
+        }
+        #overview {
+          padding-top: 28px;
+        }
+        section {
+          padding-top: 38px;
+        }
+        section + section {
+          margin-top: 38px;
+        }
+        #appear button span {
+          display: inline;
+        }
+        .heading {
+          gap: 14px;
+          margin-bottom: 18px;
+        }
+        #appear button {
+          width: auto;
+        }
+        .ramp > div:last-child {
+          flex: 0 0 auto;
+        }
+      }
+      @media (max-width: 760px) {
+        :root {
+          --width: calc(100% - 40px);
+          --edge: 17px;
+          --cardsGap: 13px;
+        }
+        #overview #projectIndex {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #projectIndex .practice,
+        #projectIndex .libraryCard {
+          grid-row: auto;
+        }
+        #projectIndex .space.webCard {
+          border-radius: var(--edge);
+        }
+        .ramp > div:last-child {
+          text-align: left;
+        }
+        .ramp {
+          align-items: flex-start;
+          gap: 5px;
+        }
+        .ramp > div {
+          flex-basis: 100%;
+        }
+        .field {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 620px) {
+        h2 {
+          font-size: 22px;
+        }
+        #appear button span {
+          display: none;
+        }
+        #appear button {
+          width: 37px;
+        }
+        .ramp > div {
+          min-width: 0;
+        }
+        #overview .action {
+          font-size: 13px;
+        }
+        .heading p,
+        #overview p {
+          font-size: 14px;
+        }
+        .palette {
+          gap: 9px;
+        }
+        .swatch .paint {
+          padding: 10px;
+          min-height: 65px;
+        }
+        .swatch strong {
+          font-size: 13px;
+          padding: 9px 10px 0;
+        }
+        .swatch .value {
+          font-size: 12px;
+          padding: 2px 10px 10px;
+        }
+        .paint .value {
+          padding: 0;
+        }
+        .paint .i {
+          display: none;
+        }
+        summary {
+          font-size: 14px;
+          padding: 12px;
+        }
+        summary small {
+          display: none;
+        }
+        .detailsBody {
+          padding: 0 12px 12px;
+        }
+        table,
+        tbody {
+          display: block;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 7px;
+          padding: 14px 0;
+          border-bottom: 1px solid var(--line);
+        }
+        tr:last-child {
+          border-bottom: 0;
+        }
+        td {
+          display: block;
+          border: none;
+          padding: 0;
+          font-size: 13px;
+        }
+        td:first-child,
+        td:last-child {
+          grid-column: 1/-1;
+        }
+        td:before {
+          content: attr(data-head);
+          font-size: 12px;
+          display: block;
+          color: var(--slate);
+          font-weight: 400;
+        }
+        td:first-child:before {
+          display: none;
+        }
+        td code {
+          font-size: 12px;
+        }
+        td button {
+          gap: 5px;
+          align-items: flex-start;
+        }
+        td i {
+          width: 14px;
+          height: 14px;
+          margin-top: 3px;
+        }
+        .box {
+          padding: 16px;
+        }
+        .neutral {
+          padding: 12px;
+        }
+        .example {
+          gap: 8px;
+        }
+        .scale {
+          gap: 9px;
+        }
+        .scale.corners i {
+          width: 44px;
+          height: 44px;
+        }
+        .icons {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .sample {
+          flex-direction: column;
+          gap: 6px !important;
+        }
+        footer .between {
+          flex-wrap: wrap;
+        }
+        .toolTray #toolset .launchTool {
+          padding-inline: 8px;
+          gap: 6px;
+          font-size: 13px;
+        }
+        .btn {
+          padding-inline: 11px;
+        }
+        .line {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 540px) {
+        :root {
+          --width: calc(100% - 34px);
+          --edge: 15px;
+          --cardsGap: 10px;
+        }
+        #projectIndex .webCard {
+          justify-content: space-between;
+        }
+        #projectIndex .webCard .coverDesc {
+          font-size: 11px;
+        }
+        #projectIndex .webCard .coverTitle .i {
+          width: 14px;
+          height: 14px;
+        }
+      }
+      @media (max-width: 385px) {
+        nav a {
+          padding-inline: 4px;
+        }
+        .palette {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .top nav {
+          gap: 3px;
+        }
+        .brand {
+          font-size: 18px;
+          gap: 6px;
+        }
+        .segment button {
+          padding-inline: 8px;
+        }
+        #ground .toolTray {
+          padding: 10px;
+          --unitGap: 7px;
+        }
+        .toolTray #toolset .launchTool {
+          padding-inline: 6px;
+          font-size: 12px;
+        }
+        .toolTray .launchTool .i:last-child {
+          display: none;
+        }
+      }
+      @media (max-width: 365px) {
+        :root {
+          --width: calc(100% - 26px);
+        }
+        .brand b {
+          font-size: 22px;
+        }
+        #appear button {
+          width: 32px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+          scroll-behavior: auto !important;
+        }
+        button:active,
+        .launchTool:active:after {
+          transform: none !important;
+        }
+      }
+      @media print {
+        html {
+          print-color-adjust: exact;
+        }
+        body {
+          background: var(--canvas);
+        }
+        .top {
+          position: static;
+        }
+        .top nav,
+        .top .segment,
+        .action,
+        .textlink,
+        #toast,
+        footer button {
+          display: none;
+        }
+        .frame {
+          width: 100%;
+        }
+        section {
+          break-inside: auto;
+        }
+        tr,
+        .palette,
+        .box,
+        .ramp,
+        #projectIndex,
+        figure {
+          break-inside: avoid;
+        }
+        h2,
+        h3,
+        summary {
+          break-after: avoid;
+        }
+        section + section {
+          margin-top: 24px;
+        }
+        section {
+          padding-top: 24px;
+        }
+        details {
+          border: none;
+        }
+      }
+
+      #projectIndex {
+        display: grid;
+        grid-template-columns: minmax(0, 1.38fr) minmax(0, 1.08fr) minmax(
+            0,
+            1fr
+          );
+        grid-template-rows: repeat(2, clamp(116px, 13.3vh, 148px));
+        gap: var(--cardsGap);
+        margin: 22px 0 0;
+      }
+      .space {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 8px;
+        overflow: hidden;
+        isolation: isolate;
+        width: 100%;
+        height: 100%;
+        padding: clamp(22px, 2.25vw, 34px);
+        border-radius: var(--edge);
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1px light-dark(#1e65940d, #8ac9ff19);
+        text-align: left;
+      }
+      .space:focus-visible {
+        outline-width: 3px;
+        outline-offset: 4px;
+        border-radius: var(--edge);
+      }
+      .space .coverTitle {
+        font-size: clamp(24px, 2vw, 30px);
+        line-height: 1.32;
+        letter-spacing: -0.04em;
+        font-weight: 650;
+      }
+      .coverDesc {
+        color: light-dark(#406584, #b7d4ee);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .coverGo {
+        position: absolute;
+        right: 25px;
+        top: 25px;
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border: 1px solid #ffffff9e;
+        border-radius: 50%;
+        background: #ffffff71;
+        transition: background 170ms;
+      }
+      .coverGo .i {
+        height: 21px;
+        width: 21px;
+        transition: transform 250ms var(--ease);
+      }
+      .space:is(:hover, :focus-visible) .coverGo {
+        background: white;
+        color: var(--deep);
+      }
+      .space:is(:hover, :focus-visible) .coverGo .i {
+        transform: translateX(2px);
+      }
+      /* Each cover keeps its own color and stationary content. */
+      #projectIndex .space {
+        transition: box-shadow 155ms ease;
+        transform: none;
+      }
+      #projectIndex .space:is(:hover, :focus-visible) {
+        box-shadow: inset 0 0 0 1.5px #2b70a738;
+        color: var(--ink);
+      }
+      #projectIndex .space .coverGo {
+        transition:
+          color 145ms,
+          background-color 145ms;
+      }
+      #projectIndex .space .coverGo .i {
+        transition: transform 155ms var(--ease);
+      }
+      #projectIndex .webCard .coverGo {
+        height: 32px;
+        width: 32px;
+        top: 15px;
+        right: 16px;
+      }
+      #projectIndex .webCard:is(:hover, :focus-visible) .coverGo {
+        background: var(--control);
+      }
+      .practice {
+        position: relative;
+        grid-row: 1/3;
+        min-width: 0;
+        --gutter: clamp(22px, 2.25vw, 34px);
+      }
+      .practice .question {
+        margin-top: clamp(16px, 2.5vh, 30px);
+        max-width: 18.5em;
+        font-size: clamp(17px, 1.39vw, 20px);
+        line-height: 1.62;
+        font-weight: 400;
+        color: inherit;
+        letter-spacing: 0.005em;
+      }
+      #questionTopic {
+        font-size: 14px;
+        font-weight: 400;
+        margin-top: auto;
+      }
+      #another {
+        position: absolute;
+        right: calc(var(--gutter) - 7px);
+        bottom: calc(var(--gutter) - 8px);
+        font-size: 14px;
+        min-height: 38px;
+        padding: 6px 10px;
+        color: light-dark(var(--ink), #fff);
+        gap: 7px;
+        border-radius: 9px;
+      }
+      #another .i {
+        width: 16px;
+        height: 16px;
+      }
+      #another:hover,
+      #another:focus-visible {
+        background: #ffffff20;
+      }
+      #another:focus-visible {
+        outline-color: light-dark(var(--ink), #fff);
+      }
+      #another:active {
+        transform: scale(0.98);
+      }
+      /* Project covers */
+      :root {
+        --snap: cubic-bezier(0.21, 0.82, 0.25, 1);
+        --soft-beat: 300ms var(--snap);
+      }
+      #projectIndex {
+        grid-template-rows: repeat(2, clamp(122px, 14vh, 154px));
+      }
+      #projectIndex .space {
+        transition: box-shadow 0.16s ease;
+        color: var(--ink);
+      }
+      #projectIndex .space:is(:hover, :focus-visible) {
+        box-shadow: inset 0 0 0 1px light-dark(#2167992e, #a0d5ff73);
+      }
+      #projectIndex .space:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 4px;
+      }
+      #projectIndex .coverTitle {
+        font-weight: 650;
+        font-size: clamp(23px, 1.8vw, 29px);
+        line-height: 1.32;
+        letter-spacing: -0.03em;
+      }
+      .practice {
+        --gutter: clamp(23px, 2vw, 31px);
+      }
+      #projectIndex .lead {
+        position: relative;
+        display: flex;
+        justify-content: flex-start;
+        gap: 0;
+        padding: var(--gutter);
+        background: var(--lead-gradient);
+        color: light-dark(var(--ink), #fff);
+      }
+      #projectIndex .lead:is(:hover, :focus-visible) {
+        color: light-dark(var(--ink), #fff);
+        box-shadow: inset 0 0 0 1px light-dark(#0e559b38, #a0d5ff73);
+      }
+      #questionTopic {
+        margin-top: 8px;
+        line-height: 1.4;
+        font-size: 13px;
+        color: inherit;
+        letter-spacing: 0.025em;
+      }
+      .practice .question {
+        font-size: clamp(17px, 1.45vw, 21px);
+        font-weight: 500;
+        line-height: 1.56;
+        letter-spacing: 0.012em;
+        margin-block: auto;
+        text-wrap: balance;
+        max-width: 17em;
+        position: relative;
+        z-index: 1;
+      }
+      .readLink {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 14px;
+        font-weight: 550;
+        line-height: 22px;
+      }
+      .readLink .i {
+        width: 17px;
+        height: 17px;
+        transition: transform 200ms var(--snap);
+      }
+      .lead:is(:hover, :focus-visible) .readLink .i {
+        transform: translateX(5px);
+      }
+      #another {
+        bottom: calc(var(--gutter) - 7px);
+        right: calc(var(--gutter) - 5px);
+        min-height: 35px;
+        font-size: 13px;
+        padding: 6px 10px;
+        gap: 6px;
+        border-radius: 18px;
+      }
+      #another:is(:hover, :focus-visible) {
+        background: #ffffff25;
+      }
+      #another .i {
+        transition: transform 170ms ease;
+      }
+      #another:is(:hover, :focus-visible) .i {
+        transform: rotate(-12deg);
+      }
+      .dialogues {
+        position: absolute;
+        top: 9%;
+        right: 7%;
+        width: 27%;
+        max-width: 127px;
+        aspect-ratio: 1.45;
+        pointer-events: none;
+      }
+      .dialogues span {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 310ms var(--snap);
+      }
+      .askBall {
+        left: 0;
+        top: 6%;
+        width: 68%;
+        height: 68%;
+        border-radius: 44% / 58%;
+        gap: 8%;
+        background: linear-gradient(155deg, #fff 8%, #e7f6ff 57%, #afdbfb);
+        box-shadow:
+          inset 0 2px 2px white,
+          inset 0 -3px 6px #76a8d366,
+          0 7px 12px -4px #07396945;
+        transform: rotate(-8deg);
+      }
+      .askBall:after,
+      .replyBall:after {
+        content: '';
+        position: absolute;
+        bottom: -8%;
+        left: 15%;
+        width: 26%;
+        height: 29%;
+        clip-path: polygon(0 100%, 26% 0, 100% 0, 62% 73%, 36% 92%);
+        background: linear-gradient(150deg, #e0f2ff, #b3d8f1);
+      }
+      .askBall i {
+        width: 10%;
+        aspect-ratio: 1;
+        background: #397fc0;
+        border-radius: 50%;
+        box-shadow:
+          inset 0 1px 2px #17457255,
+          0 1px white;
+      }
+      .replyBall {
+        right: 0;
+        bottom: 6%;
+        width: 62%;
+        height: 63%;
+        background: linear-gradient(135deg, #519be1, #90d2ff);
+        border-radius: 48% / 58%;
+        transform: rotate(10deg);
+        box-shadow:
+          inset 0 2px 2px #ffffffaa,
+          inset 0 -4px 8px #367ab94d,
+          0 6px 12px #15466721;
+      }
+      .replyBall:after {
+        left: auto;
+        right: 15%;
+        transform: scaleX(-1);
+        background: linear-gradient(140deg, #80c7fb, #67b3ee);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .lead:is(:hover, :focus-visible) .askBall {
+          transform: translate(-6%, -5%) rotate(-13deg);
+        }
+        .lead:is(:hover, :focus-visible) .replyBall {
+          transform: translate(6%, 4%) rotate(15deg);
+        }
+        .lead:is(:hover, :focus-visible) .askBall i {
+          animation: answerDot 315ms ease-in-out 1;
+        }
+        .lead:is(:hover, :focus-visible) .askBall i:nth-child(2) {
+          animation-delay: 60ms;
+        }
+        .lead:is(:hover, :focus-visible) .askBall i:nth-child(3) {
+          animation-delay: 120ms;
+        }
+      }
+      @keyframes answerDot {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        46% {
+          transform: translateY(-48%);
+        }
+      }
+      #projectIndex .libraryCard {
+        padding: var(--inset, clamp(23px, 2vw, 31px));
+        background: var(--library-gradient);
+        gap: 8px;
+      }
+      #projectIndex .libraryCard .coverDesc {
+        font-size: 13px;
+        color: light-dark(#244f70, #cce6ff);
+      }
+      #projectIndex .libraryCard .coverGo {
+        width: 33px;
+        height: 33px;
+        top: 10%;
+        right: 8%;
+        background: light-dark(#ffffff90, #bcdeff1f);
+        border: none;
+      }
+      #projectIndex .libraryCard:is(:hover, :focus-visible) .coverGo {
+        background: light-dark(#fff, #406686);
+      }
+      .notices {
+        position: absolute;
+        inset: 45% 10% auto 10%;
+        height: 72%;
+        isolation: isolate;
+      }
+      .leaf {
+        position: absolute;
+        inset: 0;
+        display: block;
+        border-radius: 12px 12px 0 0;
+        transform-origin: 50% 90%;
+        transition: transform 335ms var(--snap);
+        box-shadow: 0 4px 17px #144c7f14;
+      }
+      .leafBlue {
+        background: linear-gradient(
+          130deg,
+          light-dark(#4b90d4, #215084),
+          light-dark(#6eb0ee, #428dd0)
+        );
+        transform: rotate(10deg) translate(0, 1%);
+      }
+      .leafIce {
+        background: linear-gradient(
+          135deg,
+          light-dark(#e6f6ff, #6495bc),
+          light-dark(#ddefff, #527ea6)
+        );
+        transform: rotate(-10deg) translate(-1%, 1%);
+      }
+      .leafFront {
+        background: linear-gradient(
+          160deg,
+          light-dark(#fff, #304e6c) 3%,
+          light-dark(#f2f8ff, #213850) 97%
+        );
+        transform: translateY(4%) rotate(-3deg);
+        padding: 17px 8%;
+        color: var(--ink);
+      }
+      .ribbon {
+        display: block;
+        position: absolute;
+        right: 11%;
+        top: -1px;
+        width: 8%;
+        height: 21%;
+        max-height: 41px;
+        min-height: 26px;
+        border-radius: 1px;
+        background: linear-gradient(94deg, #2c76c5, #4793da);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+        transform-origin: center top;
+        transition: transform var(--soft-beat);
+      }
+      .leafHeading {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: light-dark(#37648a, #c2e5ff);
+        font-size: 12px;
+      }
+      .leafHeading .i {
+        width: 15px;
+        height: 15px;
+      }
+      .leafTitle,
+      .leafText {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        overflow-wrap: anywhere;
+      }
+      .leafTitle {
+        font-size: 15px;
+        line-height: 1.55;
+        font-weight: 600;
+        margin: 10px 0 6px;
+        -webkit-line-clamp: 1;
+        color: var(--ink);
+      }
+      .leafText {
+        font-size: 12px;
+        line-height: 1.7;
+        color: light-dark(#446383, #cbe3f6);
+        -webkit-line-clamp: 2;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .libraryCard:is(:hover, :focus-visible) .leafFront {
+          transform: translateY(-3%) rotate(0deg);
+        }
+        .libraryCard:is(:hover, :focus-visible) .leafIce {
+          transform: rotate(-13deg) translate(-2%, 3%);
+        }
+        .libraryCard:is(:hover, :focus-visible) .leafBlue {
+          transform: rotate(13deg) translate(2%, 3%);
+        }
+        .libraryCard:is(:hover, :focus-visible) .ribbon {
+          transform: scaleY(1.18);
+        }
+      }
+      #projectIndex .webCard {
+        gap: 7px;
+        padding: 18px 39% 18px 23px;
+      }
+      #projectIndex .webCard .coverTitle {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 630;
+        font-size: 22px;
+        white-space: nowrap;
+        letter-spacing: -0.035em;
+        z-index: 1;
+      }
+      #projectIndex .webCard .coverTitle .i {
+        width: 16px;
+        height: 16px;
+        color: light-dark(#386789, #b7d4ee);
+        transition: transform 160ms var(--snap);
+      }
+      #projectIndex .webCard .coverDesc {
+        color: light-dark(#395e82, #b7d4ee);
+        font-size: 13px;
+        line-height: 1.4;
+        z-index: 1;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #projectIndex .webCard:is(:hover, :focus-visible) .coverTitle .i {
+          transform: translate(2px, -2px);
+        }
+      }
+      #projectIndex .lab {
+        background: var(--palette-gradient);
+      }
+      #projectIndex .work {
+        background: var(--key-gradient);
+      }
+      .samples {
+        position: absolute;
+        width: 30%;
+        max-width: 102px;
+        aspect-ratio: 1;
+        right: 4%;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+      .samples > i {
+        position: absolute;
+        height: 86%;
+        width: 36%;
+        left: 32%;
+        bottom: 7%;
+        border-radius: 18% / 8%;
+        background: linear-gradient(160deg, var(--tone), var(--dark) 78%);
+        transform-origin: 50% 78%;
+        transform: rotate(var(--rot));
+        transition: transform 360ms var(--snap);
+        box-shadow:
+          inset 1px 1px 2px #fff9,
+          inset 0 -2px 2px #104a8926,
+          0 3px 7px #13367826;
+      }
+      .samples > i:nth-child(1) {
+        --tone: #5982e6;
+        --dark: #365ebc;
+        --rot: -50deg;
+        --spread: -67deg;
+      }
+      .samples > i:nth-child(2) {
+        --tone: #47b5ee;
+        --dark: #258ed2;
+        --rot: -19deg;
+        --spread: -24deg;
+      }
+      .samples > i:nth-child(3) {
+        --tone: #95e0f3;
+        --dark: #50badd;
+        --rot: 12deg;
+        --spread: 20deg;
+      }
+      .samples > i:nth-child(4) {
+        --tone: light-dark(#ffffff, #d5e9ff);
+        --dark: light-dark(#e4f4ff, #a8c8eb);
+        --rot: 44deg;
+        --spread: 63deg;
+      }
+      .samples > b {
+        position: absolute;
+        bottom: 26%;
+        left: 50%;
+        transform: translate(-50%, 50%);
+        width: 9%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #b3d1ef, #3676b4);
+        box-shadow:
+          inset 0 1px 2px #225b9870,
+          0 1px 1px white;
+      }
+      .keymodel {
+        position: absolute;
+        width: 28%;
+        max-width: 96px;
+        right: 6%;
+        aspect-ratio: 1.15;
+        top: 52%;
+        transform: translateY(-50%);
+        perspective: 300px;
+      }
+      .socket {
+        display: block;
+        position: absolute;
+        inset: 0;
+        transform: rotateX(24deg) rotateZ(-13deg);
+        border-radius: 24%;
+        background: light-dark(#83b5d8, #326486);
+        box-shadow:
+          0 5px 0 light-dark(#77aacc, #163550),
+          0 12px 14px -4px #22537936,
+          inset 0 3px 4px #679dc944;
+      }
+      .keystem {
+        position: absolute;
+        inset: 3% 3% 5%;
+        display: block;
+        border-radius: 22%;
+        background: linear-gradient(
+          105deg,
+          light-dark(#adcfed, #4072a0),
+          light-dark(#ecf7ff, #80aeda) 20%,
+          light-dark(#bcdff8, #5486ad) 88%
+        );
+        transform: translateY(-7%);
+        box-shadow: 0 3px 4px #3066922b;
+        transition: transform 180ms var(--snap);
+      }
+      .keytop {
+        position: absolute;
+        inset: 0 5% 10%;
+        transform: translateY(-7%);
+        background: linear-gradient(
+          150deg,
+          light-dark(#fff, #b9dbfa),
+          light-dark(#e2f1ff, #85b5db)
+        );
+        display: grid;
+        place-items: center;
+        border-radius: 20%;
+        box-shadow:
+          inset 0 2px 3px light-dark(white, #e0f1ff),
+          inset 0 -2px 3px light-dark(#d0e6fc, #6ba1ce);
+        color: light-dark(#2270ad, #11385f);
+        font:
+          650 25px/1 Consolas,
+          monospace;
+        letter-spacing: -2px;
+        text-shadow: 0 1px light-dark(#fff, #ffffff42);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .lab:is(:hover, :focus-visible) .samples > i {
+          transform: rotate(var(--spread));
+        }
+        .work:is(:hover, :focus-visible) .keystem {
+          transform: translateY(2%);
+        }
+        .work:active .keystem {
+          transform: translateY(7%);
+        }
+      }
+      #projectIndex .extra {
+        padding-right: 90px;
+      }
+      #projectIndex .extra .coverTitle {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+      }
+      .initial {
+        position: absolute;
+        right: 20px;
+        font:
+          700 42px/1 'Segoe UI',
+          sans-serif;
+        color: light-dark(#4e86bf, #8bbce7);
+        transition: transform 180ms var(--snap);
+      }
+      .extra:hover .initial {
+        transform: rotate(-5deg);
+      }
+      @media (min-width: 761px) and (max-height: 820px) {
+        #projectIndex {
+          grid-template-rows: repeat(2, 111px);
+        }
+        .practice {
+          --gutter: 23px;
+        }
+        #projectIndex .libraryCard {
+          --inset: 23px;
+        }
+        .practice .question {
+          font-size: 18px;
+        }
+        .notices {
+          top: 46%;
+        }
+        .leafFront {
+          padding-top: 12px;
+        }
+        .leafTitle {
+          margin: 8px 0 4px;
+        }
+        .dialogues {
+          max-width: 105px;
+        }
+      }
+      @media (min-width: 761px) and (max-width: 1100px) {
+        #projectIndex .webCard {
+          padding-left: 18px;
+        }
+        #projectIndex .webCard .coverTitle {
+          font-size: 19px;
+          gap: 5px;
+        }
+        #projectIndex .webCard .coverDesc {
+          font-size: 12px;
+        }
+        .samples {
+          right: 3%;
+          width: 28%;
+        }
+        .keymodel {
+          right: 5%;
+          width: 26%;
+        }
+        .keytop {
+          font-size: 21px;
+        }
+        .practice .question {
+          font-size: 17px;
+        }
+        .notices {
+          inset-inline: 9%;
+        }
+        .leafTitle {
+          font-size: 13px;
+        }
+      }
+      @media (min-width: 761px) and (max-width: 940px) {
+        #projectIndex {
+          grid-template-rows: repeat(2, 114px);
+        }
+        #projectIndex .lead,
+        #projectIndex .libraryCard {
+          --inset: 17px;
+          --gutter: 17px;
+        }
+        #projectIndex .coverTitle {
+          font-size: 21px;
+        }
+        .dialogues {
+          top: 10%;
+          width: 24%;
+        }
+        #questionTopic {
+          font-size: 12px;
+        }
+        #another {
+          right: 9px;
+          font-size: 12px;
+        }
+        .readLink {
+          font-size: 13px;
+        }
+        #projectIndex .webCard .coverTitle {
+          font-size: 17px;
+        }
+        #projectIndex .webCard {
+          padding: 14px 30% 14px 12px;
+        }
+        #projectIndex .webCard .coverDesc {
+          font-size: 11px;
+        }
+        #projectIndex .libraryCard .coverGo {
+          width: 27px;
+          height: 27px;
+          top: 8%;
+        }
+        .samples {
+          right: 4%;
+          top: 38%;
+          width: 26%;
+        }
+        .keymodel {
+          right: 5%;
+          width: 24%;
+        }
+        .leafTitle {
+          margin: 6px 0 4px;
+        }
+      }
+      @media (max-width: 760px) {
+        #projectIndex {
+          grid-template-rows: 216px 102px;
+        }
+        .practice {
+          --gutter: 17px;
+        }
+        #projectIndex .libraryCard {
+          --inset: 17px;
+        }
+        #projectIndex .coverTitle {
+          font-size: 20px;
+        }
+        .practice .question {
+          font-size: 15px;
+        }
+        .dialogues {
+          top: 9%;
+          width: 26%;
+        }
+        .readLink,
+        #another {
+          font-size: 12px;
+        }
+        #questionTopic,
+        #projectIndex .libraryCard .coverDesc {
+          font-size: 12px;
+        }
+        #projectIndex .libraryCard .coverGo {
+          width: 26px;
+          height: 26px;
+          top: 8%;
+          right: 7%;
+        }
+        #projectIndex .webCard {
+          padding-left: 15px;
+        }
+        #projectIndex .webCard .coverTitle {
+          font-size: 18px;
+          gap: 5px;
+        }
+        #projectIndex .webCard .coverDesc {
+          font-size: 12px;
+        }
+        .samples {
+          width: 27%;
+          max-width: 78px;
+        }
+        .keymodel {
+          max-width: 72px;
+        }
+        .keytop {
+          font-size: 21px;
+        }
+        .notices {
+          top: 45%;
+        }
+        .leafFront {
+          padding-top: 12px;
+        }
+        .leafTitle {
+          font-size: 13px;
+          margin-top: 7px;
+        }
+      }
+      @media (max-width: 540px) {
+        #projectIndex {
+          grid-template-rows: 196px 105px;
+        }
+        .practice {
+          --gutter: 14px;
+        }
+        #projectIndex .libraryCard {
+          --inset: 14px;
+        }
+        #projectIndex .coverTitle {
+          font-size: 18px;
+        }
+        .dialogues {
+          width: 27%;
+          top: 8%;
+          right: 7%;
+        }
+        #questionTopic {
+          margin-top: 5px;
+        }
+        #questionTopic span {
+          display: none;
+        }
+        .practice .question {
+          font-size: 13.5px;
+          line-height: 1.54;
+          text-wrap: pretty;
+        }
+        .readLink {
+          font-size: 12px;
+          gap: 3px;
+        }
+        .readLink .i {
+          width: 14px;
+          height: 14px;
+        }
+        #another {
+          right: 7px;
+          gap: 4px;
+          padding-inline: 6px;
+        }
+        #projectIndex .webCard {
+          padding: 15px 12px;
+          justify-content: space-between;
+        }
+        #projectIndex .webCard .coverTitle {
+          font-size: 16px;
+          gap: 4px;
+        }
+        #projectIndex .webCard .coverTitle .i {
+          width: 13px;
+          height: 13px;
+        }
+        #projectIndex .webCard .coverDesc {
+          font-size: 11px;
+        }
+        .samples {
+          top: 47%;
+          width: 28%;
+          right: 5%;
+        }
+        .keymodel {
+          width: 24%;
+          right: 5%;
+          top: 48%;
+        }
+        .keytop {
+          font-size: 14px;
+          letter-spacing: -1px;
+        }
+        .notices {
+          top: 43%;
+          inset-inline: 8%;
+        }
+        .leaf {
+          border-radius: 8px 8px 0 0;
+        }
+        .leafFront {
+          padding: 9px;
+        }
+        .leafHeading {
+          font-size: 10px;
+        }
+        .leafHeading .i {
+          height: 12px;
+          width: 12px;
+        }
+        .leafTitle {
+          font-size: 12px;
+          margin: 6px 0 4px;
+          -webkit-line-clamp: 2;
+          line-height: 1.4;
+        }
+        .leafText {
+          font-size: 11px;
+          line-height: 1.5;
+        }
+        #projectIndex .extra {
+          justify-content: center;
+          padding-right: 44px;
+        }
+        .initial {
+          font-size: 23px;
+          right: 10px;
+        }
+      }
+      @media (max-width: 365px) {
+        .practice {
+          --gutter: 11px;
+        }
+        #projectIndex .libraryCard {
+          --inset: 11px;
+        }
+        #projectIndex .coverTitle {
+          font-size: 16px;
+        }
+        .practice .question {
+          font-size: 13px;
+        }
+        #another {
+          right: 3px;
+          bottom: 4px;
+        }
+        #another .i {
+          display: none;
+        }
+        #projectIndex .webCard .coverTitle {
+          font-size: 15px;
+        }
+        #projectIndex .webCard {
+          padding-inline: 10px;
+        }
+        #projectIndex .webCard .coverDesc {
+          font-size: 10px;
+        }
+        .keymodel,
+        .samples {
+          top: 51%;
+        }
+        #toolset .launchTool {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #projectIndex .readLink .i,
+        #another .i,
+        #another:active,
+        .extra:hover .initial {
+          transform: none;
+        }
+      }
+      #projectIndex .space:not(.lead):is(:hover, :focus-visible) {
+        color: var(--ink);
+      }
+      @media (min-width: 981px) {
+        .samples {
+          right: 6%;
+          width: 28%;
+        }
+      }
+      @media (max-width: 980px) {
+        .samples {
+          right: 6%;
+        }
+      }
+      @media (max-width: 540px) {
+        .samples {
+          right: 6%;
+          width: 26%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .space .coverTitle .i {
+          transform: none !important;
+        }
+      }
+
+      .toolTray {
+        background: var(--tray-gradient);
+        box-shadow:
+          inset 0 1px 1px var(--rim),
+          inset 0 -1px 1px #518abd14;
+        border: 1px solid var(--rim);
+        padding: 16px 16px 9px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      #ground #toolset {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(54px, 1fr);
+        flex: 1;
+        gap: var(--unitGap);
+        margin: 0;
+      }
+      #ground .launchTool {
+        --shade: light-dark(#a8cbe8, #0a1827);
+        display: flex;
+        gap: 11px;
+        position: relative;
+        background: none;
+        border: none;
+        isolation: isolate;
+        min-height: 0;
+        min-width: 0;
+        padding: 8px 14px;
+        margin: 0 0 3px;
+        color: var(--ink);
+        justify-content: flex-start;
+        align-items: center;
+        font-size: 14px;
+        letter-spacing: -0.012em;
+        transform: none;
+        text-align: left;
+        font-weight: 550;
+        border-radius: 13px;
+        transition: color 0.14s;
+      }
+      #ground .launchTool::before,
+      #ground .launchTool::after {
+        position: absolute;
+        content: '';
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+      }
+      #ground .launchTool::before {
+        z-index: -2;
+        transform: translateY(3px);
+        background: var(--shade);
+        box-shadow: 0 3px 6px -2px #275c8626;
+      }
+      #ground .launchTool::after {
+        z-index: -1;
+        background: linear-gradient(
+          164deg,
+          light-dark(#fff, #2e4865),
+          light-dark(#eef7ff, #253d55)
+        );
+        box-shadow:
+          inset 1px 1px var(--rim),
+          inset -1px -1px light-dark(#cde3f4, #1b3149);
+        transition:
+          transform 140ms var(--motion),
+          background-color 0.12s,
+          box-shadow 0.14s;
+      }
+      #ground .launchTool:is(:hover, :focus-visible) {
+        color: var(--deep);
+      }
+      #ground .launchTool:is(:hover, :focus-visible):after {
+        background: light-dark(#fff, #365678);
+        box-shadow:
+          inset 0 0 0 1px var(--rim),
+          0 1px 9px #3d87c52b;
+      }
+      #ground .launchTool:focus-visible {
+        outline-offset: 3px;
+      }
+
+      @property --theme-extent {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+      }
+      /* Keep local hover fades from competing with the palette change. */
+      :root:active-view-transition * {
+        transition: none !important;
+      }
+      ::view-transition,
+      ::view-transition-group(theme-snapshot) {
+        pointer-events: none;
+      }
+      ::view-transition-group(theme-snapshot),
+      ::view-transition-old(theme-snapshot) {
+        animation: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        ::view-transition-old(theme-snapshot) {
+          /* Isolate the mask to avoid a one-pixel seam at the viewport edges. */
+          will-change: transform;
+          transform: translateZ(0);
+          mask-image: radial-gradient(
+            circle at var(--theme-origin),
+            transparent calc(var(--theme-extent) - 12px),
+            black var(--theme-extent)
+          );
+          animation: themeReveal 420ms cubic-bezier(0.3, 0.05, 0.24, 1) both;
+        }
+      }
+      @keyframes themeReveal {
+        to {
+          --theme-extent: calc(var(--theme-radius) + 12px);
+        }
+      }
+
+      #filter {
+        display: inline-grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: min(100%, 220px);
+        position: relative;
+        isolation: isolate;
+        gap: 0;
+        background: var(--ice);
+      }
+      #filter::before {
+        content: '';
+        position: absolute;
+        inset: 4px auto 4px 4px;
+        width: calc((100% - 8px) / 4);
+        border-radius: 9px;
+        background: var(--raised);
+        box-shadow:
+          0 1px 4px #235b8d1b,
+          0 1px 1px #235b8d09;
+        transform: translateX(calc(var(--position, 0) * 100%));
+        transition: transform 230ms var(--motion);
+        z-index: -1;
+      }
+      #filter button {
+        min-height: 28px;
+        padding: 3px;
+        box-shadow: none;
+        background: none;
+      }
+      #recent {
+        margin-top: 12px;
+      }
+      #recent a {
+        width: 100%;
+        gap: 12px;
+        justify-content: flex-start;
+        min-height: 48px;
+        padding: 8px;
+        font-size: 14px;
+        text-align: left;
+      }
+      #recent a span {
+        flex: 1;
+      }
+      #recent a:hover {
+        background: var(--ice);
+      }
+      #recent p {
+        margin: 12px 0 0;
+        padding: 8px;
+      }
+      #projectIndex .practice .lead,
+      #projectIndex .libraryCard {
+        text-align: left;
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+      #projectIndex .space {
+        padding-block: var(--gutter, var(--inset, clamp(23px, 2vw, 31px)));
+      }
+      #projectIndex .webCard {
+        padding-block: 15px;
+      }
+      #projectIndex .leafFront {
+        font-weight: 400;
+      }
+      #another .i {
+        width: 16px;
+        height: 16px;
+      }
+      #projectIndex .webCard .i {
+        transform: rotate(45deg);
+      }
+      #projectIndex .lead .readLink .i {
+        width: 17px;
+        height: 17px;
+      }
+      #projectIndex .webCard .coverTitle {
+        max-width: none;
+      }
+      .sample .action .i {
+        width: 19px;
+        height: 19px;
+      }
+      @media (max-width: 940px) and (min-width: 761px) {
+        #projectIndex .webCard .coverTitle {
+          font-size: 17px;
+        }
+      }
+      @media (max-width: 760px) {
+        #projectIndex .practice {
+          --gutter: 17px;
+        }
+      }
+      @media (max-width: 540px) {
+        #projectIndex .practice {
+          --gutter: 14px;
+        }
+        #projectIndex .webCard {
+          padding: 15px 12px;
+        }
+        #projectIndex .space.webCard .coverTitle {
+          font-size: 16px;
+        }
+        #projectIndex .webCard .coverDesc {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 365px) {
+        #projectIndex .practice {
+          --gutter: 11px;
+        }
+        #projectIndex .webCard {
+          padding-inline: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="frame">
+        <a class="brand" href="#overview"><b>W</b>Workstation</a>
+        <nav aria-label="规范目录">
+          <a href="#overview">总览</a><a href="#colors">色彩</a
+          ><a href="#type">排版</a><a href="#layout">布局</a
+          ><a href="#components">组件</a><a href="#icons">图标</a
+          ><a href="#motion">动效</a>
+        </nav>
+        <div class="segment" id="appear" role="group" aria-label="预览外观">
+          <button data-theme="light" aria-label="浅色" title="浅色">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+              /></svg
+            ><span>浅色</span></button
+          ><button data-theme="dark" aria-label="暗黑" title="暗黑">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3.2a9.1 9.1 0 1 0 11 11Z"
+              /></svg
+            ><span>暗黑</span></button
+          ><button data-theme="system" aria-label="跟随系统" title="跟随系统">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM12 18v3m-4 0h8"
+              /></svg
+            ><span>跟随系统</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="frame">
+      <section id="overview">
+        <div class="heading">
+          <div>
+            <h1>工作台视觉规范</h1>
+            <p>
+              通过项目卡片、阅读界面与基础控件，对照两套主题的配色、尺寸和交互。
+            </p>
+          </div>
+          <button class="action" id="export">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16" /></svg
+            >导出 CSS 变量
+          </button>
+        </div>
+        <div id="projectIndex">
+          <div class="practice">
+            <button class="space lead" id="answer">
+              <span class="coverTitle">面试笔记</span
+              ><span class="dialogues" aria-hidden="true"
+                ><span class="replyBall"></span
+                ><span class="askBall"><i></i><i></i><i></i></span
+              ></span>
+              <span id="questionTopic"><span>产品经理 · </span>需求分析</span
+              ><span class="question" aria-live="polite"
+                >如何判断一个用户需求，是否值得投入研发资源？</span
+              ><span class="readLink"
+                >查看思路<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 12h17m-6-6 6 6-6 6" /></svg
+              ></span>
+            </button>
+            <button id="another">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"
+                /></svg
+              >换一题
+            </button>
+          </div>
+          <button class="space libraryCard" id="article">
+            <span class="coverTitle">知识库</span
+            ><span class="coverGo"
+              ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12h17m-6-6 6 6-6 6" /></svg></span
+            ><span class="coverDesc">随手记与文档</span>
+            <span class="notices"
+              ><span class="leaf leafBlue"></span
+              ><span class="leaf leafIce"></span
+              ><span class="leaf leafFront"
+                ><span class="ribbon"></span
+                ><span class="leafHeading"
+                  ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4" /></svg
+                  >文档</span
+                ><span class="leafTitle">AI 产品调研方法与访谈提纲</span
+                ><span class="leafText"
+                  >先让受访者回忆最近一次真实操作，询问在哪一步用到了
+                  AI。追问：哪些回答需要人工确认？</span
+                ></span
+              ></span
+            >
+          </button>
+          <a href="#colors" class="space webCard lab"
+            ><span class="coverTitle"
+              >主题色板<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></span
+            ><span class="coverDesc">浅色与暗黑</span
+            ><span class="samples" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i><b></b></span
+          ></a>
+          <a href="#components" class="space webCard work"
+            ><span class="coverTitle"
+              >基础组件<svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></span
+            ><span class="coverDesc">按钮与表单</span
+            ><span class="keymodel" aria-hidden="true"
+              ><span class="socket"
+                ><span class="keystem"
+                  ><span class="keytop">&lt;/&gt;</span></span
+                ></span
+              ></span
+            ></a
+          >
+        </div>
+      </section>
+      <section id="colors">
+        <div class="heading">
+          <div>
+            <h2>色彩系统</h2>
+            <p>
+              「雪山与海」取色自雪光、天空、远山和海面。点击色块复制当前主题的色值。
+            </p>
+          </div>
+          <button id="allColors" class="textlink" aria-expanded="false">
+            展开全部色值
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </button>
+        </div>
+        <div class="palette">
+          <button class="swatch" data-color="ice">
+            <span class="paint" style="background: var(--ice)"
+              ><span class="value">--ice</span>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
+            ></span>
+            <strong data-light="雪光" data-dark="夜海"></strong
+            ><span class="value"></span>
+          </button>
+          <button class="swatch" data-color="sky">
+            <span class="paint" style="background: var(--sky)"
+              ><span class="value">--sky</span>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
+            ></span>
+            <strong data-light="天空" data-dark="暮蓝"></strong
+            ><span class="value"></span>
+          </button>
+          <button class="swatch" data-color="ridge">
+            <span class="paint" style="background: var(--ridge)"
+              ><span class="value">--ridge</span>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
+            ></span>
+            <strong data-light="远山" data-dark="山影"></strong
+            ><span class="value"></span>
+          </button>
+          <button class="swatch" data-color="lake">
+            <span class="paint" style="background: var(--lake)"
+              ><span class="value">--lake</span>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
+            ></span>
+            <strong data-light="海面" data-dark="波光"></strong
+            ><span class="value"></span>
+          </button>
+          <button class="swatch" data-color="deep">
+            <span class="paint" style="background: var(--deep)"
+              ><span class="value">--deep</span>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
+            ></span>
+            <strong data-light="深海" data-dark="冰蓝"></strong
+            ><span class="value"></span>
+          </button>
+          <button class="swatch" data-color="ink">
+            <span class="paint" style="background: var(--ink)"
+              ><span class="value">--ink</span>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
+            ></span>
+            <strong data-light="墨蓝" data-dark="雪白"></strong
+            ><span class="value"></span>
+          </button>
+        </div>
+        <div class="ratios">
+          <small>当前纸面上的文字对比度</small
+          ><span style="color: var(--ink)"
+            >主要文字<b data-ratio="ink"></b></span
+          ><span style="color: var(--slate)"
+            >辅助文字<b data-ratio="slate"></b></span
+          ><span style="color: var(--deep)"
+            >交互文字<b data-ratio="deep"></b
+          ></span>
+        </div>
+        <details>
+          <summary>
+            工作台颜色变量<small>21 项 · HEX / HEX8</small
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </summary>
+          <div class="detailsBody">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">变量</th>
+                  <th scope="col">浅色</th>
+                  <th scope="col">暗黑</th>
+                  <th scope="col">实际用途</th>
+                </tr>
+              </thead>
+              <tbody id="workspaceColors">
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--ink)" title="复制变量引用">
+                      <code>--ink</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#103653" title="复制色值">
+                      <i style="background: #103653"></i><code>#103653</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#ebf7ff" title="复制色值">
+                      <i style="background: #ebf7ff"></i><code>#ebf7ff</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">标题与主要文字</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button
+                      data-copy="var(--workspace-secondary)"
+                      title="复制变量引用"
+                    >
+                      <code>--workspace-secondary</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#305573" title="复制色值">
+                      <i style="background: #305573"></i><code>#305573</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#c3def3" title="复制色值">
+                      <i style="background: #c3def3"></i><code>#c3def3</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">导航、说明与工具栏文字</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--slate)" title="复制变量引用">
+                      <code>--slate</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#42627c" title="复制色值">
+                      <i style="background: #42627c"></i><code>#42627c</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#b5d1e6" title="复制色值">
+                      <i style="background: #b5d1e6"></i><code>#b5d1e6</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">辅助说明、元信息与时间</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--lake)" title="复制变量引用">
+                      <code>--lake</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#4992c8" title="复制色值">
+                      <i style="background: #4992c8"></i><code>#4992c8</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#8dd0ff" title="复制色值">
+                      <i style="background: #8dd0ff"></i><code>#8dd0ff</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">W 标识、工具图标与导航指示线</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--deep)" title="复制变量引用">
+                      <code>--deep</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#086aab" title="复制色值">
+                      <i style="background: #086aab"></i><code>#086aab</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#a6ddff" title="复制色值">
+                      <i style="background: #a6ddff"></i><code>#a6ddff</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">交互文字、当前项与悬停文字</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--focus)" title="复制变量引用">
+                      <code>--focus</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#086aab" title="复制色值">
+                      <i style="background: #086aab"></i><code>#086aab</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#8dd0ff" title="复制色值">
+                      <i style="background: #8dd0ff"></i><code>#8dd0ff</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">自定义控件的键盘焦点</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--danger)" title="复制变量引用">
+                      <code>--danger</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#a83320" title="复制色值">
+                      <i style="background: #a83320"></i><code>#a83320</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#ffab97" title="复制色值">
+                      <i style="background: #ffab97"></i><code>#ffab97</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">工作台警告</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--canvas)" title="复制变量引用">
+                      <code>--canvas</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#f3faff" title="复制色值">
+                      <i style="background: #f3faff"></i><code>#f3faff</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#10283e" title="复制色值">
+                      <i style="background: #10283e"></i><code>#10283e</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">页面背景</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--paper)" title="复制变量引用">
+                      <code>--paper</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#ffffff" title="复制色值">
+                      <i style="background: #ffffff"></i><code>#ffffff</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#203e59" title="复制色值">
+                      <i style="background: #203e59"></i><code>#203e59</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">阅读纸面与规范表格</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--panel)" title="复制变量引用">
+                      <code>--panel</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#ffffff" title="复制色值">
+                      <i style="background: #ffffff"></i><code>#ffffff</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#203e59" title="复制色值">
+                      <i style="background: #203e59"></i><code>#203e59</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">导航和面板底色</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--control)" title="复制变量引用">
+                      <code>--control</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#ffffffd9" title="复制色值">
+                      <i style="background: #ffffffd9"></i
+                      ><code>#ffffffd9</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#203e59" title="复制色值">
+                      <i style="background: #203e59"></i><code>#203e59</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">搜索控件底色</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--raised)" title="复制变量引用">
+                      <code>--raised</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#ffffff" title="复制色值">
+                      <i style="background: #ffffff"></i><code>#ffffff</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#295171" title="复制色值">
+                      <i style="background: #295171"></i><code>#295171</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">选中项与上浮控件</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--ice)" title="复制变量引用">
+                      <code>--ice</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#ceeafe" title="复制色值">
+                      <i style="background: #ceeafe"></i><code>#ceeafe</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#20425f" title="复制色值">
+                      <i style="background: #20425f"></i><code>#20425f</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">弱强调区域与筛选器底色</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--sky)" title="复制变量引用">
+                      <code>--sky</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#b8e3fc" title="复制色值">
+                      <i style="background: #b8e3fc"></i><code>#b8e3fc</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#19527e" title="复制色值">
+                      <i style="background: #19527e"></i><code>#19527e</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">面试笔记渐变起点与文字选区</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--ridge)" title="复制变量引用">
+                      <code>--ridge</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#7eb3e3" title="复制色值">
+                      <i style="background: #7eb3e3"></i><code>#7eb3e3</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#206da0" title="复制色值">
+                      <i style="background: #206da0"></i><code>#206da0</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">面试笔记渐变终点</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--selected)" title="复制变量引用">
+                      <code>--selected</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#b8e3fc" title="复制色值">
+                      <i style="background: #b8e3fc"></i><code>#b8e3fc</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#225781" title="复制色值">
+                      <i style="background: #225781"></i><code>#225781</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">键盘定位的列表行</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--line)" title="复制变量引用">
+                      <code>--line</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#d7eaf8" title="复制色值">
+                      <i style="background: #d7eaf8"></i><code>#d7eaf8</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#345570" title="复制色值">
+                      <i style="background: #345570"></i><code>#345570</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">常规分隔线</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--hairline)" title="复制变量引用">
+                      <code>--hairline</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#1e578624" title="复制色值">
+                      <i style="background: #1e578624"></i
+                      ><code>#1e578624</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#b3d7ff26" title="复制色值">
+                      <i style="background: #b3d7ff26"></i
+                      ><code>#b3d7ff26</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">浅描边与细分隔线</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--rim)" title="复制变量引用">
+                      <code>--rim</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#ffffffab" title="复制色值">
+                      <i style="background: #ffffffab"></i
+                      ><code>#ffffffab</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#afdaf520" title="复制色值">
+                      <i style="background: #afdaf520"></i
+                      ><code>#afdaf520</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">工具托盘与导航的边缘高光</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--hover)" title="复制变量引用">
+                      <code>--hover</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#4992c814" title="复制色值">
+                      <i style="background: #4992c814"></i
+                      ><code>#4992c814</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#8dd0ff18" title="复制色值">
+                      <i style="background: #8dd0ff18"></i
+                      ><code>#8dd0ff18</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">自定义控件悬停底色</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--float-hover)" title="复制变量引用">
+                      <code>--float-hover</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#ffffff99" title="复制色值">
+                      <i style="background: #ffffff99"></i
+                      ><code>#ffffff99</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#92caff1a" title="复制色值">
+                      <i style="background: #92caff1a"></i
+                      ><code>#92caff1a</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">悬浮区域的悬停底色</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>
+            基础控件颜色变量<small>shadcn/ui · Neutral</small
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </summary>
+          <div class="detailsBody">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">变量</th>
+                  <th scope="col">浅色</th>
+                  <th scope="col">暗黑</th>
+                  <th scope="col">实际用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--background)" title="复制变量引用">
+                      <code>--background</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(1 0 0)" title="复制色值">
+                      <i style="background: oklch(1 0 0)"></i
+                      ><code>oklch(1 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(0.145 0 0)" title="复制色值">
+                      <i style="background: oklch(0.145 0 0)"></i
+                      ><code>oklch(0.145 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">默认背景</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--foreground)" title="复制变量引用">
+                      <code>--foreground</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(0.145 0 0)" title="复制色值">
+                      <i style="background: oklch(0.145 0 0)"></i
+                      ><code>oklch(0.145 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(0.985 0 0)" title="复制色值">
+                      <i style="background: oklch(0.985 0 0)"></i
+                      ><code>oklch(0.985 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">默认文字</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--primary)" title="复制变量引用">
+                      <code>--primary</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(0.205 0 0)" title="复制色值">
+                      <i style="background: oklch(0.205 0 0)"></i
+                      ><code>oklch(0.205 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(0.922 0 0)" title="复制色值">
+                      <i style="background: oklch(0.922 0 0)"></i
+                      ><code>oklch(0.922 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">主按钮、复选框选中底色</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button
+                      data-copy="var(--primary-foreground)"
+                      title="复制变量引用"
+                    >
+                      <code>--primary-foreground</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(0.985 0 0)" title="复制色值">
+                      <i style="background: oklch(0.985 0 0)"></i
+                      ><code>oklch(0.985 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(0.205 0 0)" title="复制色值">
+                      <i style="background: oklch(0.205 0 0)"></i
+                      ><code>oklch(0.205 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">主按钮前景</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--secondary)" title="复制变量引用">
+                      <code>--secondary</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(0.97 0 0)" title="复制色值">
+                      <i style="background: oklch(0.97 0 0)"></i
+                      ><code>oklch(0.97 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(0.269 0 0)" title="复制色值">
+                      <i style="background: oklch(0.269 0 0)"></i
+                      ><code>oklch(0.269 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">次按钮底色</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button
+                      data-copy="var(--secondary-foreground)"
+                      title="复制变量引用"
+                    >
+                      <code>--secondary-foreground</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(0.205 0 0)" title="复制色值">
+                      <i style="background: oklch(0.205 0 0)"></i
+                      ><code>oklch(0.205 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(0.985 0 0)" title="复制色值">
+                      <i style="background: oklch(0.985 0 0)"></i
+                      ><code>oklch(0.985 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">次按钮前景</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--accent)" title="复制变量引用">
+                      <code>--accent</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(0.97 0 0)" title="复制色值">
+                      <i style="background: oklch(0.97 0 0)"></i
+                      ><code>oklch(0.97 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(0.269 0 0)" title="复制色值">
+                      <i style="background: oklch(0.269 0 0)"></i
+                      ><code>oklch(0.269 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">悬停底色</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button
+                      data-copy="var(--accent-foreground)"
+                      title="复制变量引用"
+                    >
+                      <code>--accent-foreground</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(0.205 0 0)" title="复制色值">
+                      <i style="background: oklch(0.205 0 0)"></i
+                      ><code>oklch(0.205 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(0.985 0 0)" title="复制色值">
+                      <i style="background: oklch(0.985 0 0)"></i
+                      ><code>oklch(0.985 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">悬停文字</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button
+                      data-copy="var(--muted-foreground)"
+                      title="复制变量引用"
+                    >
+                      <code>--muted-foreground</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(0.556 0 0)" title="复制色值">
+                      <i style="background: oklch(0.556 0 0)"></i
+                      ><code>oklch(0.556 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(0.708 0 0)" title="复制色值">
+                      <i style="background: oklch(0.708 0 0)"></i
+                      ><code>oklch(0.708 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">占位符、对话框说明</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--border)" title="复制变量引用">
+                      <code>--border</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(0.922 0 0)" title="复制色值">
+                      <i style="background: oklch(0.922 0 0)"></i
+                      ><code>oklch(0.922 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(1 0 0 / 10%)" title="复制色值">
+                      <i style="background: oklch(1 0 0 / 10%)"></i
+                      ><code>oklch(1 0 0 / 10%)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">通用边框</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--input)" title="复制变量引用">
+                      <code>--input</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(0.922 0 0)" title="复制色值">
+                      <i style="background: oklch(0.922 0 0)"></i
+                      ><code>oklch(0.922 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(1 0 0 / 15%)" title="复制色值">
+                      <i style="background: oklch(1 0 0 / 15%)"></i
+                      ><code>oklch(1 0 0 / 15%)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">输入框和复选框边框</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--ring)" title="复制变量引用">
+                      <code>--ring</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="oklch(0.708 0 0)" title="复制色值">
+                      <i style="background: oklch(0.708 0 0)"></i
+                      ><code>oklch(0.708 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="oklch(0.556 0 0)" title="复制色值">
+                      <i style="background: oklch(0.556 0 0)"></i
+                      ><code>oklch(0.556 0 0)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">焦点环</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--destructive)" title="复制变量引用">
+                      <code>--destructive</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button
+                      data-copy="oklch(0.577 0.245 27.325)"
+                      title="复制色值"
+                    >
+                      <i style="background: oklch(0.577 0.245 27.325)"></i
+                      ><code>oklch(0.577 0.245 27.325)</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button
+                      data-copy="oklch(0.704 0.191 22.216)"
+                      title="复制色值"
+                    >
+                      <i style="background: oklch(0.704 0.191 22.216)"></i
+                      ><code>oklch(0.704 0.191 22.216)</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">移除按钮与无效输入</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>
+            渐变与叠层<small>背景、卡面和工具托盘</small
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </summary>
+          <div class="detailsBody">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">区域</th>
+                  <th scope="col">方向与位置</th>
+                  <th scope="col">浅色</th>
+                  <th scope="col">暗黑</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-head="区域">页面背景</td>
+                  <td data-head="方向与位置">165° · 0 / 67%</td>
+                  <td data-head="浅色">#E2F4FF → #F3FAFF</td>
+                  <td data-head="暗黑">#10283E 纯色</td>
+                </tr>
+                <tr>
+                  <td data-head="区域">阅读页背景</td>
+                  <td data-head="方向与位置">152° · 0 / 36 / 81 / 100%</td>
+                  <td data-head="浅色">
+                    #F3FAFF → #E5F6FF → #CEEAFE → #B8E3FC
+                  </td>
+                  <td data-head="暗黑">
+                    #10283E → #17334D → #1B3954 → #203E59
+                  </td>
+                </tr>
+                <tr>
+                  <td data-head="区域">面试笔记</td>
+                  <td data-head="方向与位置">125° · 0 / 56 / 100%</td>
+                  <td data-head="浅色">#B8E3FC → #90CDF5 → #7EB3E3</td>
+                  <td data-head="暗黑">#19527E → #1D6191 → #206DA0</td>
+                </tr>
+                <tr>
+                  <td data-head="区域">知识库</td>
+                  <td data-head="方向与位置">130° · 0 / 45 / 100%</td>
+                  <td data-head="浅色">#E5F6FF → #CEEAFE → #B8E3FC</td>
+                  <td data-head="暗黑">#203E59 → #284C6D → #315D85</td>
+                </tr>
+                <tr>
+                  <td data-head="区域">色卡封面</td>
+                  <td data-head="方向与位置">120° · 0 / 100%</td>
+                  <td data-head="浅色">#E0EFFF → #C6E0FF</td>
+                  <td data-head="暗黑">#203B57 → #2B4C72</td>
+                </tr>
+                <tr>
+                  <td data-head="区域">键帽封面</td>
+                  <td data-head="方向与位置">120° · 0 / 100%</td>
+                  <td data-head="浅色">#EFFCFF → #CBF0FC</td>
+                  <td data-head="暗黑">#1C3B50 → #21526B</td>
+                </tr>
+                <tr>
+                  <td data-head="区域">工具托盘</td>
+                  <td data-head="方向与位置">142° · 0 / 62 / 100%</td>
+                  <td data-head="浅色">#E5F5FF → #D6EFFF → #C6E8FF</td>
+                  <td data-head="暗黑">#20425F → #1B3954 → #17334D</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section id="type">
+        <div class="heading">
+          <div>
+            <h2>字体与排版</h2>
+            <p>以桌面默认样式为准。切换主题时，字号、字重和行高保持一致。</p>
+          </div>
+          <button
+            class="action"
+            data-copy="'Segoe UI Variable', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          >
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
+            >复制字体栈
+          </button>
+        </div>
+        <div class="rule">
+          <b>字体顺序</b>　Segoe UI Variable → Segoe UI → PingFang SC →
+          Microsoft YaHei → sans-serif<br /><b>基准字号</b>　根元素 16
+          px，工作台 15 px。中文按本机字体回退，实际粗细随字库变化。
+        </div>
+        <div class="ramp">
+          <div
+            style="
+              font-size: clamp(28px, 2.25vw, 39px);
+              font-weight: 670;
+              line-height: 1.38;
+              letter-spacing: -0.04em;
+              color: var(--ink);
+            "
+          >
+            如何判断一个用户需求？
+          </div>
+          <div>
+            <small>阅读标题</small><code>28–39px / 670 / 1.38 / −0.04em</code>
+          </div>
+        </div>
+        <div class="ramp">
+          <div
+            style="
+              font-size: 26px;
+              font-weight: 650;
+              line-height: 1.4;
+              letter-spacing: -0.05em;
+              color: var(--ink);
+            "
+          >
+            项目空间
+          </div>
+          <div>
+            <small>首页主标题</small><code>26px / 650 / 1.4 / −0.05em</code>
+          </div>
+        </div>
+        <div class="ramp">
+          <div
+            style="
+              font-size: 21px;
+              font-weight: 650;
+              line-height: 1.4;
+              letter-spacing: -0.03em;
+              color: var(--ink);
+            "
+          >
+            最近使用
+          </div>
+          <div>
+            <small>首页分区标题</small><code>21px / 650 / 1.4 / −0.03em</code>
+          </div>
+        </div>
+        <div class="ramp">
+          <div
+            style="
+              font-size: 17px;
+              font-weight: 650;
+              line-height: 1.6;
+              letter-spacing: -0.025em;
+              color: var(--ink);
+            "
+          >
+            回答思路
+          </div>
+          <div>
+            <small>内容小标题</small><code>17px / 650 / 1.6 / −0.025em</code>
+          </div>
+        </div>
+        <div class="ramp">
+          <div
+            style="
+              font-size: 16px;
+              font-weight: 400;
+              line-height: 1.95;
+              letter-spacing: 0.004em;
+              color: light-dark(#344f68, #c8d9ea);
+            "
+          >
+            先找到需求背后的任务，核对出现频率、受影响的人群和现有替代办法。
+          </div>
+          <div>
+            <small>阅读正文</small><code>16px / 400 / 1.95 / 0.004em</code>
+          </div>
+        </div>
+        <div class="ramp">
+          <div
+            style="
+              font-size: 15px;
+              font-weight: 600;
+              line-height: 1.48;
+              letter-spacing: normal;
+              color: var(--ink);
+            "
+          >
+            产品经理面试复盘：需求优先级
+          </div>
+          <div><small>最近使用标题</small><code>15px / 600 / 1.48</code></div>
+        </div>
+        <div class="ramp">
+          <div
+            style="
+              font-size: 14px;
+              font-weight: 400;
+              line-height: 1.55;
+              letter-spacing: normal;
+              color: var(--slate);
+            "
+          >
+            搜索项目、工具和内容
+          </div>
+          <div><small>搜索入口</small><code>14px / 400 / 1.55</code></div>
+        </div>
+        <div class="ramp">
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 400;
+              line-height: 1.55;
+              letter-spacing: normal;
+              color: var(--slate);
+            "
+          >
+            知识库 · 随手记与文档
+          </div>
+          <div><small>辅助说明</small><code>13px / 400 / 1.55</code></div>
+        </div>
+        <div class="ramp">
+          <div
+            style="
+              font-size: 12px;
+              font-weight: 400;
+              line-height: 1.45;
+              letter-spacing: normal;
+              color: var(--slate);
+            "
+          >
+            Ctrl K　 ·　 14:32
+          </div>
+          <div><small>快捷键与时间</small><code>12px / 400 / 1.45</code></div>
+        </div>
+        <div class="rule">
+          <b>参数顺序</b>　字号 / 字重 / 行高倍数 / 字距。阅读标题按
+          <code>clamp(28px, 2.25vw, 39px)</code> 缩放。正文最大行宽 730
+          px，连续段落间距 13
+          px。卡片摘要限制为两行，阅读页保留换行并允许长链接折行。
+        </div>
+      </section>
+      <section id="layout">
+        <div class="heading">
+          <div>
+            <h2>布局与空间</h2>
+            <p>切换示意图，查看首页列数和内容顺序的变化。图中比例经过简化。</p>
+          </div>
+          <div
+            class="segment"
+            role="group"
+            aria-label="布局示意宽度"
+            id="widthPicker"
+          >
+            <button data-width="1440" aria-pressed="true">1440 px</button
+            ><button data-width="900" aria-pressed="false">900 px</button
+            ><button data-width="390" aria-pressed="false">390 px</button>
+          </div>
+        </div>
+        <div class="diagram">
+          <div class="mock" aria-hidden="true">
+            <span
+              ><b>Workstation</b
+              ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"
+                /></svg></span
+            ><span>面试笔记</span><span>知识库</span><span>外部项目</span
+            ><span>外部项目</span><span>最近使用</span><span>常用工具</span>
+          </div>
+          <div aria-live="polite" id="metrics"></div>
+        </div>
+        <details open>
+          <summary>
+            首页断点与尺寸<small>单位为 CSS 像素</small
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </summary>
+          <div class="detailsBody">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">视口宽度</th>
+                  <th scope="col">内容宽度</th>
+                  <th scope="col">列宽比例</th>
+                  <th scope="col">列间距 / 主卡圆角</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-head="视口宽度">≥ 1101</td>
+                  <td data-head="内容宽度">min(1140px, 88%)</td>
+                  <td data-head="列宽比例">1.38 / 1.08 / 1</td>
+                  <td data-head="列间距 / 主卡圆角">18 / 20</td>
+                </tr>
+                <tr>
+                  <td data-head="视口宽度">941–1100</td>
+                  <td data-head="内容宽度">92%</td>
+                  <td data-head="列宽比例">1.38 / 1.08 / 1</td>
+                  <td data-head="列间距 / 主卡圆角">14 / 20</td>
+                </tr>
+                <tr>
+                  <td data-head="视口宽度">761–940</td>
+                  <td data-head="内容宽度">92%</td>
+                  <td data-head="列宽比例">1.2 / 1 / 1</td>
+                  <td data-head="列间距 / 主卡圆角">14 / 20</td>
+                </tr>
+                <tr>
+                  <td data-head="视口宽度">541–760</td>
+                  <td data-head="内容宽度">两侧各留 20</td>
+                  <td data-head="列宽比例">1 / 1</td>
+                  <td data-head="列间距 / 主卡圆角">13 / 17</td>
+                </tr>
+                <tr>
+                  <td data-head="视口宽度">366–540</td>
+                  <td data-head="内容宽度">两侧各留 17</td>
+                  <td data-head="列宽比例">1 / 1</td>
+                  <td data-head="列间距 / 主卡圆角">10 / 15</td>
+                </tr>
+                <tr>
+                  <td data-head="视口宽度">≤ 365</td>
+                  <td data-head="内容宽度">两侧各留 13</td>
+                  <td data-head="列宽比例">1 / 1</td>
+                  <td data-head="列间距 / 主卡圆角">10 / 15</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="sub">
+              宽度大于 940 px 时，项目区每行高 clamp(122px, 14vh,
+              154px)，视口高度不超过 820 px 时改为 111 px。761–940 px 每行 114
+              px。541–760 px 上下两行分别为 216、102 px，540 px 及以下为
+              196、105 px。
+            </p>
+          </div>
+        </details>
+        <div class="pair">
+          <div class="box">
+            <h3>间距与留白</h3>
+            <p>
+              以下为代码中常用的固定值。更大的页边距和卡片内边距会随视口变化。
+            </p>
+            <div class="scale">
+              <span><i style="--n: 4px"></i>4</span
+              ><span><i style="--n: 8px"></i>8</span
+              ><span><i style="--n: 10px"></i>10</span
+              ><span><i style="--n: 12px"></i>12</span
+              ><span><i style="--n: 14px"></i>14</span
+              ><span><i style="--n: 16px"></i>16</span
+              ><span><i style="--n: 18px"></i>18</span
+              ><span><i style="--n: 24px"></i>24</span
+              ><span><i style="--n: 32px"></i>32</span>
+            </div>
+            <ul class="list">
+              <li><b>4–8 px</b>　分段控件内边距、图标与文字间隔。</li>
+              <li><b>10–18 px</b>　工具栏、项目卡片之间的间隔。</li>
+              <li><b>23–31 px</b>　宽屏主卡内边距，随 2vw 调整。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>圆角与层次</h3>
+            <p>
+              基础控件以 10 px
+              为基准。工作台的项目封面和阅读面板使用更大的圆角。
+            </p>
+            <div class="scale corners">
+              <span><i style="--n: 4px"></i>4</span
+              ><span><i style="--n: 8px"></i>8</span
+              ><span><i style="--n: 10px"></i>10</span
+              ><span><i style="--n: 13px"></i>13</span
+              ><span><i style="--n: 17px"></i>17</span
+              ><span><i style="--n: 20px"></i>20</span
+              ><span><i style="--n: 24px"></i>24</span>
+            </div>
+            <ul class="list">
+              <li><b>4 / 8 / 10 px</b>　复选框、按钮与输入框、弹窗。</li>
+              <li><b>13 / 17 / 20 px</b>　工具键、小封面、宽屏主卡。</li>
+              <li><b>24 px</b>　桌面阅读面板，手机详情铺满屏幕并取消圆角。</li>
+            </ul>
+          </div>
+        </div>
+        <details>
+          <summary>
+            阅读页与底部导航<small>两栏、专注和移动端</small
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </summary>
+          <div class="detailsBody">
+            <ul class="list">
+              <li>
+                <b>桌面阅读</b>　容器最大宽度 1570 px。左栏至少 360 px，占
+                35%，右栏使用剩余空间。宽度不超过 1050 px 时，左栏至少 325
+                px，占 38%，栏距 18 px。
+              </li>
+              <li>
+                <b>内容层次</b>　阅读面板以 12 px 偏移、48 px 模糊的主阴影叠加 2
+                px 偏移、5 px 模糊的近阴影。顶部栏高 68
+                px。专注模式隐藏列表和底部导航，正文最大宽度缩至 705 px。
+              </li>
+              <li>
+                <b>移动阅读</b>　820 px 及以下，列表和详情分屏。详情顶部栏高 58
+                px，正文左右至少留 22 px，底部留 64 px。
+              </li>
+              <li>
+                <b>底部导航</b>　六个等宽入口，桌面宽度 min(728px, 95vw)，按钮高
+                49 px。移动端宽度 min(550px, 96vw)，按钮高 57
+                px，图标移到文字上方。底边避开安全区。
+              </li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>
+            阴影、描边与背景模糊<small>按层级选用</small
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </summary>
+          <div class="detailsBody">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">场景</th>
+                  <th scope="col">偏移与模糊</th>
+                  <th scope="col">浅色 / 暗黑</th>
+                  <th scope="col">使用说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-head="场景">项目封面</td>
+                  <td data-head="偏移与模糊">inset 0 0 0 1px</td>
+                  <td data-head="浅色 / 暗黑">#1E65940D / #8AC9FF19</td>
+                  <td data-head="使用说明">
+                    用内描边限定边缘，焦点轮廓画在外部。
+                  </td>
+                </tr>
+                <tr>
+                  <td data-head="场景">阅读面板</td>
+                  <td data-head="偏移与模糊">0 12px 48px + 0 2px 5px</td>
+                  <td data-head="浅色 / 暗黑">
+                    #285C890C + #17344F06 / 两层均为 #03091145
+                  </td>
+                  <td data-head="使用说明">
+                    远阴影托起整张纸面，近阴影保留边界。
+                  </td>
+                </tr>
+                <tr>
+                  <td data-head="场景">底部导航</td>
+                  <td data-head="偏移与模糊">0 9px 29px + inset 0 1px</td>
+                  <td data-head="浅色 / 暗黑">#164C7D16 / #01081770</td>
+                  <td data-head="使用说明">
+                    内高光取 --rim。支持背景模糊时使用 22
+                    px，弹窗打开后关闭模糊。
+                  </td>
+                </tr>
+                <tr>
+                  <td data-head="场景">底部导航选中项</td>
+                  <td data-head="偏移与模糊">0 2px 7px</td>
+                  <td data-head="浅色 / 暗黑">#195B9311</td>
+                  <td data-head="使用说明">
+                    底色使用 --raised，圆角 14 px，手机为 13 px。
+                  </td>
+                </tr>
+                <tr>
+                  <td data-head="场景">工具键底座</td>
+                  <td data-head="偏移与模糊">0 3px 6px −2px</td>
+                  <td data-head="浅色 / 暗黑">#275C8626</td>
+                  <td data-head="使用说明">
+                    底座相对键面向下 3 px，键面用双侧内高光。
+                  </td>
+                </tr>
+                <tr>
+                  <td data-head="场景">状态提示</td>
+                  <td data-head="偏移与模糊">无外阴影</td>
+                  <td data-head="浅色 / 暗黑">反转纸面与主文字的明暗关系</td>
+                  <td data-head="使用说明">
+                    11 px 圆角，内边距 11 × 18 px，提示不拦截指针。
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section id="components">
+        <div class="heading">
+          <div>
+            <h2>组件与交互状态</h2>
+            <p>
+              基础控件遵循 shadcn/ui 的 New York 样式和 Neutral
+              配色。开发时优先选用内置变体。项目封面、工具键和导航保留工作台的蓝色层次。
+            </p>
+          </div>
+        </div>
+        <div class="pair" style="margin-top: 0">
+          <div class="box">
+            <h3>按钮与弹窗</h3>
+            <p>
+              切换尺寸，查看文字按钮和图标按钮的高度。点击任意可用按钮试用弹窗。
+            </p>
+            <div class="segment" id="sizes" role="group" aria-label="按钮尺寸">
+              <button data-size="24" aria-pressed="false">XS</button
+              ><button data-size="32" aria-pressed="false">SM</button
+              ><button data-size="36" aria-pressed="true">默认</button
+              ><button data-size="40" aria-pressed="false">LG</button>
+            </div>
+            <div class="neutral">
+              <div class="example" id="actions">
+                <button class="btn" data-btn="default">主操作</button
+                ><button class="btn secondary" data-btn="secondary">
+                  次操作</button
+                ><button class="btn outline" data-btn="outline">描边</button
+                ><button class="btn ghost" data-btn="ghost">幽灵</button
+                ><button class="btn link" data-btn="link">链接</button
+                ><button class="btn destructive" data-btn="destructive">
+                  移除</button
+                ><button
+                  class="btn outline"
+                  aria-label="图标按钮"
+                  data-btn="icon"
+                >
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M12 5v14" />
+                  </svg></button
+                ><button class="btn" disabled>禁用</button>
+              </div>
+            </div>
+            <div id="sizeLabel" class="value" aria-live="polite"></div>
+            <ul class="list">
+              <li>
+                填充按钮突出当前动作。移除、清空等操作使用破坏性样式并在弹窗内确认。
+              </li>
+              <li>
+                键盘聚焦时显示 3 px 焦点环，禁用时不接收点击，透明度 50%。
+              </li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>表单与校验</h3>
+            <p>
+              输入框高 36 px，左右内边距 12
+              px。试着直接提交，查看错误文案与焦点位置。
+            </p>
+            <form class="neutral" id="demo" novalidate>
+              <label
+                >项目名称<input
+                  class="field"
+                  id="project"
+                  maxlength="48"
+                  placeholder="如 作品集"
+                  aria-describedby="demoError"
+                  required
+              /></label>
+              <div id="demoError" class="error" role="alert" hidden></div>
+              <label
+                >项目说明<textarea
+                  class="field"
+                  placeholder="填写项目用途（选填）"
+                ></textarea>
+              </label>
+              <label class="example"
+                ><input type="checkbox" checked />显示在项目空间</label
+              >
+              <div class="example">
+                <button class="btn">预览提交</button
+                ><button class="btn outline" type="reset">重置</button>
+              </div>
+            </form>
+            <small
+              >输入区使用 1 px 边框、8 px 圆角。多行文本框最小高度 64
+              px。预览只在本页生效。</small
+            >
+          </div>
+        </div>
+        <div class="pair">
+          <div id="ground" class="box">
+            <h3>常用工具键</h3>
+            <p>
+              键面使用浅色高光与底部阴影。按下时，键面向下移动 2.5
+              px。点击各键可跳到对应章节。
+            </p>
+            <div class="toolTray">
+              <div id="toolset">
+                <a class="launchTool" href="#colors"
+                  ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4 4h6v13a3 3 0 1 1-6 0ZM10 9l5-5 5 5-11 10M14 14h6v6H7m0-3v-.1"
+                    /></svg
+                  >色彩系统<svg
+                    class="i"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 12h17m-6-6 6 6-6 6" /></svg></a
+                ><a class="launchTool" href="#type"
+                  ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M2 19 8 5l6 14M4.5 14h7M16 11q6-3 6 2v6m0-5q-7 0-6 4c1 2 4 1 6-1"
+                    /></svg
+                  >字体排版<svg
+                    class="i"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 12h17m-6-6 6 6-6 6" /></svg></a
+                ><a class="launchTool" href="#layout"
+                  ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"
+                    /></svg
+                  >布局空间<svg
+                    class="i"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 12h17m-6-6 6 6-6 6" /></svg></a
+                ><a class="launchTool" href="#motion"
+                  ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3a9 9 0 1 0 .001 0M12 7v5l3 2" /></svg
+                  >动效参数<svg
+                    class="i"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 12h17m-6-6 6 6-6 6" /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="box">
+            <h3>筛选与空状态</h3>
+            <p>
+              选中项使用抬高的底色和加粗文字。切到「工具」查看无记录时的提示。
+            </p>
+            <div
+              class="segment"
+              id="filter"
+              role="group"
+              aria-label="筛选最近使用示例"
+            >
+              <button data-filter="全部" aria-pressed="true">全部</button
+              ><button data-filter="文稿" aria-pressed="false">文稿</button
+              ><button data-filter="项目" aria-pressed="false">项目</button
+              ><button data-filter="工具" aria-pressed="false">工具</button>
+            </div>
+            <div id="recent" aria-live="polite"></div>
+          </div>
+        </div>
+        <details>
+          <summary>
+            尺寸与状态对照<small>项目样式与基础控件</small
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </summary>
+          <div class="detailsBody">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">对象</th>
+                  <th scope="col">尺寸</th>
+                  <th scope="col">视觉反馈</th>
+                  <th scope="col">使用位置</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-head="对象">按钮</td>
+                  <td data-head="尺寸">24 / 32 / 36 / 40 px</td>
+                  <td data-head="视觉反馈">
+                    默认字重 500，悬停加深背景或降低不透明度
+                  </td>
+                  <td data-head="使用位置">表单提交、工具栏操作、图标入口</td>
+                </tr>
+                <tr>
+                  <td data-head="对象">输入框</td>
+                  <td data-head="尺寸">36 px · 8 px 圆角</td>
+                  <td data-head="视觉反馈">
+                    聚焦显示边框和焦点环，错误用 destructive 色和文字提示
+                  </td>
+                  <td data-head="使用位置">搜索、项目名称与地址</td>
+                </tr>
+                <tr>
+                  <td data-head="对象">复选框</td>
+                  <td data-head="尺寸">16 × 16 px · 4 px 圆角</td>
+                  <td data-head="视觉反馈">
+                    选中填充 primary 色，显示 14 px 勾号
+                  </td>
+                  <td data-head="使用位置">自定义常用工具</td>
+                </tr>
+                <tr>
+                  <td data-head="对象">弹窗</td>
+                  <td data-head="尺寸">内边距 24 px，间隔 16 px</td>
+                  <td data-head="视觉反馈">
+                    黑色 50% 蒙层，10 px 圆角，带关闭按钮
+                  </td>
+                  <td data-head="使用位置">
+                    小屏左右各留 16 px，≥640 px 最大宽 512 px
+                  </td>
+                </tr>
+                <tr>
+                  <td data-head="对象">最近使用</td>
+                  <td data-head="尺寸">宽屏行高 clamp(70px, 8.15vh, 88px)</td>
+                  <td data-head="视觉反馈">
+                    标题 15 px / 600，摘要 13 px，长文本省略
+                  </td>
+                  <td data-head="使用位置">文稿、项目与工具筛选</td>
+                </tr>
+                <tr>
+                  <td data-head="对象">项目卡片</td>
+                  <td data-head="尺寸">内侧 1 px 描边</td>
+                  <td data-head="视觉反馈">聚焦使用 3 px 外轮廓，偏移 4 px</td>
+                  <td data-head="使用位置">
+                    主标题和点击区域保持原位，纸张、色片等局部移动
+                  </td>
+                </tr>
+                <tr>
+                  <td data-head="对象">工具键</td>
+                  <td data-head="尺寸">13 px 圆角 · 底座下移 3 px</td>
+                  <td data-head="视觉反馈">按下后键面接近底座，松开回弹</td>
+                  <td data-head="使用位置">
+                    桌面两列，541–760 px 三列，≤540 px 两列
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section id="icons">
+        <div class="heading">
+          <div>
+            <h2>品牌与图标</h2>
+            <p>
+              工作台自绘图标采用 24 × 24 坐标系、1.75
+              描边、圆端点和圆转角。点击图标复制 SVG。
+            </p>
+          </div>
+          <span class="sub">共 44 个自绘图标</span>
+        </div>
+        <div class="rule line">
+          <span class="brand" style="display: inline-flex; align-items: center"
+            ><b>W</b>Workstation</span
+          ><span
+            >首页标识以 Arial 900 斜体 W 搭配 700 字重的英文名称。宽屏分别为 31
+            px 和 24 px。</span
+          >
+        </div>
+        <div class="icons" style="margin-top: 18px">
+          <button data-icon="sun" title="复制 sun 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+              /></svg
+            ><code>sun</code></button
+          ><button data-icon="moon" title="复制 moon 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3.2a9.1 9.1 0 1 0 11 11Z"
+              /></svg
+            ><code>moon</code></button
+          ><button data-icon="monitor" title="复制 monitor 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM12 18v3m-4 0h8"
+              /></svg
+            ><code>monitor</code></button
+          ><button data-icon="home" title="复制 home 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"
+              /></svg
+            ><code>home</code></button
+          ><button data-icon="folder" title="复制 folder 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2.5 6A2 2 0 0 1 4.5 4H10l2 3h7.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2ZM3 10h18"
+              /></svg
+            ><code>folder</code></button
+          ><button data-icon="interview" title="复制 interview 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 9h8m-8 4h5"
+              /></svg
+            ><code>interview</code></button
+          ><button data-icon="book" title="复制 book 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"
+              /></svg
+            ><code>book</code></button
+          ><button data-icon="tool" title="复制 tool 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 17.5h7M17.5 14v7"
+              /></svg
+            ><code>tool</code></button
+          ><button data-icon="bookmark" title="复制 bookmark 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"
+              /></svg
+            ><code>bookmark</code></button
+          ><button data-icon="search" title="复制 search 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"
+              /></svg
+            ><code>search</code></button
+          ><button data-icon="left" title="复制 left 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" /></svg
+            ><code>left</code></button
+          ><button data-icon="right" title="复制 right 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" /></svg
+            ><code>right</code></button
+          ><button data-icon="plus" title="复制 plus 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M12 5v14" /></svg
+            ><code>plus</code></button
+          ><button data-icon="x" title="复制 x 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5l14 14M19 5 5 19" /></svg
+            ><code>x</code></button
+          ><button data-icon="arrow" title="复制 arrow 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12h17m-6-6 6 6-6 6" /></svg
+            ><code>arrow</code></button
+          ><button data-icon="out" title="复制 out 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+            ><code>out</code></button
+          ><button data-icon="enter" title="复制 enter 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5v10H4m6-6-6 6 6 6" /></svg
+            ><code>enter</code></button
+          ><button data-icon="setting" title="复制 setting 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 9a3 3 0 1 1 0 6 3 3 0 1 1 0-6M10 2h4l.7 2.5 2 .9 2.5-.9 2 3.5-1.8 2 .1 3 1.7 2-2 3.6-2.4-.8-2.2 1.2-.6 2.5h-4L9.3 19l-2-1-2.5.8-2-3.6L4.5 13v-2.5L2.8 8l2-3.5 2.4.9 2.1-1Z"
+              /></svg
+            ><code>setting</code></button
+          ><button data-icon="help" title="复制 help 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.2 2.8Q12 12 12 14M12 17h.01"
+              /></svg
+            ><code>help</code></button
+          ><button data-icon="calendar" title="复制 calendar 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18"
+              /></svg
+            ><code>calendar</code></button
+          ><button data-icon="history" title="复制 history 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2" /></svg
+            ><code>history</code></button
+          ><button data-icon="shuffle" title="复制 shuffle 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"
+              /></svg
+            ><code>shuffle</code></button
+          ><button data-icon="check" title="复制 check 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12l5 5 9-10" /></svg
+            ><code>check</code></button
+          ><button data-icon="file" title="复制 file 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4" /></svg
+            ><code>file</code></button
+          ><button data-icon="note" title="复制 note 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 4H4v16h16V10m-11 5 1-4 9-9 3 3-9 9z" /></svg
+            ><code>note</code></button
+          ><button data-icon="menu" title="复制 menu 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" /></svg
+            ><code>menu</code></button
+          ><button data-icon="layers" title="复制 layers 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"
+              /></svg
+            ><code>layers</code></button
+          ><button data-icon="focus" title="复制 focus 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" /></svg
+            ><code>focus</code></button
+          ><button data-icon="shrink" title="复制 shrink 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5" /></svg
+            ><code>shrink</code></button
+          ><button data-icon="clock" title="复制 clock 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 .001 0M12 7v5l3 2" /></svg
+            ><code>clock</code></button
+          ><button data-icon="day" title="复制 day 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18v14H3zM7 3v6m10-6v6M3 11h18M7 15h3m4 0h3" /></svg
+            ><code>day</code></button
+          ><button data-icon="pen" title="复制 pen 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 16l12-12q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4"
+              /></svg
+            ><code>pen</code></button
+          ><button data-icon="down" title="复制 down 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" /></svg
+            ><code>down</code></button
+          ><button data-icon="up" title="复制 up 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 15l7-7 7 7" /></svg
+            ><code>up</code></button
+          ><button data-icon="back" title="复制 back 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 5l-7 7 7 7m-7-7h18" /></svg
+            ><code>back</code></button
+          ><button data-icon="link" title="复制 link 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"
+              /></svg
+            ><code>link</code></button
+          ><button data-icon="dots" title="复制 dots 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h.2m7.7 0h.2m7.7 0h.2" /></svg
+            ><code>dots</code></button
+          ><button data-icon="tune" title="复制 tune 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 7h4m4 0h8M4 17h8m4 0h4M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M16 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"
+              /></svg
+            ><code>tune</code></button
+          ><button data-icon="swatch" title="复制 swatch 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 4h6v13a3 3 0 1 1-6 0ZM10 9l5-5 5 5-11 10M14 14h6v6H7m0-3v-.1"
+              /></svg
+            ><code>swatch</code></button
+          ><button data-icon="code" title="复制 code 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16" /></svg
+            ><code>code</code></button
+          ><button data-icon="figma" title="复制 figma 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2H8.6a3.33 3.33 0 0 0 0 6.67H12M12 2h3.4a3.33 3.33 0 0 1 0 6.67H12M12 2v16.67a3.33 3.33 0 1 1-3.33-3.34H12M12 8.67H8.67a3.33 3.33 0 1 0 0 6.66M12 12a3.33 3.33 0 1 0 6.66 0 3.33 3.33 0 1 0-6.66 0"
+              /></svg
+            ><code>figma</code></button
+          ><button data-icon="github" title="复制 github 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M8 21v-4c-4 1-4-2-5-2m13 6v-3.8a3 3 0 0 0-1-2.2c3.5-.4 6-1.8 6-6a5.7 5.7 0 0 0-1.5-4 4.7 4.7 0 0 0-.1-3C17 2 15 3.5 15 3.5a14 14 0 0 0-6 0S7 2 4.6 2a5 5 0 0 0-.1 3A5.7 5.7 0 0 0 3 9c0 4.2 2.5 5.6 6 6a3 3 0 0 0-1 2"
+              /></svg
+            ><code>github</code></button
+          ><button data-icon="ai" title="复制 ai 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M13.5 4C14.4 9.8 15.4 10.6 21 12c-5.6 1.4-6.6 2.2-7.5 8-.9-5.8-1.9-6.6-7.5-8 5.6-1.4 6.6-2.2 7.5-8ZM5 2v5M2.5 4.5h5M5 17v4m-2-2h4"
+              /></svg
+            ><code>ai</code></button
+          ><button data-icon="letters" title="复制 letters 的 SVG">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2 19 8 5l6 14M4.5 14h7M16 11q6-3 6 2v6m0-5q-7 0-6 4c1 2 4 1 6-1"
+              /></svg
+            ><code>letters</code>
+          </button>
+        </div>
+        <p class="sub" style="margin-top: 14px">
+          独立图标默认 19 px。基础按钮内的图标通常为 16 px，XS 为 12 px。Lucide
+          的关闭、勾选等内置图标由基础控件提供。
+        </p>
+      </section>
+      <section id="motion">
+        <div class="heading">
+          <div>
+            <h2>动效与可访问性</h2>
+            <p>
+              切换主题时以操作点为圆心展开新配色。全程保持内容位置，连续点击时使用最后一次选择。
+            </p>
+          </div>
+        </div>
+        <div class="sample">
+          <button id="tryMotion" class="action"></button
+          ><span class="value" id="motionStatus"></span>
+        </div>
+        <div style="margin-top: 18px">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">交互</th>
+                <th scope="col">时长</th>
+                <th scope="col">缓动或范围</th>
+                <th scope="col">效果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-head="交互">通用控件</td>
+                <td data-head="时长">150 ms</td>
+                <td data-head="缓动或范围">--fast</td>
+                <td data-head="效果">
+                  文字、背景与按压状态同步变化，按压缩放到 97.6%
+                </td>
+              </tr>
+              <tr>
+                <td data-head="交互">内容进入</td>
+                <td data-head="时长">190 ms</td>
+                <td data-head="缓动或范围">--ease</td>
+                <td data-head="效果">从下方 5 px 进入，透明度从 0.3 到 1</td>
+              </tr>
+              <tr>
+                <td data-head="交互">弹窗</td>
+                <td data-head="时长">200 ms</td>
+                <td data-head="缓动或范围">95% → 100%</td>
+                <td data-head="效果">内容淡入并轻微放大，退出时反向播放</td>
+              </tr>
+              <tr>
+                <td data-head="交互">最近使用筛选</td>
+                <td data-head="时长">230 ms</td>
+                <td data-head="缓动或范围">--motion</td>
+                <td data-head="效果">选中底色横向移动，标题保持原位</td>
+              </tr>
+              <tr>
+                <td data-head="交互">列表选中 / 底部导航</td>
+                <td data-head="时长">265 / 320 ms</td>
+                <td data-head="缓动或范围">--ease</td>
+                <td data-head="效果">选中底色随当前条目平移</td>
+              </tr>
+              <tr>
+                <td data-head="交互">知识库叠纸 / 色片</td>
+                <td data-head="时长">335 / 360 ms</td>
+                <td data-head="缓动或范围">--snap</td>
+                <td data-head="效果">前页扶正，后页和色片相对展开</td>
+              </tr>
+              <tr>
+                <td data-head="交互">主题切换</td>
+                <td data-head="时长">420 ms</td>
+                <td data-head="缓动或范围">cubic-bezier(.3, .05, .24, 1)</td>
+                <td data-head="效果">圆形蒙版扩展至最远角，边缘柔化 12 px</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pair">
+          <div class="box">
+            <h3>键盘与焦点</h3>
+            <ul class="list">
+              <li>
+                <b>Tab / Shift + Tab</b
+                >　顺序移动焦点。按钮支持回车或空格，链接支持回车。
+              </li>
+              <li><b>Esc</b>　关闭预览弹窗。工作台中还可退出专注阅读。</li>
+              <li>
+                <b>工作台快捷键</b>　Ctrl / ⌘ + K
+                打开搜索，方向键选结果，回车打开。随手记用 Ctrl / ⌘ + Enter
+                保存。
+              </li>
+              <li>
+                <b>自定义控件</b>　通用焦点线宽 2 px，向外偏移 2
+                px。提示同时使用图形或文字。
+              </li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>缓动与减少动态效果</h3>
+            <ul class="list">
+              <li><code>--ease　cubic-bezier(.2, .78, .2, 1)</code></li>
+              <li><code>--snap　cubic-bezier(.21, .82, .25, 1)</code></li>
+              <li><code>--motion　cubic-bezier(.22, .74, .2, 1)</code></li>
+              <li>
+                开启系统「减少动态效果」时，关闭位移和展开动画，保留即时的选中色与图标变化。不支持
+                View Transitions 的浏览器直接切换主题。
+              </li>
+            </ul>
+          </div>
+        </div>
+        <details>
+          <summary>
+            实现来源与预览范围<small>Workstation 项目</small
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </summary>
+          <div class="detailsBody">
+            <ul class="list">
+              <li>
+                <code
+                  >src/styles/base.css · home.css · cards.css · tools.css</code
+                >　工作台配色、阅读区、首页布局、项目封面与工具键。
+              </li>
+              <li>
+                <code>src/styles/globals.css · src/components/ui/</code
+                >　基础配色、按钮、复选框、输入框和弹窗。
+              </li>
+              <li>
+                <code>src/app/icons.ts · theme.ts · content.ts</code
+                >　矢量路径、主题过渡和内置示例内容。
+              </li>
+              <li>
+                本文件为独立静态快照。卡片和工具键复用项目样式，表单与弹窗用原生
+                HTML
+                模拟。右侧封面改为规范页内导航。「雪山与海」配色仅用于本规范页。文字对比度按当前主题的文字和阅读纸面计算。
+              </li>
+              <li>
+                导出的 CSS 包含「雪山与海」颜色、卡片渐变和 Neutral 基础变量。将
+                <code>dark</code>
+                类加到根元素可启用暗黑配色。预览不读取工作台个人内容，也不改写工作台设置。
+              </li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer class="frame">
+      <div class="between">
+        <p>Workstation　/　视觉规范</p>
+        <div class="example">
+          <button class="textlink" id="print">打印规范</button
+          ><a class="textlink" href="#overview"
+            >回到顶部
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 15l7-7 7 7" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="modal" aria-labelledby="title">
+      <button class="close" aria-label="关闭">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 5l14 14M19 5 5 19" />
+        </svg>
+      </button>
+      <h3 id="title"></h3>
+      <p id="message"></p>
+      <textarea
+        class="field"
+        id="manual"
+        readonly
+        hidden
+        aria-label="要复制的内容"
+      ></textarea>
+      <div class="example" style="justify-content: flex-end; margin-bottom: 0">
+        <button class="btn" id="confirm">关闭</button>
+      </div>
+    </dialog>
+    <div role="status" id="toast"></div>
+    <script>
+      const questions = [
+        '产品经理',
+        '需求分析',
+        '如何判断一个用户需求，是否值得投入研发资源？',
+        '先找到需求背后的任务，核对出现频率、受影响的人群和现有替代办法。再比较不做的代价与研发、维护的成本。',
+        '例如，用户希望批量导出报表。先观察他们每周导出几次，哪些步骤重复，再用一个合并下载原型检验实际节省的时间。',
+        '交互设计',
+        '设计决策',
+        '如何向团队解释你为什么删掉一个功能入口？',
+        '先回到用户路径，解释入口与主要任务的关系。区分功能无价值和入口位置不合理。',
+        '比较调整前后的任务完成率与查找时间，保留可发现的替代路径。',
+        'AI 产品',
+        '效果评估',
+        '怎样验证一款问答助手给出的答案可靠？',
+        '准备来自实际任务的脱敏题目，覆盖能回答、缺失信息、来源冲突等情况。',
+        '将检索与回答分开检查，逐条核对引用、结论和拒答理由，再对高风险错误进行人工复核。',
+      ]
+      const colors = Object.fromEntries(
+        Array.from(document.querySelectorAll('#workspaceColors tr'), (row) => {
+          const [token, light, dark] = row.querySelectorAll('button')
+          return [
+            token.textContent.trim().slice(2),
+            [light.dataset.copy, dark.dataset.copy],
+          ]
+        }),
+      )
+      const moon =
+        '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3.2a9.1 9.1 0 1 0 11 11Z"/></svg>'
+      const sun =
+        '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>'
+      const fileIcon =
+        '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>'
+      const codeIcon =
+        '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>'
+      const $ = (q) => document.querySelector(q),
+        $$ = (q) => Array.from(document.querySelectorAll(q))
+      const root = document.documentElement,
+        scheme = matchMedia('(prefers-color-scheme:dark)'),
+        reduced = matchMedia('(prefers-reduced-motion:reduce)')
+      let mode = 'system',
+        active,
+        notice
+      function select(group, button) {
+        $$(group + ' button').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === button)),
+        )
+      }
+      function alertText(txt) {
+        clearTimeout(notice)
+        $('#toast').textContent = txt
+        notice = setTimeout(() => ($('#toast').textContent = ''), 2000)
+      }
+      const modal = $('#modal')
+      function openDemo(title, body, raw = '') {
+        $('#title').textContent = title
+        $('#message').textContent = body
+        $('#manual').hidden = !raw
+        $('#manual').value = raw
+        modal.showModal()
+        if (raw) {
+          $('#manual').focus()
+          $('#manual').select()
+        }
+      }
+      $('.close').onclick = $('#confirm').onclick = () => modal.close()
+      modal.onclick = (e) => {
+        if (e.target !== modal) return
+        let r = modal.getBoundingClientRect()
+        if (
+          e.clientX < r.left ||
+          e.clientX > r.right ||
+          e.clientY < r.top ||
+          e.clientY > r.bottom
+        )
+          modal.close()
+      }
+      async function copy(txt, msg = '已复制') {
+        try {
+          await navigator.clipboard.writeText(txt)
+        } catch {
+          const temp = document.createElement('textarea')
+          temp.value = txt
+          temp.style.cssText = 'position:fixed;left:-9999px;top:0'
+          const focus = document.activeElement
+          document.body.append(temp)
+          temp.select()
+          let ok = false
+          try {
+            ok = document.execCommand('copy')
+          } catch {}
+          temp.remove()
+          focus?.focus({ preventScroll: true })
+          if (!ok)
+            return openDemo(
+              '手动复制',
+              '浏览器限制了剪贴板访问，请复制下方已选中的内容。',
+              txt,
+            )
+        }
+        alertText(msg)
+      }
+      $$('[data-copy]').forEach((b) => (b.onclick = () => copy(b.dataset.copy)))
+      $$('[data-icon]').forEach(
+        (b) =>
+          (b.onclick = () =>
+            copy(
+              '<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' +
+                b.querySelector('svg').innerHTML +
+                '</svg>',
+              '已复制 ' + b.dataset.icon + ' 图标',
+            )),
+      )
+      function luminance(hex) {
+        const h = hex.slice(1)
+        return (
+          h.length === 3 ? h.split('').map((c) => c + c) : h.match(/../g)
+        ).reduce((s, c, i) => {
+          const x = parseInt(c, 16) / 255
+          return (
+            s +
+            [0.2126, 0.7152, 0.0722][i] *
+              (x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4))
+          )
+        }, 0.05)
+      }
+      function refresh() {
+        const dark = root.classList.contains('dark'),
+          value = (k) => colors[k][Number(dark)].toUpperCase()
+        select('#appear', $('[data-theme="' + mode + '"]'))
+        $$('[data-color]').forEach((b) => {
+          const v = value(b.dataset.color)
+          const name = b.querySelector('strong')
+          name.textContent = dark ? name.dataset.dark : name.dataset.light
+          b.style.setProperty(
+            '--on',
+            luminance(v) > 0.23 ? '#061420' : '#FFFFFF',
+          )
+          b.lastElementChild.textContent = v
+          b.title = '复制 ' + v
+          b.onclick = () => copy(v, '已复制 ' + v)
+        })
+        $$('[data-ratio]').forEach((el) => {
+          const q =
+            luminance(value('paper')) / luminance(value(el.dataset.ratio))
+          el.textContent = Math.max(q, 1 / q).toFixed(2) + ' ∶ 1'
+        })
+        $('#tryMotion').innerHTML =
+          (dark ? sun : moon) + (dark ? '切换到浅色' : '切换到暗黑')
+        $('#motionStatus').textContent = reduced.matches
+          ? '减少动态效果 · 即时切换'
+          : !document.startViewTransition
+            ? '当前浏览器 · 即时切换'
+            : '420 ms · 圆形扩散'
+      }
+      function setTheme(next, origin) {
+        mode = next
+        const dark = next === 'system' ? scheme.matches : next === 'dark'
+        const apply = () => {
+          root.classList.toggle('dark', dark)
+          refresh()
+        }
+        active?.skipTransition()
+        active = null
+        if (
+          !origin ||
+          root.classList.contains('dark') === dark ||
+          reduced.matches ||
+          !document.startViewTransition
+        ) {
+          apply()
+          return
+        }
+        const r = origin.getBoundingClientRect(),
+          x = r.left + r.width / 2,
+          y = r.top + r.height / 2
+        root.style.setProperty('--theme-origin', x + 'px ' + y + 'px')
+        root.style.setProperty(
+          '--theme-radius',
+          Math.hypot(
+            Math.max(x, innerWidth - x),
+            Math.max(y, innerHeight - y),
+          ) + 'px',
+        )
+        root.style.viewTransitionName = 'theme-snapshot'
+        const change = document.startViewTransition(() => {
+          if (active !== change) return
+          root.style.viewTransitionName = 'none'
+          apply()
+        })
+        active = change
+        change.finished.then(() => {
+          if (active === change) active = null
+          if (!active) {
+            root.style.viewTransitionName = ''
+            root.style.removeProperty('--theme-origin')
+            root.style.removeProperty('--theme-radius')
+          }
+        })
+      }
+      $$('[data-theme]').forEach(
+        (b) => (b.onclick = () => setTheme(b.dataset.theme, b)),
+      )
+      $('#tryMotion').onclick = (e) =>
+        setTheme(
+          root.classList.contains('dark') ? 'light' : 'dark',
+          e.currentTarget,
+        )
+      scheme.addEventListener('change', () => {
+        if (mode === 'system') setTheme('system')
+      })
+      reduced.addEventListener('change', refresh)
+      setTheme('system')
+      let number = 0
+      $('#another').onclick = () => {
+        number = (number + 5) % questions.length
+        $('#questionTopic').innerHTML =
+          '<span>' + questions[number] + ' · </span>' + questions[number + 1]
+        $('.question').textContent = questions[number + 2]
+      }
+      $('#answer').onclick = () =>
+        openDemo(
+          questions[number + 2],
+          questions[number + 3] + '\n\n' + questions[number + 4],
+        )
+      $('#article').onclick = () =>
+        openDemo(
+          $('.leafTitle').textContent,
+          '先让受访者回忆最近一次真实操作，询问在哪一步用到了 AI。\n\n追问：哪些回答需要人工确认？如果助手明天无法使用，哪些工作会受影响？',
+        )
+      const allColors = $('#allColors'),
+        panels = $$('#colors details')
+      function panelState() {
+        let expanded = panels.every((el) => el.open)
+        allColors.firstChild.textContent = expanded
+          ? '收起全部色值 '
+          : '展开全部色值 '
+        allColors.lastElementChild.style.transform = expanded
+          ? 'rotate(180deg)'
+          : ''
+        allColors.setAttribute('aria-expanded', expanded)
+      }
+      allColors.onclick = () => {
+        let expand = !panels.every((el) => el.open)
+        panels.forEach((d) => (d.open = expand))
+      }
+      panels.forEach((d) => d.addEventListener('toggle', panelState))
+      $('#export').onclick = () => {
+        const url = URL.createObjectURL(
+          new Blob([$('#tokens').textContent], { type: 'text/css' }),
+        )
+        const a = document.createElement('a')
+        a.href = url
+        a.download = 'workstation-tokens.css'
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(url), 5000)
+      }
+      const widths = {
+        1440: [
+          '宽屏桌面',
+          '1140 px，两侧各留 150 px',
+          '1.38 ∶ 1.08 ∶ 1',
+          '18 px',
+          '工具区位于右侧，最近使用列表占较宽的一栏。',
+        ],
+        900: [
+          '紧凑桌面',
+          '828 px，宽度为视口的 92%',
+          '1.2 ∶ 1 ∶ 1',
+          '14 px',
+          '两个主项目各占两行，右侧小卡纵向排列。',
+        ],
+        390: [
+          '手机',
+          '356 px，两侧各留 17 px',
+          '1 ∶ 1',
+          '10 px',
+          '常用工具移到最近使用之前，工具键排列为两列。',
+        ],
+      }
+      $$('[data-width]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            select('#widthPicker', b)
+            let w = b.dataset.width,
+              [name, width, cols, gap, desc] = widths[w]
+            $('.mock').classList.toggle('phone', w === '390')
+            $('.mock').style.gridTemplateColumns =
+              w === '900' ? '1.2fr 1fr 1fr' : ''
+            $('#metrics').innerHTML =
+              '<h3>' +
+              name +
+              ' · ' +
+              w +
+              ' px</h3><ul class="list"><li><b>内容区</b>　' +
+              width +
+              '</li><li><b>列宽比例</b>　' +
+              cols +
+              '</li><li><b>卡片间距</b>　' +
+              gap +
+              '</li><li>' +
+              desc +
+              '</li></ul>'
+          }),
+      )
+      $('[data-width="1440"]').click()
+      $$('[data-size]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            select('#sizes', b)
+            let n = Number(b.dataset.size)
+            let pad = { 24: 8, 32: 12, 36: 16, 40: 24 }[n]
+            $$('#actions button').forEach((el) => {
+              el.style.height = n + 'px'
+              el.style.fontSize = n === 24 ? '12px' : '14px'
+              if (el.dataset.btn === 'icon') {
+                el.style.width = n + 'px'
+                el.style.padding = '0'
+                el.firstElementChild.style.width =
+                  el.firstElementChild.style.height = n === 24 ? '12px' : '16px'
+              } else el.style.paddingInline = pad + 'px'
+            })
+            $('#sizeLabel').textContent =
+              '高 ' + n + ' px　·　水平内边距 ' + pad + ' px　·　圆角 8 px'
+          }),
+      )
+      $('[data-size="36"]').click()
+      $$('[data-btn]').forEach(
+        (b) =>
+          (b.onclick = () =>
+            openDemo(
+              (b.textContent || '图标按钮') + ' · ' + b.dataset.btn,
+              '这是基础按钮与弹窗的交互预览，不会更改任何项目。\n\n弹窗内边距 24 px，圆角 10 px。按 Esc 或点击外部区域即可关闭。',
+            )),
+      )
+      const project = $('#project')
+      function resetError() {
+        project.removeAttribute('aria-invalid')
+        $('#demoError').hidden = true
+      }
+      project.oninput = resetError
+      $('#demo').onreset = resetError
+      $('#demo').onsubmit = (e) => {
+        e.preventDefault()
+        if (!project.value.trim()) {
+          project.setAttribute('aria-invalid', 'true')
+          $('#demoError').hidden = false
+          $('#demoError').textContent = '请输入项目名称。'
+          project.focus()
+          return
+        }
+        openDemo(
+          '项目预览',
+          project.value.trim() +
+            '\n' +
+            ($('#demo textarea').value.trim() || '暂无说明') +
+            '\n\n' +
+            ($('#demo input[type=checkbox]').checked
+              ? '显示在项目空间'
+              : '不在项目空间显示'),
+        )
+      }
+      $$('[data-filter]').forEach(
+        (b, index) =>
+          (b.onclick = () => {
+            select('#filter', b)
+            $('#filter').style.setProperty('--position', index)
+            const f = b.dataset.filter
+            $('#recent').innerHTML =
+              [
+                ['文稿', 'AI 产品调研方法与访谈提纲', 'file', '#type'],
+                ['项目', 'Workstation', 'code', '#overview'],
+              ]
+                .filter((a) => f === '全部' || a[0] === f)
+                .map(
+                  ([k, v, g, link]) =>
+                    '<a href="' +
+                    link +
+                    '">' +
+                    (g === 'file' ? fileIcon : codeIcon) +
+                    '<span>' +
+                    v +
+                    '</span><small>' +
+                    k +
+                    '</small></a>',
+                )
+                .join('') ||
+              '<p>暂时没有工具使用记录，切换到「全部」查看其他内容。</p>'
+          }),
+      )
+      $('[data-filter="全部"]').click()
+      const links = $$('nav a')
+      function mark() {
+        const active =
+          links
+            .filter(
+              (a) =>
+                $(a.hash).getBoundingClientRect().top <
+                $('.top').offsetHeight + 95,
+            )
+            .pop() || links[0]
+        links.forEach((a) => {
+          if (a === active) a.setAttribute('aria-current', 'location')
+          else a.removeAttribute('aria-current')
+        })
+        const nav = $('nav')
+        if (nav.scrollWidth > nav.clientWidth)
+          nav.scrollLeft +=
+            active.getBoundingClientRect().left -
+            nav.getBoundingClientRect().left +
+            (active.offsetWidth - nav.clientWidth) / 2
+      }
+      addEventListener('scroll', mark, { passive: true })
+      addEventListener('resize', mark)
+      mark()
+      let opened = []
+      addEventListener('beforeprint', () => {
+        opened = $$('details:not([open])')
+        opened.forEach((el) => (el.open = true))
+      })
+      addEventListener('afterprint', () =>
+        opened.forEach((el) => (el.open = false)),
+      )
+      $('#print').onclick = () => window.print()
+    </script>
+  </body>
+</html>

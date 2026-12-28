@@ -1,7 +1,9 @@
 import { Fragment, useState, type CSSProperties } from 'react'
+import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
 import { pages } from './content'
 import { clock, quiz, type Entry } from './model'
-import { Brand, Icon, Open, Square } from './Shared'
+import { Brand, Icon, Open, Square, ThemeToggle } from './Shared'
 import { arrowKeys } from './keyboard'
 import { useWorkspace } from './workspace'
 import Memo from './Memo'
@@ -60,7 +62,7 @@ function Entries() {
             <div className={'entry' + (selected ? ' sel' : '')}>
               <Icon name={item.icon} />
               <button
-                className="pick"
+                className="control pick"
                 aria-current={selected || undefined}
                 onClick={() => go(page, item)}
               >
@@ -90,11 +92,11 @@ function TextTools({ item }: { item: Entry }) {
       <h2>{item.name}</h2>
       {item.id === 'countText' ? (
         <>
-          <textarea
+          <Textarea
             aria-label="统计文本"
             placeholder="输入或粘贴文字"
             id="txt"
-            className="bigtext"
+            className="mb-4 max-h-[50dvh] min-h-60"
             value={countText}
             onChange={(e) => setCountText(e.target.value)}
           />
@@ -105,11 +107,11 @@ function TextTools({ item }: { item: Entry }) {
         </>
       ) : (
         <>
-          <textarea
+          <Textarea
             aria-label="JSON 内容"
             placeholder="粘贴 JSON"
             id="raw"
-            className="bigtext"
+            className="mb-4 max-h-[50dvh] min-h-60"
             spellCheck={false}
             value={raw}
             onChange={(e) => {
@@ -118,9 +120,7 @@ function TextTools({ item }: { item: Entry }) {
             }}
           />
           <div className="between">
-            <button className="primary" onClick={format}>
-              格式化
-            </button>
+            <Button onClick={format}>格式化</Button>
             <span id="result" role="status">
               {result}
             </span>
@@ -147,15 +147,15 @@ function Article({ item }: { item: Entry }) {
       <h2>{item.source || item.name}</h2>
       {item.example ? (
         <>
-          <button
-            className="soft"
+          <Button
+            variant="secondary"
             aria-controls="answer"
             aria-expanded={expanded}
             onClick={() => setExpanded(!expanded)}
           >
             {expanded ? '收起' : '展开'}回答思路
-            <Icon name="down" />
-          </button>
+            <Icon name={expanded ? 'up' : 'down'} />
+          </Button>
           <div id="answer" hidden={!expanded}>
             <h3>回答思路</h3>
             <p>{item.body}</p>
@@ -175,24 +175,25 @@ export default function Reader({ listing }: { listing: boolean }) {
   const index = pages.findIndex(([id]) => id === page)
   const [, glyph, title] = pages[index]
   const shuffle = (
-    <button
-      className="light"
+    <Button
+      variant="ghost"
+      size="sm"
       data-do="shuffle"
       onClick={() => go('interview', quiz[(question + 1) % quiz.length])}
     >
       <Icon name="shuffle" />
       换一题
-    </button>
+    </Button>
   )
   const manage =
     page === 'resource' ? (
-      <button className="light" onClick={() => show('pins')}>
+      <Button variant="ghost" size="sm" onClick={() => show('pins')}>
         自定义常用工具
-      </button>
+      </Button>
     ) : page === 'projects' ? (
-      <button className="light" onClick={() => show('organize')}>
+      <Button variant="ghost" size="sm" onClick={() => show('organize')}>
         管理项目
-      </button>
+      </Button>
     ) : null
   return (
     <>
@@ -201,10 +202,17 @@ export default function Reader({ listing }: { listing: boolean }) {
           <div className="header">
             <Brand />
             <div className="tools">
-              <button className="search" onClick={() => show('search')}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => show('search')}
+              >
                 <Icon name="search" />
-                搜索<kbd>Ctrl K</kbd>
-              </button>
+                搜索
+                <kbd className="min-[821px]:max-[1050px]:hidden max-[440px]:hidden">
+                  Ctrl K
+                </kbd>
+              </Button>
               <Square
                 label="设置"
                 icon="setting"
@@ -219,32 +227,36 @@ export default function Reader({ listing }: { listing: boolean }) {
                 {manage}
                 {page === 'interview' && shuffle}
                 {page === 'library' && (
-                  <button className="light" onClick={() => show('notes')}>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => show('notes')}
+                  >
                     <Icon name="history" />
                     笔记历史
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
             {listing ? <Directory /> : <Entries />}
           </div>
           <div className="asidefoot">
-            <button className="light" onClick={() => show('recent')}>
+            <Button variant="ghost" size="sm" onClick={() => show('recent')}>
               <Icon name="history" />
               最近使用
-            </button>
-            <button className="light" onClick={() => show('quick')}>
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => show('quick')}>
               <Icon name="note" />
               随手记
-            </button>
-            <button className="light" onClick={() => show('settings')}>
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => show('settings')}>
               设置
-            </button>
+            </Button>
           </div>
         </aside>
         <main aria-label="内容区">
           <div className="bar">
-            <div className="flex crumb">
+            <div className="inlineRow crumb">
               <Square
                 className="back"
                 label="返回列表"
@@ -257,13 +269,15 @@ export default function Reader({ listing }: { listing: boolean }) {
             <div className="tools">
               {manage}
               {current.example && shuffle}
+              <ThemeToggle />
               {current.created && (
-                <button
-                  className="light"
+                <Button
+                  variant="ghost"
+                  size="sm"
                   onClick={() => show({ removeNote: current.id })}
                 >
                   删除笔记
-                </button>
+                </Button>
               )}
               {!listing && (
                 <Square
@@ -297,6 +311,7 @@ export default function Reader({ listing }: { listing: boolean }) {
         >
           {pages.map(([id, icon, label]) => (
             <button
+              className="control"
               key={id}
               aria-current={id === page ? 'page' : undefined}
               onClick={() => go(id)}

@@ -15,25 +15,6 @@
   gap: 12px;
   align-items: center;
 }
-#ground .secHead > .light {
-  font-weight: 500;
-  color: #34618b;
-  padding: 7px 6px;
-  gap: 6px;
-  font-size: 13px;
-}
-#ground .secHead > .light:hover {
-  background: #e4f2ff;
-}
-#ground .secHead > .light .i {
-  transition: transform 195ms var(--motion);
-}
-#ground [data-do='recent']:hover .i {
-  transform: translateX(2px);
-}
-#ground [data-do='pins']:hover .i {
-  transform: rotate(10deg);
-}
 #ground h2 {
   letter-spacing: -0.03em;
 }
@@ -42,14 +23,14 @@
 }
 #ground #sampleTag {
   font-size: 12px;
-  color: #4a6e8b;
+  color: var(--slate);
 }
 #ground #filter {
   margin: 0 auto 0 4px;
   border-radius: 12px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: #e6f1fb;
+  background: var(--ice);
   padding: 4px;
   gap: 0;
   min-width: 0;
@@ -64,22 +45,22 @@
   box-shadow:
     0 1px 4px #235b8d1b,
     0 1px 1px #235b8d09;
-  background: #fff;
+  background: var(--raised);
   transition: transform 230ms var(--motion);
 }
 #ground #filter button {
   font-size: 13px;
   min-height: 28px;
   min-width: 48px;
-  color: #456381;
+  color: var(--slate);
   background: none;
 }
 #ground #filter button[aria-pressed='true'] {
-  color: #135d99;
+  color: var(--deep);
   font-weight: 650;
 }
 #ground #filter button:is(:hover, :focus-visible) {
-  color: #0c5694;
+  color: var(--deep);
 }
 #ground #filter button:focus-visible {
   outline-offset: 0;
@@ -97,10 +78,14 @@
 }
 #ground #trail {
   padding: 10px;
-  border: 1px solid #dcebf7;
-  background: linear-gradient(123deg, #fffffffb, #f7fbff);
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    123deg,
+    light-dark(#fffffffb, #17273a),
+    light-dark(#f7fbff, #142235)
+  );
   box-shadow:
-    inset 0 1px 1px #fff,
+    inset 0 1px 1px var(--rim),
     0 7px 24px #3875ac07;
   --cursorY: 10px;
   --cursorH: var(--rowSize);
@@ -113,7 +98,11 @@
   inset: 0 10px auto;
   transform: translateY(var(--cursorY));
   height: var(--cursorH);
-  background: linear-gradient(94deg, #e0f1ff, #edf7ff);
+  background: linear-gradient(
+    94deg,
+    light-dark(#e0f1ff, #213e59),
+    light-dark(#edf7ff, #1f364e)
+  );
   border-radius: 13px;
   opacity: 0;
   transition: opacity 0.14s;
@@ -142,7 +131,7 @@
 }
 #ground #trail .record:active {
   transform: none;
-  background: #cee7fe85;
+  background: light-dark(#cee7fe85, #4a82b560);
 }
 #ground #trail .record + .record:after {
   content: '';
@@ -151,7 +140,7 @@
   top: 0;
   left: 70px;
   right: 17px;
-  background: #dfecf6;
+  background: var(--line);
   transition: opacity 0.17s;
   pointer-events: none;
 }
@@ -177,13 +166,13 @@
 }
 .rName {
   font-weight: 590;
-  color: #183c5b;
+  color: var(--ink);
   font-size: 15px;
 }
 .rIntro,
 .rMeta {
   font-size: 13px;
-  color: #55708a;
+  color: var(--slate);
   font-weight: 400;
 }
 .rMeta {
@@ -192,7 +181,7 @@
 }
 #ground .rMeta time {
   font-size: 12px;
-  color: #52718e;
+  color: var(--slate);
   line-height: 1.5;
 }
 .rGo {
@@ -202,7 +191,7 @@
   place-items: center;
   justify-self: end;
   border-radius: 50%;
-  color: #476e92;
+  color: var(--workspace-secondary);
   transition:
     background-color 0.17s,
     color 0.17s;
@@ -214,14 +203,14 @@
   transition: transform 0.17s var(--motion);
 }
 #trail .record:is(:hover, :focus-visible) .rGo {
-  background: #fff;
-  color: #125c96;
+  background: var(--raised);
+  color: var(--deep);
 }
 #trail .record:is(:hover, :focus-visible) .rGo .i {
   transform: translateX(0);
 }
 #trail .record:is(:hover, :focus-visible) .rName {
-  color: #0c568e;
+  color: var(--deep);
 }
 .token {
   width: 39px;
@@ -229,7 +218,7 @@
   position: relative;
   display: block;
   justify-self: center;
-  color: #2165ad;
+  color: var(--lake);
 }
 .token i,
 .token b,
@@ -350,6 +339,7 @@
 }
 .tn-link i,
 .tn-tool i {
+  color: #2165ad;
   display: grid;
   place-items: center;
   inset: 10%;
@@ -370,7 +360,7 @@
   justify-items: center;
   text-align: center;
   padding: 26px;
-  color: #476687;
+  color: var(--slate);
   line-height: 1.75;
 }
 .noRecent {
@@ -379,9 +369,9 @@
   width: 48px;
   height: 48px;
   border-radius: 15px;
-  background: #e6f4ff;
+  background: var(--ice);
   margin-bottom: 12px;
-  color: #2d6ea9;
+  color: var(--lake);
 }
 .noRecent svg.i {
   height: 23px;
@@ -391,11 +381,16 @@
   display: block;
 }
 .toolTray {
-  background: linear-gradient(142deg, #dfedff, #d0e7fa 62%, #c0e0f6);
+  background: linear-gradient(
+    142deg,
+    light-dark(#dfedff, #203650),
+    light-dark(#d0e7fa, #1b3047) 62%,
+    light-dark(#c0e0f6, #172c42)
+  );
   box-shadow:
-    inset 0 1px 1px #ffffffb3,
+    inset 0 1px 1px var(--rim),
     inset 0 -1px 1px #518abd14;
-  border: 1px solid #c8e0f4;
+  border: 1px solid var(--rim);
   padding: 16px 16px 9px;
   display: flex;
   flex-direction: column;
@@ -410,7 +405,7 @@
   margin: 0;
 }
 #ground .launchTool {
-  --shade: #a8cbe8;
+  --shade: light-dark(#a8cbe8, #0a1827);
   display: flex;
   gap: 11px;
   position: relative;
@@ -421,7 +416,7 @@
   min-width: 0;
   padding: 8px 14px;
   margin: 0 0 3px;
-  color: #143d60;
+  color: var(--ink);
   justify-content: flex-start;
   align-items: center;
   font-size: 14px;
@@ -448,22 +443,26 @@
 }
 #ground .launchTool::after {
   z-index: -1;
-  background: linear-gradient(164deg, #fff, #eef7ff);
+  background: linear-gradient(
+    164deg,
+    light-dark(#fff, #2e4865),
+    light-dark(#eef7ff, #253d55)
+  );
   box-shadow:
-    inset 1px 1px #fff,
-    inset -1px -1px #cde3f4;
+    inset 1px 1px var(--rim),
+    inset -1px -1px light-dark(#cde3f4, #1b3149);
   transition:
     transform 140ms var(--motion),
     background-color 0.12s,
     box-shadow 0.14s;
 }
 #ground .launchTool:is(:hover, :focus-visible) {
-  color: #0d548b;
+  color: light-dark(#135f9f, #c2e5ff);
 }
 #ground .launchTool:is(:hover, :focus-visible):after {
-  background: white;
+  background: light-dark(#fff, #365678);
   box-shadow:
-    inset 0 0 0 1px #fff,
+    inset 0 0 0 1px var(--rim),
     0 1px 9px #3d87c52b;
 }
 #ground .launchTool:focus-visible {
@@ -482,7 +481,7 @@
   place-items: center;
   width: 25px;
   height: 27px;
-  color: #2069a4;
+  color: var(--lake);
 }
 .badgeKey svg.i {
   width: 23px;
@@ -491,7 +490,7 @@
 }
 .toolLaunch {
   margin-left: auto;
-  color: #587997;
+  color: light-dark(#506e8b, #b0cde6);
 }
 .toolLaunch .i {
   width: 14px;
@@ -543,10 +542,10 @@
   transition: transform 190ms;
 }
 .glyph2 {
-  color: #1b4066;
+  color: light-dark(#1b4066, #d2e8ff);
 }
 .glyph3 {
-  color: #258d9b;
+  color: light-dark(#258d9b, #73d9da);
 }
 .glyph3 .i,
 .glyph2 .i {
@@ -583,21 +582,6 @@
   padding: 0 4px;
   min-height: 31px;
 }
-#ground .allTools button {
-  padding: 6px;
-  gap: 3px;
-  font-weight: 500;
-  white-space: nowrap;
-  font-size: 13px;
-  color: #214e75;
-}
-#ground .allTools button:hover {
-  background: #ffffff75;
-}
-#ground .allTools button .i {
-  height: 13px;
-  width: 13px;
-}
 #ground .allTools .hint {
   margin-left: auto;
   min-width: 0;
@@ -606,15 +590,13 @@
   text-overflow: ellipsis;
   font-size: 12px;
   height: auto;
-  color: #31577a;
+  color: var(--workspace-secondary);
   background: none;
   width: auto;
 }
 #ground .selectKeys {
   grid-column: 1/-1;
   place-self: center;
-  background: #fff;
-  color: #145789;
 }
 #ground #toolset:has(> :nth-child(-n + 2):last-child) {
   grid-auto-rows: auto;
@@ -684,7 +666,7 @@
   }
   #ground .launchTool:is(:hover, :focus-visible) .toolLaunch {
     transform: translate(2px, -1px);
-    color: #16598c;
+    color: var(--deep);
   }
   #ground .launchTool:is(:active):after,
   #ground .launchTool:is(:active) > span {
@@ -694,9 +676,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   #ground .launchTool:is(:active):after {
-    background: #dceeff;
+    background: var(--selected);
   }
-  #ground .secHead .light:hover .i,
   #ground .rGo .i {
     transform: none;
   }
@@ -761,9 +742,6 @@
   #ground .secHead {
     min-height: 37px;
   }
-  #ground .secHead > .light {
-    font-size: 12px;
-  }
   #ground #trail .record {
     grid-template-columns: 36px minmax(0, 1fr) 62px;
     gap: 10px;
@@ -787,9 +765,6 @@
     gap: 5px;
     padding: 0;
   }
-  #ground .allTools button {
-    font-size: 12px;
-  }
 }
 @media (min-width: 761px) and (max-width: 846px) {
   #ground > .inner {
@@ -800,10 +775,6 @@
   }
   #ground #filter button {
     min-width: 34px;
-  }
-  #ground .secHead > .light {
-    padding-inline: 0;
-    gap: 3px;
   }
   #ground .rMeta {
     display: none;
@@ -944,13 +915,6 @@
     margin-top: 6px;
     gap: 12px;
   }
-  #ground .allTools button {
-    font-size: 13px;
-  }
-  #ground .secHead > .light {
-    font-size: 13px;
-    padding-right: 0;
-  }
   #ground .rCopy {
     gap: 3px;
   }
@@ -998,7 +962,11 @@
     translate 0.17s var(--motion);
 }
 #ground #trail.tracking::before {
-  background: linear-gradient(100deg, #dfefff, #eaf5ff);
+  background: linear-gradient(
+    100deg,
+    light-dark(#dfefff, #213e59),
+    light-dark(#eaf5ff, #1f364e)
+  );
 }
 #ground .toolName {
   font-weight: 520;
@@ -1008,11 +976,11 @@
 }
 #ground .rIntro,
 #ground .rMeta {
-  color: #486982;
+  color: var(--slate);
 }
 #ground .record:is(:hover, :focus-visible) .rIntro,
 #ground .record:is(:hover, :focus-visible) .rMeta {
-  color: #375c7c;
+  color: var(--workspace-secondary);
 }
 @media (max-width: 760px) {
   #ground .toolTray:has(.launchTool:last-child:nth-child(-n + 4)) #toolset {

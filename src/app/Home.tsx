@@ -1,5 +1,6 @@
+import { Button } from '@/components/ui/button'
 import { articles, clock, quiz, type Entry } from './model'
-import { Brand, Icon, Open, Square } from './Shared'
+import { Brand, Icon, Open, Square, ThemeToggle } from './Shared'
 import { useWorkspace } from './workspace'
 import Recent from './Recent'
 import FrequentTools from './FrequentTools'
@@ -33,6 +34,7 @@ function Practice() {
         </span>
       </Open>
       <button
+        className="control"
         id="another"
         onClick={() => setQuestion((question + 1) % quiz.length)}
       >
@@ -118,6 +120,7 @@ export default function Home() {
         <header>
           <Brand />
           <button
+            className="control"
             id="finder"
             aria-label="搜索项目、工具和内容"
             onClick={() => show('search')}
@@ -126,14 +129,16 @@ export default function Home() {
             搜索项目、工具和内容<kbd>Ctrl K</kbd>
           </button>
           <div className="tools">
-            <button
-              className="light"
+            <Button
+              variant="ghost"
+              size="sm"
               aria-label="新建随手记"
               onClick={() => show('quick')}
             >
               <Icon name="note" />
-              随手记
-            </button>
+              <span className="max-[760px]:hidden">随手记</span>
+            </Button>
+            <ThemeToggle />
             <Square
               label="设置"
               icon="setting"
@@ -146,22 +151,27 @@ export default function Home() {
             {failed && (
               <div className="warn" role="alert">
                 读取本机数据失败。请检查存储权限并复制未保存的内容。
-                <button className="light" onClick={() => location.reload()}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => location.reload()}
+                >
                   重新加载
-                </button>
+                </Button>
               </div>
             )}
             <div className="secHead">
               <h1>项目空间</h1>
-              <div className="flex">
-                <button
-                  className="light"
+              <div className="inlineRow">
+                <Button
+                  variant="outline"
+                  size="sm"
                   data-do="addProject"
                   onClick={() => show('addProject')}
                 >
                   <Icon name="plus" />
                   添加项目
-                </button>
+                </Button>
                 <Square
                   label="管理项目"
                   icon="dots"

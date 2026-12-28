@@ -3,6 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the saved scheme before the first paint, even while React loads.
+      try {
+        const theme = localStorage.getItem('workstation.theme')
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.style.colorScheme = theme
+        }
+      } catch {
+        // Storage may be blocked. The browser will use the system scheme.
+      }
+      const root = document.documentElement
+      root.classList.toggle(
+        'dark',
+        root.style.colorScheme
+          ? root.style.colorScheme === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches,
+      )
+    </script>
     <title>Workstation</title>
   </head>
   <body>

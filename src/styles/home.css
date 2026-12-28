@@ -1,12 +1,5 @@
 :root {
-  --ocean: #165e9b;
-  --mist: #ddf0ff;
   --width: min(1112px, 88%);
-  --hairline: #1e578624;
-}
-body:has(#launch) {
-  background: white;
-  color: #143351;
 }
 #launch {
   display: block;
@@ -45,54 +38,36 @@ body:has(#launch) {
 }
 #launch .monogram {
   font-size: 31px;
-  color: #186eaf;
+  color: var(--lake);
 }
 #finder {
   display: flex;
   justify-content: flex-start;
   gap: 11px;
-  background: #ffffffa8;
-  border: 1px solid #fff;
-  color: #456984;
+  background: var(--control);
+  border: 1px solid var(--hairline);
+  color: var(--slate);
   font-size: 14px;
   min-height: 42px;
   border-radius: 11px;
   padding: 7px 13px;
-  box-shadow:
-    0 2px 6px #245e8905,
-    inset 0 1px white;
+  box-shadow: 0 2px 6px #245e8904;
 }
 #finder:hover {
-  background: white;
+  background: var(--raised);
 }
 #finder kbd {
   margin-left: auto;
   border-radius: 5px;
-  color: #456984;
+  color: var(--slate);
   padding: 1px 5px;
-  border: 1px solid #d4e3f1;
+  border: 1px solid var(--line);
   white-space: nowrap;
 }
 #launch header .tools {
   justify-content: flex-end;
   gap: 13px;
-  color: #264c70;
-}
-#launch header .tools .light {
-  font-size: 14px;
-  color: #214865;
-  padding: 8px 12px;
-}
-#launch header .tools button:hover {
-  background: #fff8;
-}
-#launch header .tools .i {
-  width: 19px;
-  height: 19px;
-}
-#launch header .tools .sq .i {
-  width: 21px;
-  height: 21px;
+  color: var(--workspace-secondary);
 }
 .opening {
   display: grid;
@@ -110,7 +85,7 @@ body:has(#launch) {
   font-weight: 650;
   line-height: 1.4;
   margin: 0;
-  color: #153754;
+  color: var(--ink);
 }
 #launch h1 {
   font-size: 22px;
@@ -122,23 +97,8 @@ body:has(#launch) {
   gap: 10px;
   min-height: 36px;
 }
-.secHead .light {
-  color: #305677;
-  font-size: 14px;
-  gap: 6px;
-}
-.secHead .light .i {
-  height: 17px;
-  width: 17px;
-}
-.opening .secHead button:hover {
-  background: #ffffff94;
-}
-#shelf .secHead .flex {
+#shelf .secHead .inlineRow {
   gap: 1px;
-}
-.secHead .sq .i {
-  stroke-width: 3px;
 }
 #projectIndex {
   margin-top: 17px;
@@ -168,13 +128,13 @@ body:has(#launch) {
 }
 .launchTool:hover,
 .launchTool:focus-visible {
-  background: #ffffff83;
+  background: var(--float-hover);
 }
 .launchTool > .i {
   margin-left: auto;
   width: 15px;
   height: 15px;
-  color: #3f6686;
+  color: var(--workspace-secondary);
   transition: transform 0.2s var(--ease);
 }
 .launchTool:hover > .i {
@@ -185,7 +145,7 @@ body:has(#launch) {
   justify-content: center;
   align-items: center;
   width: 24px;
-  color: #1e5a8d;
+  color: var(--deep);
 }
 .toolGlyph .i {
   stroke-width: 1.8;
@@ -206,20 +166,10 @@ body:has(#launch) {
   border-top: 1px solid var(--hairline);
   margin-top: auto;
 }
-.allTools button {
-  color: #285982;
-  font-size: 14px;
-  margin-left: -4px;
-  padding: 4px;
-}
-.allTools button .i {
-  width: 15px;
-  height: 15px;
-}
 .allTools > span {
   height: 12px;
   width: 1px;
-  background: #abc5db;
+  background: var(--hairline);
 }
 #ground {
   padding-block: clamp(30px, 4.4vh, 60px) 40px;
@@ -231,7 +181,7 @@ body:has(#launch) {
 }
 #sampleTag {
   font-size: 12px;
-  color: #566e82;
+  color: var(--slate);
 }
 #ground .secHead {
   gap: 30px;
@@ -246,7 +196,7 @@ body:has(#launch) {
 }
 #filter button {
   font-size: 14px;
-  color: #566e80;
+  color: var(--slate);
   min-height: 34px;
   min-width: 56px;
   position: relative;
@@ -256,7 +206,7 @@ body:has(#launch) {
 }
 #filter button[aria-pressed='true'] {
   font-weight: 600;
-  color: var(--ocean);
+  color: var(--deep);
 }
 #filter:before {
   content: '';
@@ -290,7 +240,7 @@ body:has(#launch) {
   background: #f5faff;
 }
 .record time {
-  color: #546e86;
+  color: var(--slate);
   font-size: 13px;
 }
 .record time {
@@ -298,7 +248,7 @@ body:has(#launch) {
   font-variant-numeric: tabular-nums;
 }
 .record:hover .name {
-  color: #185e99;
+  color: var(--deep);
 }
 #trail.sample .record {
   grid-template-columns: 28px minmax(0, 1fr) 23% 22px;
@@ -312,7 +262,7 @@ body:has(#launch) {
   overflow: auto;
 }
 #panel .shortError {
-  color: #993929;
+  color: var(--danger);
   font-size: 13px;
 }
 #panel .row .i {
@@ -408,7 +358,7 @@ body:has(#launch) {
     padding: 0;
     justify-content: center;
     font-size: 0;
-    color: #244765;
+    color: var(--workspace-secondary);
   }
   #finder .i {
     width: 20px;
@@ -416,17 +366,6 @@ body:has(#launch) {
   }
   #finder kbd {
     display: none;
-  }
-  #launch header .tools .light {
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    font-size: 0;
-    gap: 0;
-  }
-  #launch header .tools .light .i {
-    width: 20px;
-    height: 20px;
   }
   #blue {
     background: linear-gradient(130deg, #f3faff, #def0ff 57%, #d1ebff);
@@ -438,10 +377,6 @@ body:has(#launch) {
   #launch h1,
   #launch h2 {
     font-size: 19px;
-  }
-  .secHead .light {
-    font-size: 13px;
-    padding: 5px;
   }
   .secHead {
     min-height: 32px;
@@ -474,9 +409,6 @@ body:has(#launch) {
   .allTools {
     margin-top: 9px;
     padding-top: 8px;
-  }
-  .allTools button {
-    font-size: 13px;
   }
   #ground {
     padding-top: 23px;
@@ -515,9 +447,6 @@ body:has(#launch) {
   :root {
     --width: calc(100% - 34px);
   }
-  #launch .brand .i {
-    display: none;
-  }
   #launch header .brand {
     font-size: 18px;
   }
@@ -548,8 +477,20 @@ body:has(#launch) {
 #ground #sampleTag.inactive {
   visibility: hidden;
 }
-@media (max-width: 380px) {
+@media (max-width: 365px) {
+  #launch header .brand {
+    font-size: 17px;
+    gap: 5px;
+  }
+  #launch header .monogram {
+    font-size: 22px;
+  }
+  #launch header {
+    gap: 0;
+  }
+}
+@media (max-width: 345px) {
   #launch .brand .i {
-    display: block;
+    display: none;
   }
 }
