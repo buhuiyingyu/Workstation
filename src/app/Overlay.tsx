@@ -14,20 +14,18 @@ import { builtIn, clock, parseUrl, tools, type Panel } from './model'
 import { Icon, Open } from './Shared'
 import { arrowKeys } from './keyboard'
 import Memo from './Memo'
+import Recent from './Recent'
 import { useWorkspace } from './workspace'
 
 const titles = {
-  switcher: '工作台',
-  settings: '工作台设置',
   search: '搜索工作台',
   quick: '随手记',
   notes: '笔记历史',
   addProject: '添加项目',
   organize: '管理项目',
-  pins: '自定义常用工具',
+  pins: '自定义常用网站和工具',
   recent: '最近使用',
   clearHistory: '清空最近使用？',
-  help: '快捷键与存储',
 }
 function AddProject() {
   const { data, links, change, show, notify } = useWorkspace()
@@ -100,7 +98,7 @@ function Pins() {
         const ids = new FormData(e.currentTarget).getAll('site').map(String)
         if (change({ tools: ids })) {
           show(null)
-          notify('已更新常用工具')
+          notify('已更新常用网站和工具')
         }
       }}
     >
@@ -204,54 +202,16 @@ function Search() {
           )
         ) : (
           <p className="empty" role="status">
-            没有匹配的内容，试试其他关键词。
+            没有匹配的内容
           </p>
         )}
       </div>
     </div>
   )
 }
-function ThemePicker() {
-  const { theme, changeTheme } = useWorkspace()
-  const choices = [
-    ['light', 'sun', '浅色'],
-    ['dark', 'moon', '暗黑'],
-    ['system', 'monitor', '跟随系统'],
-  ] as const
-  return (
-    <fieldset className="themePicker">
-      <legend>外观</legend>
-      <div>
-        {choices.map(([value, icon, label]) => (
-          <label key={value}>
-            <input
-              type="radio"
-              name="theme"
-              value={value}
-              checked={theme === value}
-              onChange={(event) => changeTheme(value, event.currentTarget)}
-            />
-            <Icon name={icon} />
-            {label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  )
-}
 function PanelBody({ panel }: { panel: Panel }) {
-  const {
-    go,
-    show,
-    data,
-    links,
-    change,
-    recents,
-    isSample,
-    savedNotes,
-    setDetail,
-    notify,
-  } = useWorkspace()
+  const { show, data, links, change, isSample, savedNotes, setDetail, notify } =
+    useWorkspace()
   function clear() {
     if (change({ recent: [], samples: false })) show(null)
   }
@@ -264,46 +224,9 @@ function PanelBody({ panel }: { panel: Panel }) {
       return <AddProject />
     case 'pins':
       return <Pins />
-    case 'switcher':
-      return pages.map(([id, , title]) => (
-        <button className="control row" key={id} onClick={() => go(id)}>
-          {title}
-          <Icon name="right" />
-        </button>
-      ))
-    case 'settings':
-      return (
-        <>
-          <ThemePicker />
-          {(['organize', 'pins', 'recent', 'help'] as const).map((key) => (
-            <button className="control row" key={key} onClick={() => show(key)}>
-              {titles[key]}
-              <Icon name="right" />
-            </button>
-          ))}
-          <p className="mute">
-            内置文稿和面试题为示例。个人内容只保存在本机浏览器。
-          </p>
-        </>
-      )
-    case 'help':
-      return (
-        <>
-          <p>
-            按 Ctrl / ⌘ + K 搜索，方向键选择，回车打开。按 Esc
-            关闭弹窗或退出专注阅读。
-          </p>
-          <p>
-            随手记按 Ctrl / ⌘ + Enter 保存到知识库。清除站点存储会移除本地内容。
-          </p>
-        </>
-      )
     case 'organize':
       return (
         <>
-          <p className="mute">
-            面试笔记和知识库在站内打开。外部项目在新标签页打开。
-          </p>
           {links.map((item, index) => (
             <div className="between projectLine" key={item.id}>
               <Open item={item} className="projectName">
@@ -342,28 +265,12 @@ function PanelBody({ panel }: { panel: Panel }) {
           </Open>
         ))
       ) : (
-        <p>还没有笔记。保存后可在知识库继续阅读。</p>
+        <p>还没有笔记</p>
       )
     case 'recent':
       return (
         <>
-          {isSample && <p className="mute">示例内容</p>}
-          {recents.length ? (
-            recents.map(({ item, when }) => (
-              <Open className="row" item={item} key={item.id}>
-                <span>
-                  {item.name}
-                  <small>
-                    {item.group}
-                    {when > 0 && ' · ' + clock(when)}
-                  </small>
-                </span>
-                <Icon name={item.url ? 'out' : 'right'} />
-              </Open>
-            ))
-          ) : (
-            <p>还没有访问记录。</p>
-          )}
+          <Recent />
           <div className="actions">
             {isSample ? (
               <Button variant="secondary" onClick={clear}>

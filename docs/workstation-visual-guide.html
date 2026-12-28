@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>工作台视觉规范 · 雪山与海 · Workstation</title>
+    <title>工作台视觉规范 · 白色磨砂玻璃 · Workstation</title>
     <script>
       document.documentElement.classList.toggle(
         'dark',
@@ -82,64 +82,44 @@
       }
 
       :root {
-        /* 雪山与海 · Glacier Blue */
+        /* 雪白磨砂玻璃 */
         color-scheme: light;
-        --workspace-secondary: light-dark(#305573, #c3def3);
-        --hover: light-dark(#4992c814, #8dd0ff18);
-        --float-hover: light-dark(#ffffff99, #92caff1a);
-        --focus: light-dark(#086aab, #8dd0ff);
+        --workspace-secondary: light-dark(#495362, #c9cdd6);
+        --hover: light-dark(#146be50c, #83baff17);
+        --float-hover: light-dark(#ffffffb8, #ffffff14);
+        --focus: light-dark(#1763c6, #90c3ff);
         --danger: light-dark(#a83320, #ffab97);
-        --control: light-dark(#ffffffd9, #203e59);
-        --rim: light-dark(#ffffffab, #afdaf520);
-        --panel: light-dark(#ffffff, #203e59);
-        --raised: light-dark(#ffffff, #295171);
-        --selected: light-dark(#b8e3fc, #225781);
-        --ice: light-dark(#ceeafe, #20425f);
-        --sky: light-dark(#b8e3fc, #19527e);
-        --ridge: light-dark(#7eb3e3, #206da0);
-        --lake: light-dark(#4992c8, #8dd0ff);
-        --deep: light-dark(#086aab, #a6ddff);
-        --ink: light-dark(#103653, #ebf7ff);
-        --slate: light-dark(#42627c, #b5d1e6);
-        --line: light-dark(#d7eaf8, #345570);
-        --hairline: light-dark(#1e578624, #b3d7ff26);
-        --paper: light-dark(#ffffff, #203e59);
-        --canvas: light-dark(#f3faff, #10283e);
-        --reading-gradient: linear-gradient(
-          152deg,
-          var(--canvas),
-          light-dark(#e5f6ff, #17334d) 36%,
-          light-dark(#ceeafe, #1b3954) 81%,
-          light-dark(#b8e3fc, #203e59)
+        --control: light-dark(#ffffffb8, #272b33cf);
+        --rim: light-dark(#fffffff5, #ffffff2e);
+        --panel: light-dark(#ffffff99, #23272eb8);
+        --raised: light-dark(#ffffff, #383d47);
+        --selected: light-dark(#ddecff, #24446c);
+        --ice: light-dark(#f5f7fa, #262a31);
+        --sky: light-dark(#d8eaff, #28466b);
+        --ridge: light-dark(#c2d5ed, #526984);
+        --lake: light-dark(#1c70d7, #88bcff);
+        --deep: light-dark(#105dbd, #a5ceff);
+        --ink: light-dark(#1c2430, #f5f7fc);
+        --slate: light-dark(#606b7b, #b6bdca);
+        --line: light-dark(#e6e9ef, #383e48);
+        --hairline: light-dark(#3069ac29, #97caff3d);
+        --paper: light-dark(#ffffff, #20232a);
+        --canvas: light-dark(#ffffff, #14171c);
+        --glass: light-dark(#ffffffbf, #171a20c9);
+        --wash: light-dark(#f7f8fa, #1c1f25);
+        --frost: blur(20px) saturate(115%);
+        --glass-fill: linear-gradient(
+          135deg,
+          light-dark(#ffffffeb, #353a42d9),
+          var(--panel) 58%,
+          light-dark(#ffffff73, #2429328c)
         );
-        --lead-gradient: linear-gradient(
-          125deg,
-          var(--sky),
-          light-dark(#90cdf5, #1d6191) 56%,
-          var(--ridge)
-        );
-        --library-gradient: linear-gradient(
-          130deg,
-          light-dark(#e5f6ff, #203e59),
-          light-dark(#ceeafe, #284c6d) 45%,
-          light-dark(#b8e3fc, #315d85)
-        );
-        --palette-gradient: linear-gradient(
-          120deg,
-          light-dark(#e0efff, #203b57),
-          light-dark(#c6e0ff, #2b4c72)
-        );
-        --key-gradient: linear-gradient(
-          120deg,
-          light-dark(#effcff, #1c3b50),
-          light-dark(#cbf0fc, #21526b)
-        );
-        --tray-gradient: linear-gradient(
-          142deg,
-          light-dark(#e5f5ff, #20425f),
-          light-dark(#d6efff, #1b3954) 62%,
-          light-dark(#c6e8ff, #17334d)
-        );
+        --glass-shadow:
+          inset 0 1px 0 var(--rim),
+          0 10px 26px -10px light-dark(#27395524, #00000052),
+          0 2px 5px light-dark(#334a6608, #00000020);
+        --key-face: light-dark(#ffffff, #14171c);
+        --key-fill: light-dark(#1c2430, #ffffff);
         --ease: cubic-bezier(0.2, 0.78, 0.2, 1);
         --fast: 150ms;
         --move: 265ms;
@@ -151,6 +131,10 @@
     <style>
       * {
         box-sizing: border-box;
+        scrollbar-width: none;
+      }
+      *::-webkit-scrollbar {
+        display: none;
       }
       :root {
         --width: min(1140px, 88%);
@@ -158,8 +142,6 @@
         --edge: 20px;
         --offset: 96px;
         --motion: cubic-bezier(0.22, 0.74, 0.2, 1);
-        --wash: light-dark(#eaf6ff, #17334d);
-        --glass: light-dark(#f3fafff2, #10283ef2);
         --depth:
           0 12px 48px light-dark(#285c890c, #03091145),
           0 2px 5px light-dark(#17344f06, #03091145);
@@ -172,19 +154,10 @@
           'Microsoft YaHei',
           sans-serif;
         scroll-padding-top: var(--offset);
-        scrollbar-color: light-dark(#7eb3e3, #49779a) transparent;
       }
       body {
         margin: 0;
-        background:
-          linear-gradient(
-              165deg,
-              light-dark(#e2f4ff, #10283e),
-              var(--canvas) 67%
-            )
-            no-repeat,
-          var(--canvas);
-        background-size: 100% 960px;
+        background: var(--canvas);
         font-size: 15px;
         color: var(--ink);
       }
@@ -293,17 +266,21 @@
         background: var(--sky);
         color: var(--ink);
       }
-      .frame {
+      .frame,
+      main > section:not(#overview),
+      #overview .heading,
+      #overview #projectIndex {
         width: var(--width);
-        margin: auto;
+        margin-inline: auto;
       }
       .top {
         position: sticky;
         top: 0;
         z-index: 5;
-        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: var(--frost);
+        backdrop-filter: var(--frost);
         background: var(--glass);
-        border-bottom: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--line);
       }
       .top > .frame,
       .heading,
@@ -318,6 +295,7 @@
         min-height: 76px;
       }
       .brand {
+        color: var(--ink);
         font-size: 23px;
         font-weight: 700;
         letter-spacing: -1px;
@@ -365,7 +343,7 @@
         padding: 4px;
         gap: 2px;
         border-radius: 12px;
-        background: light-dark(#d9eeff, #0b2134);
+        background: var(--ice);
         vertical-align: middle;
       }
       .segment button {
@@ -433,7 +411,7 @@
       }
       .action {
         background: var(--control);
-        border: 1px solid var(--hairline);
+        border: 1px solid var(--ridge);
         border-radius: 10px;
       }
       .action:hover,
@@ -475,7 +453,7 @@
         align-items: center;
       }
       #projectIndex .coverGo {
-        color: var(--ink);
+        color: var(--deep);
       }
       #projectIndex .lead:active {
         transform: none;
@@ -499,6 +477,7 @@
         gap: 14px;
       }
       .swatch {
+        --paint-height: 88px;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
@@ -509,12 +488,28 @@
         overflow: hidden;
         border: 1px solid var(--hairline);
       }
+      .swatch[data-color='panel'] {
+        background:
+          linear-gradient(
+              120deg,
+              transparent 22%,
+              var(--sky) 22% 37%,
+              var(--lake) 37% 53%,
+              transparent 53%
+            )
+            top / 100% var(--paint-height) no-repeat,
+          var(--paper);
+      }
+      .swatch[data-color='panel'] .paint {
+        -webkit-backdrop-filter: var(--frost);
+        backdrop-filter: var(--frost);
+      }
       .swatch:hover {
         border-color: var(--lake);
       }
       .swatch .paint {
         display: flex;
-        min-height: 88px;
+        min-height: var(--paint-height);
         padding: 13px;
         align-items: flex-end;
         justify-content: space-between;
@@ -690,7 +685,7 @@
         line-height: 1.85;
         overflow-wrap: anywhere;
       }
-      .rule b {
+      .rule :where(b) {
         color: var(--ink);
         font-weight: 600;
       }
@@ -737,12 +732,14 @@
         border-radius: 0;
       }
       .mock span:nth-child(2) {
-        background: var(--lead-gradient);
+        background: var(--glass-fill);
+        box-shadow: inset 0 0 0 1px var(--ridge);
         color: var(--ink);
         grid-row: 2/4;
       }
       .mock span:nth-child(3) {
-        background: var(--library-gradient);
+        background: var(--glass-fill);
+        box-shadow: inset 0 0 0 1px var(--ridge);
         color: var(--ink);
         grid-row: 2/4;
       }
@@ -936,27 +933,13 @@
       #ground .toolTray {
         padding: 16px;
       }
-      #ground .launchTool {
-        min-height: 56px;
-        font-weight: 520;
-      }
-      #ground .launchTool .i {
-        color: var(--lake);
-      }
-      #ground .launchTool .i:last-child {
-        margin-left: auto;
-        width: 14px;
-      }
-      #ground .launchTool:active:after {
-        transform: translateY(2.5px);
-      }
-      #ground .launchTool:active {
-        transform: none;
-      }
       .icons {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
         gap: 10px;
+      }
+      .icons button .i {
+        color: var(--lake);
       }
       .icons button {
         min-height: 82px;
@@ -1217,9 +1200,11 @@
         .palette {
           gap: 9px;
         }
+        .swatch {
+          --paint-height: 65px;
+        }
         .swatch .paint {
           padding: 10px;
-          min-height: 65px;
         }
         .swatch strong {
           font-size: 13px;
@@ -1372,6 +1357,7 @@
         }
         .toolTray #toolset .launchTool {
           padding-inline: 6px;
+          justify-content: center;
           font-size: 12px;
         }
         .toolTray .launchTool .i:last-child {
@@ -1398,7 +1384,7 @@
           scroll-behavior: auto !important;
         }
         button:active,
-        .launchTool:active:after {
+        #ground .launchTool:active {
           transform: none !important;
         }
       }
@@ -1420,8 +1406,8 @@
         footer button {
           display: none;
         }
-        .frame {
-          width: 100%;
+        :root {
+          --width: 100%;
         }
         section {
           break-inside: auto;
@@ -1460,6 +1446,21 @@
         gap: var(--cardsGap);
         margin: 22px 0 0;
       }
+      @supports not (
+        (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+      ) {
+        :root {
+          --glass-fill: var(--paper);
+          --glass: var(--paper);
+        }
+      }
+      @media (prefers-reduced-transparency: reduce), print {
+        :root {
+          --glass-fill: var(--paper);
+          --glass: var(--paper);
+          --frost: none;
+        }
+      }
       .space {
         position: relative;
         display: flex;
@@ -1474,7 +1475,11 @@
         padding: clamp(22px, 2.25vw, 34px);
         border-radius: var(--edge);
         color: var(--ink);
-        box-shadow: inset 0 0 0 1px light-dark(#1e65940d, #8ac9ff19);
+        border: 1px solid var(--hairline);
+        box-shadow: var(--glass-shadow);
+        background: var(--glass-fill);
+        -webkit-backdrop-filter: var(--frost);
+        backdrop-filter: var(--frost);
         text-align: left;
       }
       .space:focus-visible {
@@ -1489,7 +1494,7 @@
         font-weight: 650;
       }
       .coverDesc {
-        color: light-dark(#406584, #b7d4ee);
+        color: var(--workspace-secondary);
         font-size: 14px;
         line-height: 1.5;
       }
@@ -1517,15 +1522,6 @@
       }
       .space:is(:hover, :focus-visible) .coverGo .i {
         transform: translateX(2px);
-      }
-      /* Each cover keeps its own color and stationary content. */
-      #projectIndex .space {
-        transition: box-shadow 155ms ease;
-        transform: none;
-      }
-      #projectIndex .space:is(:hover, :focus-visible) {
-        box-shadow: inset 0 0 0 1.5px #2b70a738;
-        color: var(--ink);
       }
       #projectIndex .space .coverGo {
         transition:
@@ -1571,7 +1567,7 @@
         font-size: 14px;
         min-height: 38px;
         padding: 6px 10px;
-        color: light-dark(var(--ink), #fff);
+        color: var(--deep);
         gap: 7px;
         border-radius: 9px;
       }
@@ -1584,7 +1580,7 @@
         background: #ffffff20;
       }
       #another:focus-visible {
-        outline-color: light-dark(var(--ink), #fff);
+        outline-color: var(--focus);
       }
       #another:active {
         transform: scale(0.98);
@@ -1598,11 +1594,15 @@
         grid-template-rows: repeat(2, clamp(122px, 14vh, 154px));
       }
       #projectIndex .space {
-        transition: box-shadow 0.16s ease;
-        color: var(--ink);
+        transition:
+          border-color 160ms ease,
+          box-shadow 160ms ease;
       }
       #projectIndex .space:is(:hover, :focus-visible) {
-        box-shadow: inset 0 0 0 1px light-dark(#2167992e, #a0d5ff73);
+        border-color: var(--lake);
+        box-shadow:
+          var(--glass-shadow),
+          0 4px 18px light-dark(#146be50c, #83baff0e);
       }
       #projectIndex .space:focus-visible {
         outline: 3px solid var(--focus);
@@ -1623,18 +1623,13 @@
         justify-content: flex-start;
         gap: 0;
         padding: var(--gutter);
-        background: var(--lead-gradient);
-        color: light-dark(var(--ink), #fff);
-      }
-      #projectIndex .lead:is(:hover, :focus-visible) {
-        color: light-dark(var(--ink), #fff);
-        box-shadow: inset 0 0 0 1px light-dark(#0e559b38, #a0d5ff73);
+        color: var(--ink);
       }
       #questionTopic {
         margin-top: 8px;
         line-height: 1.4;
         font-size: 13px;
-        color: inherit;
+        color: var(--slate);
         letter-spacing: 0.025em;
       }
       .practice .question {
@@ -1649,6 +1644,7 @@
         z-index: 1;
       }
       .readLink {
+        color: var(--deep);
         display: flex;
         align-items: center;
         gap: 7px;
@@ -1674,7 +1670,7 @@
         border-radius: 18px;
       }
       #another:is(:hover, :focus-visible) {
-        background: #ffffff25;
+        background: var(--hover);
       }
       #another .i {
         transition: transform 170ms ease;
@@ -1779,23 +1775,23 @@
       }
       #projectIndex .libraryCard {
         padding: var(--inset, clamp(23px, 2vw, 31px));
-        background: var(--library-gradient);
         gap: 8px;
       }
       #projectIndex .libraryCard .coverDesc {
         font-size: 13px;
-        color: light-dark(#244f70, #cce6ff);
+        color: var(--workspace-secondary);
       }
       #projectIndex .libraryCard .coverGo {
         width: 33px;
         height: 33px;
         top: 10%;
         right: 8%;
-        background: light-dark(#ffffff90, #bcdeff1f);
-        border: none;
+        background: var(--control);
+        border: 1px solid var(--ridge);
       }
       #projectIndex .libraryCard:is(:hover, :focus-visible) .coverGo {
-        background: light-dark(#fff, #406686);
+        background: var(--paper);
+        border-color: var(--lake);
       }
       .notices {
         position: absolute;
@@ -1815,24 +1811,24 @@
       .leafBlue {
         background: linear-gradient(
           130deg,
-          light-dark(#4b90d4, #215084),
-          light-dark(#6eb0ee, #428dd0)
+          light-dark(#84b6f4, #2c507c),
+          light-dark(#5091e1, #356eae)
         );
         transform: rotate(10deg) translate(0, 1%);
       }
       .leafIce {
         background: linear-gradient(
           135deg,
-          light-dark(#e6f6ff, #6495bc),
-          light-dark(#ddefff, #527ea6)
+          light-dark(#f7fbff, #66778b),
+          light-dark(#dfebfb, #455266)
         );
         transform: rotate(-10deg) translate(-1%, 1%);
       }
       .leafFront {
         background: linear-gradient(
           160deg,
-          light-dark(#fff, #304e6c) 3%,
-          light-dark(#f2f8ff, #213850) 97%
+          light-dark(#fff, #343a45) 3%,
+          light-dark(#f9fafc, #262a32) 97%
         );
         transform: translateY(4%) rotate(-3deg);
         padding: 17px 8%;
@@ -1857,7 +1853,7 @@
         display: flex;
         align-items: center;
         gap: 5px;
-        color: light-dark(#37648a, #c2e5ff);
+        color: var(--deep);
         font-size: 12px;
       }
       .leafHeading .i {
@@ -1882,7 +1878,7 @@
       .leafText {
         font-size: 12px;
         line-height: 1.7;
-        color: light-dark(#446383, #cbe3f6);
+        color: var(--workspace-secondary);
         -webkit-line-clamp: 2;
       }
       @media (prefers-reduced-motion: no-preference) {
@@ -1916,11 +1912,11 @@
       #projectIndex .webCard .coverTitle .i {
         width: 16px;
         height: 16px;
-        color: light-dark(#386789, #b7d4ee);
+        color: var(--lake);
         transition: transform 160ms var(--snap);
       }
       #projectIndex .webCard .coverDesc {
-        color: light-dark(#395e82, #b7d4ee);
+        color: var(--workspace-secondary);
         font-size: 13px;
         line-height: 1.4;
         z-index: 1;
@@ -1929,12 +1925,6 @@
         #projectIndex .webCard:is(:hover, :focus-visible) .coverTitle .i {
           transform: translate(2px, -2px);
         }
-      }
-      #projectIndex .lab {
-        background: var(--palette-gradient);
-      }
-      #projectIndex .work {
-        background: var(--key-gradient);
       }
       .samples {
         position: absolute;
@@ -2015,9 +2005,9 @@
         inset: 0;
         transform: rotateX(24deg) rotateZ(-13deg);
         border-radius: 24%;
-        background: light-dark(#83b5d8, #326486);
+        background: light-dark(#9aafca, #3a4e66);
         box-shadow:
-          0 5px 0 light-dark(#77aacc, #163550),
+          0 5px 0 light-dark(#869fbd, #242c3b),
           0 12px 14px -4px #22537936,
           inset 0 3px 4px #679dc944;
       }
@@ -2042,8 +2032,8 @@
         transform: translateY(-7%);
         background: linear-gradient(
           150deg,
-          light-dark(#fff, #b9dbfa),
-          light-dark(#e2f1ff, #85b5db)
+          light-dark(#fff, #c5d9ee),
+          light-dark(#f4f7fb, #9fb6d1)
         );
         display: grid;
         place-items: center;
@@ -2444,87 +2434,81 @@
       }
 
       .toolTray {
-        background: var(--tray-gradient);
-        box-shadow:
-          inset 0 1px 1px var(--rim),
-          inset 0 -1px 1px #518abd14;
-        border: 1px solid var(--rim);
-        padding: 16px 16px 9px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        background: var(--wash);
+        border: 1px solid var(--line);
       }
       #ground #toolset {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: minmax(54px, 1fr);
-        flex: 1;
+        grid-auto-rows: minmax(52px, 1fr);
         gap: var(--unitGap);
-        margin: 0;
       }
       #ground .launchTool {
-        --shade: light-dark(#a8cbe8, #0a1827);
-        display: flex;
-        gap: 11px;
         position: relative;
-        background: none;
-        border: none;
         isolation: isolate;
-        min-height: 0;
-        min-width: 0;
-        padding: 8px 14px;
-        margin: 0 0 3px;
-        color: var(--ink);
+        overflow: hidden;
+        display: flex;
         justify-content: flex-start;
-        align-items: center;
+        gap: 11px;
+        padding: 8px 16px;
+        border: 1px solid light-dark(#cbd5e1, #454c57);
+        border-radius: 999px;
+        background: var(--key-face);
+        color: var(--ink);
         font-size: 14px;
-        letter-spacing: -0.012em;
-        transform: none;
-        text-align: left;
         font-weight: 550;
-        border-radius: 13px;
-        transition: color 0.14s;
-      }
-      #ground .launchTool::before,
-      #ground .launchTool::after {
-        position: absolute;
-        content: '';
-        inset: 0;
-        border-radius: inherit;
-        pointer-events: none;
-      }
-      #ground .launchTool::before {
-        z-index: -2;
-        transform: translateY(3px);
-        background: var(--shade);
-        box-shadow: 0 3px 6px -2px #275c8626;
-      }
-      #ground .launchTool::after {
-        z-index: -1;
-        background: linear-gradient(
-          164deg,
-          light-dark(#fff, #2e4865),
-          light-dark(#eef7ff, #253d55)
-        );
-        box-shadow:
-          inset 1px 1px var(--rim),
-          inset -1px -1px light-dark(#cde3f4, #1b3149);
+        letter-spacing: -0.012em;
         transition:
-          transform 140ms var(--motion),
-          background-color 0.12s,
-          box-shadow 0.14s;
+          border-color 160ms,
+          box-shadow 240ms,
+          transform 100ms;
       }
-      #ground .launchTool:is(:hover, :focus-visible) {
-        color: var(--deep);
+      #ground .launchTool .i {
+        color: var(--lake);
       }
-      #ground .launchTool:is(:hover, :focus-visible):after {
-        background: light-dark(#fff, #365678);
-        box-shadow:
-          inset 0 0 0 1px var(--rim),
-          0 1px 9px #3d87c52b;
+      #ground .launchTool .i:last-child {
+        margin-left: auto;
+        width: 14px;
+      }
+      #ground .launchTool:is(:focus-visible, [data-filled]) {
+        border-color: var(--key-fill);
+        box-shadow: 0 5px 16px -5px light-dark(#162f5533, #ffffff33);
       }
       #ground .launchTool:focus-visible {
         outline-offset: 3px;
+      }
+      #ground .launchTool:active {
+        transform: scale(0.976);
+      }
+      /* The wave clips the fill and a contrast-matched copy of the label together. */
+      .launchTool::before,
+      .launchTool .liquid {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: var(--key-fill);
+        clip-path: inset(100% 0 0);
+      }
+      .launchTool::before {
+        content: '';
+        z-index: -1;
+        opacity: 0.23;
+        clip-path: var(--crest, inset(100% 0 0));
+      }
+      .launchTool .liquid {
+        display: flex;
+        justify-content: inherit;
+        align-items: center;
+        gap: inherit;
+        padding: inherit;
+        color: var(--key-face);
+        user-select: none;
+      }
+      #ground .launchTool .liquid .i {
+        color: light-dark(#a5ceff, #105dbd);
+      }
+      .launchTool:is([data-filled], :focus-visible, :active) .liquid {
+        clip-path: none;
       }
 
       @property --theme-extent {
@@ -2714,14 +2698,12 @@
         </div>
       </div>
     </header>
-    <main class="frame">
+    <main>
       <section id="overview">
         <div class="heading">
           <div>
             <h1>工作台视觉规范</h1>
-            <p>
-              通过项目卡片、阅读界面与基础控件，对照两套主题的配色、尺寸和交互。
-            </p>
+            <p>导航与卡片使用磨砂玻璃，蓝色用于图标、细描边和选中状态。</p>
           </div>
           <button class="action" id="export">
             <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
@@ -2803,9 +2785,7 @@
         <div class="heading">
           <div>
             <h2>色彩系统</h2>
-            <p>
-              「雪山与海」取色自雪光、天空、远山和海面。点击色块复制当前主题的色值。
-            </p>
+            <p>点击色块复制当前主题的色值。磨砂面板的末两位表示不透明度。</p>
           </div>
           <button id="allColors" class="textlink" aria-expanded="false">
             展开全部色值
@@ -2815,22 +2795,31 @@
           </button>
         </div>
         <div class="palette">
+          <button class="swatch" data-color="paper">
+            <span class="paint" style="background: var(--paper)"
+              ><span class="value">--paper</span>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
+            ></span>
+            <strong data-light="纸白" data-dark="石墨"></strong
+            ><span class="value"></span>
+          </button>
+          <button class="swatch" data-color="panel">
+            <span class="paint" style="background: var(--panel)"
+              ><span class="value">--panel</span>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
+            ></span>
+            <strong data-light="磨砂面板" data-dark="磨砂面板"></strong
+            ><span class="value"></span>
+          </button>
           <button class="swatch" data-color="ice">
             <span class="paint" style="background: var(--ice)"
               ><span class="value">--ice</span>
               <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
             ></span>
-            <strong data-light="雪光" data-dark="夜海"></strong
-            ><span class="value"></span>
-          </button>
-          <button class="swatch" data-color="sky">
-            <span class="paint" style="background: var(--sky)"
-              ><span class="value">--sky</span>
-              <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
-            ></span>
-            <strong data-light="天空" data-dark="暮蓝"></strong
+            <strong data-light="雾灰" data-dark="炭灰"></strong
             ><span class="value"></span>
           </button>
           <button class="swatch" data-color="ridge">
@@ -2839,7 +2828,7 @@
               <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
             ></span>
-            <strong data-light="远山" data-dark="山影"></strong
+            <strong data-light="线框蓝" data-dark="线框蓝"></strong
             ><span class="value"></span>
           </button>
           <button class="swatch" data-color="lake">
@@ -2848,16 +2837,7 @@
               <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
             ></span>
-            <strong data-light="海面" data-dark="波光"></strong
-            ><span class="value"></span>
-          </button>
-          <button class="swatch" data-color="deep">
-            <span class="paint" style="background: var(--deep)"
-              ><span class="value">--deep</span>
-              <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
-            ></span>
-            <strong data-light="深海" data-dark="冰蓝"></strong
+            <strong data-light="图标蓝" data-dark="图标蓝"></strong
             ><span class="value"></span>
           </button>
           <button class="swatch" data-color="ink">
@@ -2866,7 +2846,7 @@
               <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 8h13v13H8zM16 5V3H3V16H5" /></svg
             ></span>
-            <strong data-light="墨蓝" data-dark="雪白"></strong
+            <strong data-light="墨灰" data-dark="雪白"></strong
             ><span class="value"></span>
           </button>
         </div>
@@ -2882,7 +2862,7 @@
         </div>
         <details>
           <summary>
-            工作台颜色变量<small>21 项 · HEX / HEX8</small
+            工作台颜色变量<small>22 项 · HEX / HEX8</small
             ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 9l7 7 7-7" />
             </svg>
@@ -2905,13 +2885,13 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#103653" title="复制色值">
-                      <i style="background: #103653"></i><code>#103653</code>
+                    <button data-copy="#1c2430" title="复制色值">
+                      <i style="background: #1c2430"></i><code>#1c2430</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#ebf7ff" title="复制色值">
-                      <i style="background: #ebf7ff"></i><code>#ebf7ff</code>
+                    <button data-copy="#f5f7fc" title="复制色值">
+                      <i style="background: #f5f7fc"></i><code>#f5f7fc</code>
                     </button>
                   </td>
                   <td data-head="实际用途">标题与主要文字</td>
@@ -2926,13 +2906,13 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#305573" title="复制色值">
-                      <i style="background: #305573"></i><code>#305573</code>
+                    <button data-copy="#495362" title="复制色值">
+                      <i style="background: #495362"></i><code>#495362</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#c3def3" title="复制色值">
-                      <i style="background: #c3def3"></i><code>#c3def3</code>
+                    <button data-copy="#c9cdd6" title="复制色值">
+                      <i style="background: #c9cdd6"></i><code>#c9cdd6</code>
                     </button>
                   </td>
                   <td data-head="实际用途">导航、说明与工具栏文字</td>
@@ -2944,13 +2924,13 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#42627c" title="复制色值">
-                      <i style="background: #42627c"></i><code>#42627c</code>
+                    <button data-copy="#606b7b" title="复制色值">
+                      <i style="background: #606b7b"></i><code>#606b7b</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#b5d1e6" title="复制色值">
-                      <i style="background: #b5d1e6"></i><code>#b5d1e6</code>
+                    <button data-copy="#b6bdca" title="复制色值">
+                      <i style="background: #b6bdca"></i><code>#b6bdca</code>
                     </button>
                   </td>
                   <td data-head="实际用途">辅助说明、元信息与时间</td>
@@ -2962,13 +2942,13 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#4992c8" title="复制色值">
-                      <i style="background: #4992c8"></i><code>#4992c8</code>
+                    <button data-copy="#1c70d7" title="复制色值">
+                      <i style="background: #1c70d7"></i><code>#1c70d7</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#8dd0ff" title="复制色值">
-                      <i style="background: #8dd0ff"></i><code>#8dd0ff</code>
+                    <button data-copy="#88bcff" title="复制色值">
+                      <i style="background: #88bcff"></i><code>#88bcff</code>
                     </button>
                   </td>
                   <td data-head="实际用途">W 标识、工具图标与导航指示线</td>
@@ -2980,13 +2960,13 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#086aab" title="复制色值">
-                      <i style="background: #086aab"></i><code>#086aab</code>
+                    <button data-copy="#105dbd" title="复制色值">
+                      <i style="background: #105dbd"></i><code>#105dbd</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#a6ddff" title="复制色值">
-                      <i style="background: #a6ddff"></i><code>#a6ddff</code>
+                    <button data-copy="#a5ceff" title="复制色值">
+                      <i style="background: #a5ceff"></i><code>#a5ceff</code>
                     </button>
                   </td>
                   <td data-head="实际用途">交互文字、当前项与悬停文字</td>
@@ -2998,13 +2978,13 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#086aab" title="复制色值">
-                      <i style="background: #086aab"></i><code>#086aab</code>
+                    <button data-copy="#1763c6" title="复制色值">
+                      <i style="background: #1763c6"></i><code>#1763c6</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#8dd0ff" title="复制色值">
-                      <i style="background: #8dd0ff"></i><code>#8dd0ff</code>
+                    <button data-copy="#90c3ff" title="复制色值">
+                      <i style="background: #90c3ff"></i><code>#90c3ff</code>
                     </button>
                   </td>
                   <td data-head="实际用途">自定义控件的键盘焦点</td>
@@ -3034,13 +3014,13 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#f3faff" title="复制色值">
-                      <i style="background: #f3faff"></i><code>#f3faff</code>
+                    <button data-copy="#ffffff" title="复制色值">
+                      <i style="background: #ffffff"></i><code>#ffffff</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#10283e" title="复制色值">
-                      <i style="background: #10283e"></i><code>#10283e</code>
+                    <button data-copy="#14171c" title="复制色值">
+                      <i style="background: #14171c"></i><code>#14171c</code>
                     </button>
                   </td>
                   <td data-head="实际用途">页面背景</td>
@@ -3057,8 +3037,8 @@
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#203e59" title="复制色值">
-                      <i style="background: #203e59"></i><code>#203e59</code>
+                    <button data-copy="#20232a" title="复制色值">
+                      <i style="background: #20232a"></i><code>#20232a</code>
                     </button>
                   </td>
                   <td data-head="实际用途">阅读纸面与规范表格</td>
@@ -3070,16 +3050,38 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#ffffff" title="复制色值">
-                      <i style="background: #ffffff"></i><code>#ffffff</code>
+                    <button data-copy="#ffffff99" title="复制色值">
+                      <i style="background: #ffffff99"></i
+                      ><code>#ffffff99</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#203e59" title="复制色值">
-                      <i style="background: #203e59"></i><code>#203e59</code>
+                    <button data-copy="#23272eb8" title="复制色值">
+                      <i style="background: #23272eb8"></i
+                      ><code>#23272eb8</code>
                     </button>
                   </td>
-                  <td data-head="实际用途">导航和面板底色</td>
+                  <td data-head="实际用途">磨砂卡片中间色，浅色 60% 不透明</td>
+                </tr>
+                <tr>
+                  <td data-head="变量">
+                    <button data-copy="var(--glass)" title="复制变量引用">
+                      <code>--glass</code>
+                    </button>
+                  </td>
+                  <td data-head="浅色">
+                    <button data-copy="#ffffffbf" title="复制色值">
+                      <i style="background: #ffffffbf"></i
+                      ><code>#ffffffbf</code>
+                    </button>
+                  </td>
+                  <td data-head="暗黑">
+                    <button data-copy="#171a20c9" title="复制色值">
+                      <i style="background: #171a20c9"></i
+                      ><code>#171a20c9</code>
+                    </button>
+                  </td>
+                  <td data-head="实际用途">顶部导航的半透明底色</td>
                 </tr>
                 <tr>
                   <td data-head="变量">
@@ -3088,17 +3090,18 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#ffffffd9" title="复制色值">
-                      <i style="background: #ffffffd9"></i
-                      ><code>#ffffffd9</code>
+                    <button data-copy="#ffffffb8" title="复制色值">
+                      <i style="background: #ffffffb8"></i
+                      ><code>#ffffffb8</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#203e59" title="复制色值">
-                      <i style="background: #203e59"></i><code>#203e59</code>
+                    <button data-copy="#272b33cf" title="复制色值">
+                      <i style="background: #272b33cf"></i
+                      ><code>#272b33cf</code>
                     </button>
                   </td>
-                  <td data-head="实际用途">搜索控件底色</td>
+                  <td data-head="实际用途">导出按钮与卡片箭头底色</td>
                 </tr>
                 <tr>
                   <td data-head="变量">
@@ -3112,8 +3115,8 @@
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#295171" title="复制色值">
-                      <i style="background: #295171"></i><code>#295171</code>
+                    <button data-copy="#383d47" title="复制色值">
+                      <i style="background: #383d47"></i><code>#383d47</code>
                     </button>
                   </td>
                   <td data-head="实际用途">选中项与上浮控件</td>
@@ -3125,13 +3128,13 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#ceeafe" title="复制色值">
-                      <i style="background: #ceeafe"></i><code>#ceeafe</code>
+                    <button data-copy="#f5f7fa" title="复制色值">
+                      <i style="background: #f5f7fa"></i><code>#f5f7fa</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#20425f" title="复制色值">
-                      <i style="background: #20425f"></i><code>#20425f</code>
+                    <button data-copy="#262a31" title="复制色值">
+                      <i style="background: #262a31"></i><code>#262a31</code>
                     </button>
                   </td>
                   <td data-head="实际用途">弱强调区域与筛选器底色</td>
@@ -3143,16 +3146,16 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#b8e3fc" title="复制色值">
-                      <i style="background: #b8e3fc"></i><code>#b8e3fc</code>
+                    <button data-copy="#d8eaff" title="复制色值">
+                      <i style="background: #d8eaff"></i><code>#d8eaff</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#19527e" title="复制色值">
-                      <i style="background: #19527e"></i><code>#19527e</code>
+                    <button data-copy="#28466b" title="复制色值">
+                      <i style="background: #28466b"></i><code>#28466b</code>
                     </button>
                   </td>
-                  <td data-head="实际用途">面试笔记渐变起点与文字选区</td>
+                  <td data-head="实际用途">文字选区与间距示意</td>
                 </tr>
                 <tr>
                   <td data-head="变量">
@@ -3161,16 +3164,16 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#7eb3e3" title="复制色值">
-                      <i style="background: #7eb3e3"></i><code>#7eb3e3</code>
+                    <button data-copy="#c2d5ed" title="复制色值">
+                      <i style="background: #c2d5ed"></i><code>#c2d5ed</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#206da0" title="复制色值">
-                      <i style="background: #206da0"></i><code>#206da0</code>
+                    <button data-copy="#526984" title="复制色值">
+                      <i style="background: #526984"></i><code>#526984</code>
                     </button>
                   </td>
-                  <td data-head="实际用途">面试笔记渐变终点</td>
+                  <td data-head="实际用途">按钮和图标的细描边</td>
                 </tr>
                 <tr>
                   <td data-head="变量">
@@ -3179,13 +3182,13 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#b8e3fc" title="复制色值">
-                      <i style="background: #b8e3fc"></i><code>#b8e3fc</code>
+                    <button data-copy="#ddecff" title="复制色值">
+                      <i style="background: #ddecff"></i><code>#ddecff</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#225781" title="复制色值">
-                      <i style="background: #225781"></i><code>#225781</code>
+                    <button data-copy="#24446c" title="复制色值">
+                      <i style="background: #24446c"></i><code>#24446c</code>
                     </button>
                   </td>
                   <td data-head="实际用途">键盘定位的列表行</td>
@@ -3197,13 +3200,13 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#d7eaf8" title="复制色值">
-                      <i style="background: #d7eaf8"></i><code>#d7eaf8</code>
+                    <button data-copy="#e6e9ef" title="复制色值">
+                      <i style="background: #e6e9ef"></i><code>#e6e9ef</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#345570" title="复制色值">
-                      <i style="background: #345570"></i><code>#345570</code>
+                    <button data-copy="#383e48" title="复制色值">
+                      <i style="background: #383e48"></i><code>#383e48</code>
                     </button>
                   </td>
                   <td data-head="实际用途">常规分隔线</td>
@@ -3215,18 +3218,18 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#1e578624" title="复制色值">
-                      <i style="background: #1e578624"></i
-                      ><code>#1e578624</code>
+                    <button data-copy="#3069ac29" title="复制色值">
+                      <i style="background: #3069ac29"></i
+                      ><code>#3069ac29</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#b3d7ff26" title="复制色值">
-                      <i style="background: #b3d7ff26"></i
-                      ><code>#b3d7ff26</code>
+                    <button data-copy="#97caff3d" title="复制色值">
+                      <i style="background: #97caff3d"></i
+                      ><code>#97caff3d</code>
                     </button>
                   </td>
-                  <td data-head="实际用途">浅描边与细分隔线</td>
+                  <td data-head="实际用途">玻璃面板的半透明描边</td>
                 </tr>
                 <tr>
                   <td data-head="变量">
@@ -3235,18 +3238,18 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#ffffffab" title="复制色值">
-                      <i style="background: #ffffffab"></i
-                      ><code>#ffffffab</code>
+                    <button data-copy="#fffffff5" title="复制色值">
+                      <i style="background: #fffffff5"></i
+                      ><code>#fffffff5</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#afdaf520" title="复制色值">
-                      <i style="background: #afdaf520"></i
-                      ><code>#afdaf520</code>
+                    <button data-copy="#ffffff2e" title="复制色值">
+                      <i style="background: #ffffff2e"></i
+                      ><code>#ffffff2e</code>
                     </button>
                   </td>
-                  <td data-head="实际用途">工具托盘与导航的边缘高光</td>
+                  <td data-head="实际用途">卡片内缘高光</td>
                 </tr>
                 <tr>
                   <td data-head="变量">
@@ -3255,15 +3258,15 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#4992c814" title="复制色值">
-                      <i style="background: #4992c814"></i
-                      ><code>#4992c814</code>
+                    <button data-copy="#146be50c" title="复制色值">
+                      <i style="background: #146be50c"></i
+                      ><code>#146be50c</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#8dd0ff18" title="复制色值">
-                      <i style="background: #8dd0ff18"></i
-                      ><code>#8dd0ff18</code>
+                    <button data-copy="#83baff17" title="复制色值">
+                      <i style="background: #83baff17"></i
+                      ><code>#83baff17</code>
                     </button>
                   </td>
                   <td data-head="实际用途">自定义控件悬停底色</td>
@@ -3275,15 +3278,15 @@
                     </button>
                   </td>
                   <td data-head="浅色">
-                    <button data-copy="#ffffff99" title="复制色值">
-                      <i style="background: #ffffff99"></i
-                      ><code>#ffffff99</code>
+                    <button data-copy="#ffffffb8" title="复制色值">
+                      <i style="background: #ffffffb8"></i
+                      ><code>#ffffffb8</code>
                     </button>
                   </td>
                   <td data-head="暗黑">
-                    <button data-copy="#92caff1a" title="复制色值">
-                      <i style="background: #92caff1a"></i
-                      ><code>#92caff1a</code>
+                    <button data-copy="#ffffff14" title="复制色值">
+                      <i style="background: #ffffff14"></i
+                      ><code>#ffffff14</code>
                     </button>
                   </td>
                   <td data-head="实际用途">悬浮区域的悬停底色</td>
@@ -3594,12 +3597,16 @@
         </details>
         <details>
           <summary>
-            渐变与叠层<small>背景、卡面和工具托盘</small
+            磨砂玻璃与叠层<small>背景、卡面和工具键</small
             ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 9l7 7 7-7" />
             </svg>
           </summary>
           <div class="detailsBody">
+            <p class="sub">
+              导航和封面使用 20 px 背景模糊与 115%
+              饱和度，文字、图标及焦点轮廓保持清晰。阅读区域使用不透明纸面。浏览器不支持背景模糊或系统要求减少透明效果时，导航和卡片使用实色底。
+            </p>
             <table>
               <thead>
                 <tr>
@@ -3611,50 +3618,28 @@
               </thead>
               <tbody>
                 <tr>
-                  <td data-head="区域">页面背景</td>
-                  <td data-head="方向与位置">165° · 0 / 67%</td>
-                  <td data-head="浅色">#E2F4FF → #F3FAFF</td>
-                  <td data-head="暗黑">#10283E 纯色</td>
+                  <td data-head="区域">页面与阅读纸面</td>
+                  <td data-head="方向与位置">纯色</td>
+                  <td data-head="浅色">#FFFFFF</td>
+                  <td data-head="暗黑">#14171C / #20232A</td>
                 </tr>
                 <tr>
-                  <td data-head="区域">阅读页背景</td>
-                  <td data-head="方向与位置">152° · 0 / 36 / 81 / 100%</td>
-                  <td data-head="浅色">
-                    #F3FAFF → #E5F6FF → #CEEAFE → #B8E3FC
-                  </td>
-                  <td data-head="暗黑">
-                    #10283E → #17334D → #1B3954 → #203E59
-                  </td>
+                  <td data-head="区域">顶部导航</td>
+                  <td data-head="方向与位置">背景模糊 20 px</td>
+                  <td data-head="浅色">#FFFFFFBF</td>
+                  <td data-head="暗黑">#171A20C9</td>
                 </tr>
                 <tr>
-                  <td data-head="区域">面试笔记</td>
-                  <td data-head="方向与位置">125° · 0 / 56 / 100%</td>
-                  <td data-head="浅色">#B8E3FC → #90CDF5 → #7EB3E3</td>
-                  <td data-head="暗黑">#19527E → #1D6191 → #206DA0</td>
+                  <td data-head="区域">项目封面</td>
+                  <td data-head="方向与位置">135° · 0 / 58 / 100%</td>
+                  <td data-head="浅色">#FFFFFFEB → #FFFFFF99 → #FFFFFF73</td>
+                  <td data-head="暗黑">#353A42D9 → #23272EB8 → #2429328C</td>
                 </tr>
                 <tr>
-                  <td data-head="区域">知识库</td>
-                  <td data-head="方向与位置">130° · 0 / 45 / 100%</td>
-                  <td data-head="浅色">#E5F6FF → #CEEAFE → #B8E3FC</td>
-                  <td data-head="暗黑">#203E59 → #284C6D → #315D85</td>
-                </tr>
-                <tr>
-                  <td data-head="区域">色卡封面</td>
-                  <td data-head="方向与位置">120° · 0 / 100%</td>
-                  <td data-head="浅色">#E0EFFF → #C6E0FF</td>
-                  <td data-head="暗黑">#203B57 → #2B4C72</td>
-                </tr>
-                <tr>
-                  <td data-head="区域">键帽封面</td>
-                  <td data-head="方向与位置">120° · 0 / 100%</td>
-                  <td data-head="浅色">#EFFCFF → #CBF0FC</td>
-                  <td data-head="暗黑">#1C3B50 → #21526B</td>
-                </tr>
-                <tr>
-                  <td data-head="区域">工具托盘</td>
-                  <td data-head="方向与位置">142° · 0 / 62 / 100%</td>
-                  <td data-head="浅色">#E5F5FF → #D6EFFF → #C6E8FF</td>
-                  <td data-head="暗黑">#20425F → #1B3954 → #17334D</td>
+                  <td data-head="区域">常用工具键</td>
+                  <td data-head="方向与位置">静止 → 填满</td>
+                  <td data-head="浅色">#FFFFFF → #1C2430</td>
+                  <td data-head="暗黑">#14171C → #FFFFFF</td>
                 </tr>
               </tbody>
             </table>
@@ -3752,7 +3737,7 @@
               font-weight: 400;
               line-height: 1.95;
               letter-spacing: 0.004em;
-              color: light-dark(#344f68, #c8d9ea);
+              color: var(--workspace-secondary);
             "
           >
             先找到需求背后的任务，核对出现频率、受影响的人群和现有替代办法。
@@ -3958,7 +3943,7 @@
             </div>
             <ul class="list">
               <li><b>4 / 8 / 10 px</b>　复选框、按钮与输入框、弹窗。</li>
-              <li><b>13 / 17 / 20 px</b>　工具键、小封面、宽屏主卡。</li>
+              <li><b>17 / 20 px</b>　小封面、宽屏主卡。工具键使用胶囊圆角。</li>
               <li><b>24 px</b>　桌面阅读面板，手机详情铺满屏幕并取消圆角。</li>
             </ul>
           </div>
@@ -4014,10 +3999,12 @@
               <tbody>
                 <tr>
                   <td data-head="场景">项目封面</td>
-                  <td data-head="偏移与模糊">inset 0 0 0 1px</td>
-                  <td data-head="浅色 / 暗黑">#1E65940D / #8AC9FF19</td>
+                  <td data-head="偏移与模糊">0 10px 26px −10px + 0 2px 5px</td>
+                  <td data-head="浅色 / 暗黑">
+                    #27395524 + #334A6608 / #00000052 + #00000020
+                  </td>
                   <td data-head="使用说明">
-                    用内描边限定边缘，焦点轮廓画在外部。
+                    1 px 半透明边框叠加顶部内高光。悬停时描边转为图标蓝。
                   </td>
                 </tr>
                 <tr>
@@ -4048,11 +4035,11 @@
                   </td>
                 </tr>
                 <tr>
-                  <td data-head="场景">工具键底座</td>
-                  <td data-head="偏移与模糊">0 3px 6px −2px</td>
-                  <td data-head="浅色 / 暗黑">#275C8626</td>
+                  <td data-head="场景">常用工具键</td>
+                  <td data-head="偏移与模糊">0 5px 16px −5px</td>
+                  <td data-head="浅色 / 暗黑">#162F5533 / #FFFFFF33</td>
                   <td data-head="使用说明">
-                    底座相对键面向下 3 px，键面用双侧内高光。
+                    悬停或键盘聚焦时显示轻阴影，描边与填充色一致。
                   </td>
                 </tr>
                 <tr>
@@ -4074,7 +4061,7 @@
             <h2>组件与交互状态</h2>
             <p>
               基础控件遵循 shadcn/ui 的 New York 样式和 Neutral
-              配色。开发时优先选用内置变体。项目封面、工具键和导航保留工作台的蓝色层次。
+              配色。开发时优先选用内置变体。项目封面、工具键和导航用蓝色图标和细描边提示操作。
             </p>
           </div>
         </div>
@@ -4162,8 +4149,7 @@
           <div id="ground" class="box">
             <h3>常用工具键</h3>
             <p>
-              键面使用浅色高光与底部阴影。按下时，键面向下移动 2.5
-              px。点击各键可跳到对应章节。
+              从不同方向移入，液面会从对应边缘涌入。移出时，液面沿离开的方向退去。点击跳转至对应章节。
             </p>
             <div class="toolTray">
               <div id="toolset">
@@ -4302,11 +4288,9 @@
                 </tr>
                 <tr>
                   <td data-head="对象">工具键</td>
-                  <td data-head="尺寸">13 px 圆角 · 底座下移 3 px</td>
-                  <td data-head="视觉反馈">按下后键面接近底座，松开回弹</td>
-                  <td data-head="使用位置">
-                    桌面两列，541–760 px 三列，≤540 px 两列
-                  </td>
+                  <td data-head="尺寸">胶囊圆角 · 最小高度 52 px</td>
+                  <td data-head="视觉反馈">液面经过文字和图标时切换前景色</td>
+                  <td data-head="使用位置">常用工具键，双列排列</td>
                 </tr>
               </tbody>
             </table>
@@ -4329,7 +4313,7 @@
             ><b>W</b>Workstation</span
           ><span
             >首页标识以 Arial 900 斜体 W 搭配 700 字重的英文名称。宽屏分别为 31
-            px 和 24 px。</span
+            px 和 23 px。</span
           >
         </div>
         <div class="icons" style="margin-top: 18px">
@@ -4607,6 +4591,14 @@
                 <td data-head="效果">内容淡入并轻微放大，退出时反向播放</td>
               </tr>
               <tr>
+                <td data-head="交互">工具键液面</td>
+                <td data-head="时长">移入 500 ms，移出 440 ms</td>
+                <td data-head="缓动或范围">四边感应，平滑加速和减速</td>
+                <td data-head="效果">
+                  液面和水滴限制在键面内，快速移出时从当前位置回退。键盘聚焦或减少动态效果时直接切换。
+                </td>
+              </tr>
+              <tr>
                 <td data-head="交互">最近使用筛选</td>
                 <td data-head="时长">230 ms</td>
                 <td data-head="缓动或范围">--motion</td>
@@ -4689,12 +4681,13 @@
                 >　矢量路径、主题过渡和内置示例内容。
               </li>
               <li>
-                本文件为独立静态快照。卡片和工具键复用项目样式，表单与弹窗用原生
+                本文件为独立静态快照。卡片复用项目样式，工具键在此演示液面填充，表单与弹窗用原生
                 HTML
-                模拟。右侧封面改为规范页内导航。「雪山与海」配色仅用于本规范页。文字对比度按当前主题的文字和阅读纸面计算。
+                模拟。右侧封面改为规范页内导航。「白色磨砂玻璃」配色仅用于本规范页。文字对比度按当前主题的文字和阅读纸面计算。
               </li>
               <li>
-                导出的 CSS 包含「雪山与海」颜色、卡片渐变和 Neutral 基础变量。将
+                导出的 CSS 包含颜色、玻璃渐变、模糊和阴影参数，以及 Neutral
+                基础变量。将
                 <code>dark</code>
                 类加到根元素可启用暗黑配色。预览不读取工作台个人内容，也不改写工作台设置。
               </li>
@@ -4850,7 +4843,7 @@
             )),
       )
       function luminance(hex) {
-        const h = hex.slice(1)
+        const h = hex.slice(1, 7)
         return (
           h.length === 3 ? h.split('').map((c) => c + c) : h.match(/../g)
         ).reduce((s, c, i) => {
@@ -4949,6 +4942,116 @@
       })
       reduced.addEventListener('change', refresh)
       setTheme('system')
+      // Map the wave from local (along edge, depth) coordinates onto any side.
+      function wavePath(side, width, height, level, rear) {
+        const vertical = side === 'top' || side === 'bottom'
+        const span = vertical ? width : height
+        const depth = vertical ? height : width
+        const phase = level * Math.PI
+        const amplitude = Math.sin(phase) * Math.min(depth * 0.12, 10)
+        const point = (u, v) => {
+          const x = vertical ? u : side === 'left' ? v : width - v
+          const y = vertical ? (side === 'top' ? v : height - v) : u
+          return x.toFixed(2) + ' ' + y.toFixed(2)
+        }
+        const surface = (t) => {
+          const a = t * Math.PI * 2
+          const ripple = rear
+            ? 0.7 + Math.sin(a + phase * 2)
+            : Math.sin(a * 1.35 - phase * 2) + 0.35 * Math.cos(a * 2.5 + phase)
+          return level * depth + ripple * amplitude
+        }
+        let path = 'M' + point(0, -1)
+        for (let i = 0; i <= 40; i++) {
+          const t = i / 40
+          path += 'L' + point(t * span, surface(t))
+        }
+        path += 'L' + point(span, -1) + 'Z'
+        // A few small drops lift from the leading edge, then merge into it.
+        if (!rear && level < 0.58) {
+          const lift = Math.sin(phase / 0.58)
+          for (const [t, size] of [
+            [0.32, 1.6],
+            [0.46, 2.4],
+            [0.63, 1.2],
+          ]) {
+            const r = size * lift
+            const start = point(t * span, surface(t) + lift * (4 + size * 2))
+            const arc = 'a' + r + ' ' + r + ' 0 1 0 '
+            path += 'M' + start + arc + 2 * r + ' 0' + arc + -2 * r + ' 0Z'
+          }
+        }
+        return 'path("' + path + '")'
+      }
+      function setupToolKey(key) {
+        const fill = document.createElement('span')
+        fill.className = 'liquid'
+        fill.setAttribute('aria-hidden', 'true')
+        for (const node of key.childNodes) fill.append(node.cloneNode(true))
+        key.prepend(fill)
+
+        let level = 0,
+          side = 'bottom',
+          frame = 0
+        function paint(event) {
+          cancelAnimationFrame(frame)
+          const entering = event.type === 'pointerenter'
+          const target = entering ? 1 : 0
+          key.toggleAttribute('data-filled', entering)
+          function settle() {
+            level = target
+            key.style.removeProperty('--crest')
+            fill.style.removeProperty('clip-path')
+          }
+          if (
+            reduced.matches ||
+            level === target ||
+            !CSS.supports('clip-path', 'path("M0 0H1V1Z")')
+          ) {
+            settle()
+            return
+          }
+          const box = key.getBoundingClientRect()
+          const width = key.clientWidth,
+            height = key.clientHeight
+          // Reverse in place on quick crossings, avoiding a jump to another edge.
+          if (level === 0 || level === 1) {
+            const edges = {
+              top: event.clientY - box.top,
+              bottom: box.bottom - event.clientY,
+              left: event.clientX - box.left,
+              right: box.right - event.clientX,
+            }
+            side = Object.keys(edges).sort((a, b) => edges[a] - edges[b])[0]
+          }
+          const start = performance.now()
+          const from = level
+          const duration = (entering ? 500 : 440) * Math.abs(target - from)
+          function tick(now) {
+            const t = Math.max(0, (now - start) / duration)
+            if (t >= 1 || reduced.matches) {
+              settle()
+              return
+            }
+            level = from + (target - from) * t * t * (3 - 2 * t)
+            key.style.setProperty(
+              '--crest',
+              wavePath(side, width, height, level, true),
+            )
+            fill.style.clipPath = wavePath(side, width, height, level, false)
+            frame = requestAnimationFrame(tick)
+          }
+          tick(start)
+        }
+        key.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'touch') paint(e)
+        })
+        key.addEventListener('pointerleave', (e) => {
+          if (e.pointerType !== 'touch') paint(e)
+        })
+      }
+      $$('#toolset .launchTool').forEach(setupToolKey)
+
       let number = 0
       $('#another').onclick = () => {
         number = (number + 5) % questions.length

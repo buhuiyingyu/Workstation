@@ -6,8 +6,6 @@ import { Workspace, useWorkspaceState } from './workspace'
 import '../styles/globals.css'
 import '../styles/base.css'
 import '../styles/home.css'
-import '../styles/cards.css'
-import '../styles/tools.css'
 
 function Notice({ text }: { text: string }) {
   const ref = useRef<HTMLDivElement>(null)

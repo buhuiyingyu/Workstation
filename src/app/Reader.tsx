@@ -78,13 +78,13 @@ function Entries() {
 }
 function TextTools({ item }: { item: Entry }) {
   const { countText, setCountText, raw, setRaw } = useWorkspace()
-  const [result, setResult] = useState('')
+  const [error, setError] = useState('')
   function format() {
     try {
       setRaw(JSON.stringify(JSON.parse(raw), null, 2))
-      setResult('已格式化')
+      setError('')
     } catch {
-      setResult('JSON 格式有误，请检查引号、逗号和括号。')
+      setError('JSON 格式有误，请检查引号、逗号和括号。')
     }
   }
   return (
@@ -116,14 +116,12 @@ function TextTools({ item }: { item: Entry }) {
             value={raw}
             onChange={(e) => {
               setRaw(e.target.value)
-              setResult('')
+              setError('')
             }}
           />
           <div className="between">
             <Button onClick={format}>格式化</Button>
-            <span id="result" role="status">
-              {result}
-            </span>
+            {error && <span role="alert">{error}</span>}
           </div>
         </>
       )}
@@ -201,24 +199,15 @@ export default function Reader({ listing }: { listing: boolean }) {
         <aside>
           <div className="header">
             <Brand />
-            <div className="tools">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => show('search')}
-              >
-                <Icon name="search" />
-                搜索
-                <kbd className="min-[821px]:max-[1050px]:hidden max-[440px]:hidden">
-                  Ctrl K
-                </kbd>
-              </Button>
-              <Square
-                label="设置"
-                icon="setting"
-                onClick={() => show('settings')}
-              />
-            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              aria-keyshortcuts="Control+k Meta+k"
+              onClick={() => show('search')}
+            >
+              <Icon name="search" />
+              搜索
+            </Button>
           </div>
           <div id="left" key={page}>
             <div className="between topline">
@@ -248,9 +237,6 @@ export default function Reader({ listing }: { listing: boolean }) {
             <Button variant="ghost" size="sm" onClick={() => show('quick')}>
               <Icon name="note" />
               随手记
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => show('settings')}>
-              设置
             </Button>
           </div>
         </aside>

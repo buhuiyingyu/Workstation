@@ -1,199 +1,185 @@
-import { Button } from '@/components/ui/button'
-import { articles, clock, quiz, type Entry } from './model'
-import { Brand, Icon, Open, Square, ThemeToggle } from './Shared'
+import { useEffect, useRef } from 'react'
+import { articles, clock, quiz } from './model'
+import { Icon, Open } from './Shared'
 import { useWorkspace } from './workspace'
-import Recent from './Recent'
 import FrequentTools from './FrequentTools'
+import { mountMeadow } from './meadow'
+import { useCardBoard } from './useCardBoard'
+
+function Meadow() {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    if (canvas.current) return mountMeadow(canvas.current)
+  }, [])
+  return <canvas ref={canvas} id="landscape" aria-hidden="true" />
+}
+
+function Header() {
+  const { show, changeTheme, isDark } = useWorkspace()
+  const themeLabel = isDark ? '切换到浅色模式' : '切换到暗黑模式'
+  return (
+    <header>
+      <div className="wordmark">
+        <b aria-hidden="true">W</b>Workstation
+      </div>
+      <button
+        id="finder"
+        aria-label="搜索项目、工具和内容"
+        aria-keyshortcuts="Control+k Meta+k"
+        onClick={() => show('search')}
+      >
+        <Icon name="search" />
+        <span>搜索</span>
+      </button>
+      <button aria-label="新建随手记" onClick={() => show('quick')}>
+        <Icon name="note" />
+        <span>随手记</span>
+      </button>
+      <button
+        aria-label={themeLabel}
+        title={themeLabel}
+        onClick={(e) => changeTheme(isDark ? 'light' : 'dark', e.currentTarget)}
+      >
+        <Icon name={isDark ? 'sun' : 'moon'} />
+      </button>
+    </header>
+  )
+}
 
 function Practice() {
-  const { question, setQuestion } = useWorkspace()
+  const { question, setQuestion, go } = useWorkspace()
   const q = quiz[question]
   const [tag, topic] = q.description.split(' · ')
   return (
-    <div className="practice">
-      <Open className="space lead" item={q} reveal>
-        <span className="coverTitle">面试笔记</span>
-        <span className="dialogues" aria-hidden="true">
-          <span className="replyBall" />
-          <span className="askBall">
-            <i />
-            <i />
-            <i />
-          </span>
-        </span>
-        <span id="questionTopic">
-          <span>{tag} · </span>
+    <div className="inside">
+      <button className="title" onClick={() => go('interview', q)}>
+        <Icon name="interview" />
+        面试笔记
+        <Icon name="arrow" />
+      </button>
+      <div className="details">
+        <div className="caption">
+          {tag}
+          <i />
           {topic}
-        </span>
-        <span className="question enter" key={q.id} aria-live="polite">
+        </div>
+        <p id="prompt" aria-live="polite">
           {q.name}
-        </span>
-        <span className="readLink">
+        </p>
+      </div>
+      <div className="steps">
+        <button id="viewAnswer" onClick={() => go('interview', q, true)}>
           查看思路
           <Icon name="arrow" />
+        </button>
+        <span className="extra" id="number">
+          {question + 1} / {quiz.length}
         </span>
-      </Open>
-      <button
-        className="control"
-        id="another"
-        onClick={() => setQuestion((question + 1) % quiz.length)}
-      >
-        <Icon name="shuffle" />
-        换一题
-      </button>
+        <button
+          id="another"
+          onClick={() => setQuestion((question + 1) % quiz.length)}
+        >
+          <Icon name="shuffle" />
+          换一题
+        </button>
+      </div>
     </div>
   )
 }
+
 function LibraryCard() {
-  const { savedNotes } = useWorkspace()
+  const { savedNotes, show, go } = useWorkspace()
   const note = savedNotes[0]
   const item = note || articles[1]
   const excerpt = note
     ? note.body?.split('\n').slice(1).join(' ').trim() || clock(note.created!)
     : item.body
   return (
-    <Open className="space libraryCard" item={item}>
-      <span className="coverTitle">知识库</span>
-      <span className="coverGo">
+    <div className="inside">
+      <button className="title" onClick={() => go('library')}>
+        <Icon name="book" />
+        知识库
         <Icon name="arrow" />
-      </span>
-      <span className="coverDesc">随手记与文档</span>
-      <span className="notices">
-        <span className="leaf leafBlue" />
-        <span className="leaf leafIce" />
-        <span className="leaf leafFront">
-          <span className="ribbon" aria-hidden="true" />
-          <span className="leafHeading">
-            <Icon name={note ? 'note' : 'file'} />
-            {note ? '随手记' : '文档'}
-          </span>
-          <span className="leafTitle">{item.name}</span>
-          <span className="leafText">
-            {excerpt?.replace(/\s+/g, ' ').slice(0, 90)}
-          </span>
-        </span>
-      </span>
-    </Open>
+      </button>
+      <div className="details">
+        <div className="caption">
+          <Icon name={note ? 'note' : 'file'} />
+          {note ? '最新随手记' : '推荐阅读'}
+        </div>
+        <p id="noteName">{item.name}</p>
+        <p className="extra" id="excerpt">
+          {excerpt?.replace(/\s+/g, ' ').slice(0, 90)}
+        </p>
+      </div>
+      <div className="steps extra">
+        <Open item={item} className="action">
+          继续阅读
+          <Icon name="arrow" />
+        </Open>
+        <button onClick={() => show('quick')}>
+          <Icon name="note" />
+          随手记
+        </button>
+      </div>
+    </div>
   )
 }
-function LinkCard({ item, index }: { item: Entry; index: number }) {
-  const style = ['lab', 'work'][index] || 'extra'
-  return (
-    <Open className={'space webCard ' + style} item={item}>
-      <span className="coverTitle">
-        {item.name}
-        <Icon name="out" />
-      </span>
-      <span className="coverDesc">{item.description}</span>
-      {index === 0 ? (
-        <span className="samples" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-          <b />
-        </span>
-      ) : index === 1 ? (
-        <span className="keymodel" aria-hidden="true">
-          <span className="socket">
-            <span className="keystem">
-              <span className="keytop">&lt;/&gt;</span>
-            </span>
-          </span>
-        </span>
-      ) : (
-        <span className="initial" aria-hidden="true">
-          {Array.from(item.name)[0]?.toUpperCase()}
-        </span>
-      )}
-    </Open>
-  )
-}
+
 export default function Home() {
-  const { links, show, failed } = useWorkspace()
-  const cards = links.map((item, index) => (
-    <LinkCard item={item} index={index} key={item.id} />
-  ))
+  const { links, failed, go, panel } = useWorkspace()
+  const { board, card } = useCardBoard(Boolean(panel))
+  const lab = links[0]
   return (
     <div id="launch">
-      <div id="blue">
-        <header>
-          <Brand />
-          <button
-            className="control"
-            id="finder"
-            aria-label="搜索项目、工具和内容"
-            onClick={() => show('search')}
-          >
-            <Icon name="search" />
-            搜索项目、工具和内容<kbd>Ctrl K</kbd>
-          </button>
-          <div className="tools">
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-label="新建随手记"
-              onClick={() => show('quick')}
-            >
-              <Icon name="note" />
-              <span className="max-[760px]:hidden">随手记</span>
-            </Button>
-            <ThemeToggle />
-            <Square
-              label="设置"
-              icon="setting"
-              onClick={() => show('settings')}
-            />
+      <Meadow />
+      <div className="shell">
+        <Header />
+        {failed && (
+          <div className="warn" role="alert">
+            读取本机数据失败。请检查存储权限并复制未保存的内容。
+            <button onClick={() => location.reload()}>重新加载</button>
           </div>
-        </header>
-        <div className="opening inner">
-          <section id="shelf">
-            {failed && (
-              <div className="warn" role="alert">
-                读取本机数据失败。请检查存储权限并复制未保存的内容。
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => location.reload()}
-                >
-                  重新加载
-                </Button>
-              </div>
-            )}
-            <div className="secHead">
-              <h1>项目空间</h1>
-              <div className="inlineRow">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  data-do="addProject"
-                  onClick={() => show('addProject')}
-                >
-                  <Icon name="plus" />
-                  添加项目
-                </Button>
-                <Square
-                  label="管理项目"
-                  icon="dots"
-                  onClick={() => show('organize')}
-                />
-              </div>
-            </div>
-            <div id="projectIndex">
+        )}
+        <div role="main" id="board" aria-label="工作台入口" {...board}>
+          <div className="stack" id="reading">
+            <section {...card('practice')}>
               <Practice />
+            </section>
+            <section {...card('library')}>
               <LibraryCard />
-              {cards.slice(0, 2)}
-              {cards.length > 2 && (
-                <div className="otherProjects">{cards.slice(2)}</div>
-              )}
-            </div>
-          </section>
-        </div>
-      </div>
-      <div id="ground">
-        <div className="inner">
-          <Recent />
-          <FrequentTools />
+            </section>
+          </div>
+          <div className="stack" id="shortcuts">
+            <section {...card('sites')}>
+              <div className="inside">
+                <button className="title" onClick={() => go('resource')}>
+                  <Icon name="globe" />
+                  常用网站
+                  <Icon name="arrow" />
+                </button>
+                <FrequentTools sites />
+              </div>
+            </section>
+            <section {...card('tools')}>
+              <div className="inside">
+                <button className="title" onClick={() => go('toolbox')}>
+                  <Icon name="tool" />
+                  常用工具
+                  <Icon name="arrow" />
+                </button>
+                <FrequentTools />
+              </div>
+            </section>
+            <section {...card('lab')}>
+              <div className="inside">
+                <Open className="title" item={lab}>
+                  <Icon name="swatch" />
+                  {lab.name}
+                  <Icon name="out" />
+                </Open>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </div>

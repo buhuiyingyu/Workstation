@@ -88,18 +88,16 @@ export function useTheme(notify: (text: string) => void) {
     }
   }, [])
 
-  function changeTheme(next: Theme, origin: HTMLElement) {
+  function changeTheme(next: 'light' | 'dark', origin: HTMLElement) {
     apply(next, origin)
     try {
-      if (next === 'system') localStorage.removeItem(themeKey)
-      else localStorage.setItem(themeKey, next)
+      localStorage.setItem(themeKey, next)
     } catch {
       notify('主题已切换，浏览器无法保存此偏好。')
     }
   }
 
   return {
-    theme,
     changeTheme,
     isDark: theme === 'system' ? systemDark : theme === 'dark',
   }

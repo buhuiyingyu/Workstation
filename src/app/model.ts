@@ -3,8 +3,6 @@ import type { IconName } from './icons'
 
 export type Page = (typeof pages)[number][0]
 export type Panel =
-  | 'switcher'
-  | 'settings'
   | 'search'
   | 'quick'
   | 'notes'
@@ -13,7 +11,6 @@ export type Panel =
   | 'pins'
   | 'recent'
   | 'clearHistory'
-  | 'help'
   | { removeProject: string }
   | { removeNote: string }
 export type Category = '文稿' | '项目' | '工具'

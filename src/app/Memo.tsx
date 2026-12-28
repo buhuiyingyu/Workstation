@@ -44,15 +44,14 @@ export default function Memo({
           }
         }}
       />
-      <div className="between notefoot">
-        <span className="mute" role="status">
-          {text
-            ? unsaved
-              ? '未保存，请保留当前窗口'
-              : '草稿已暂存'
-            : 'Ctrl + Enter 保存'}
-        </span>
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {text && unsaved && (
+          <span className="mr-auto text-sm text-destructive" role="alert">
+            未保存，请保留当前窗口
+          </span>
+        )}
         <Button
+          aria-keyshortcuts="Control+Enter Meta+Enter"
           disabled={!text.trim()}
           onClick={() => saveNote(draftKey, source)}
         >

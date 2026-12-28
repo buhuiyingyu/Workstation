@@ -54,39 +54,32 @@ export function ThemeToggle() {
   )
 }
 export function Brand() {
-  const { show } = useWorkspace()
   return (
-    <button
-      className="control brand"
-      onClick={() => show('switcher')}
-      aria-label="Workstation 页面导航"
-    >
+    <div className="brand">
       <span className="monogram" aria-hidden="true">
         W
       </span>
       Workstation
-      <Icon name="down" />
-    </button>
+    </div>
   )
 }
 export function Open({
   item,
   className,
   children,
-  reveal = false,
   hint,
 }: {
   item: Entry
   className: string
   children: ReactNode
-  reveal?: boolean
   hint?: string
 }) {
   const { record, go, show } = useWorkspace()
   return item.url ? (
     <a
       className={`control ${className}`}
-      data-hint={hint}
+      aria-label={hint}
+      title={hint}
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
@@ -100,8 +93,7 @@ export function Open({
   ) : (
     <button
       className={`control ${className}`}
-      data-hint={hint}
-      onClick={() => go(item.page, item, reveal)}
+      onClick={() => go(item.page, item)}
     >
       {children}
     </button>
