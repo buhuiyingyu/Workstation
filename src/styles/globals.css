@@ -1,6 +1,0 @@
-/* 工作台样式入口；消费方只需 design-system/styles.css。 */
-@import '../design-system/styles.css';
-@import './studio-theme.css';
-@import './common/base.css';
-@import '../design-system/examples/examples.css';
-@custom-variant dark (&:is(.dark *));

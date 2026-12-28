@@ -1,0 +1,312 @@
+import { Fragment, useState, type CSSProperties } from 'react'
+import { pages } from './content'
+import { clock, quiz, type Entry } from './model'
+import { Brand, Icon, Open, Square } from './Shared'
+import { arrowKeys } from './keyboard'
+import { useWorkspace } from './workspace'
+import Memo from './Memo'
+
+function Directory() {
+  const { page, shelves, notify } = useWorkspace()
+  async function copy(url: string) {
+    try {
+      await navigator.clipboard.writeText(url)
+      notify('链接已复制')
+    } catch {
+      notify('无法复制，请检查剪贴板权限或手动复制链接。')
+    }
+  }
+  return (
+    <div className="directory">
+      {shelves[page].map((item) => (
+        <div className="dirrow" key={item.id}>
+          <Open item={item} className="dest">
+            <Icon name="link" />
+            <span>
+              {item.name}
+              <small>{item.description}</small>
+            </span>
+            <Icon name="out" />
+          </Open>
+          <Square
+            label={'复制链接 · ' + item.name}
+            icon="layers"
+            onClick={() => copy(item.url!)}
+          />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Entries() {
+  const { shelves, page, current, go } = useWorkspace()
+  const list = shelves[page]
+  function group(item: Entry) {
+    if (page === 'toolbox') return ''
+    return page === 'interview' && item.group === '面试笔记'
+      ? '经验复盘'
+      : item.group
+  }
+  return (
+    <div className="items" onKeyDown={(e) => arrowKeys(e, '.pick')}>
+      {list.map((item, i) => {
+        const selected = item.id === current.id
+        return (
+          <Fragment key={item.id}>
+            {group(item) && (!i || group(list[i - 1]) !== group(item)) && (
+              <div className="subhead">{group(item)}</div>
+            )}
+            <div className={'entry' + (selected ? ' sel' : '')}>
+              <Icon name={item.icon} />
+              <button
+                className="pick"
+                aria-current={selected || undefined}
+                onClick={() => go(page, item)}
+              >
+                <span>{item.name}</span>
+                <Icon name="right" />
+              </button>
+            </div>
+          </Fragment>
+        )
+      })}
+    </div>
+  )
+}
+function TextTools({ item }: { item: Entry }) {
+  const { countText, setCountText, raw, setRaw } = useWorkspace()
+  const [result, setResult] = useState('')
+  function format() {
+    try {
+      setRaw(JSON.stringify(JSON.parse(raw), null, 2))
+      setResult('已格式化')
+    } catch {
+      setResult('JSON 格式有误，请检查引号、逗号和括号。')
+    }
+  }
+  return (
+    <>
+      <h2>{item.name}</h2>
+      {item.id === 'countText' ? (
+        <>
+          <textarea
+            aria-label="统计文本"
+            placeholder="输入或粘贴文字"
+            id="txt"
+            className="bigtext"
+            value={countText}
+            onChange={(e) => setCountText(e.target.value)}
+          />
+          <p id="size" aria-live="polite">
+            {[...countText].length} 字符{'\u3000'}
+            {[...countText.replace(/\s/g, '')].length} 非空字符
+          </p>
+        </>
+      ) : (
+        <>
+          <textarea
+            aria-label="JSON 内容"
+            placeholder="粘贴 JSON"
+            id="raw"
+            className="bigtext"
+            spellCheck={false}
+            value={raw}
+            onChange={(e) => {
+              setRaw(e.target.value)
+              setResult('')
+            }}
+          />
+          <div className="between">
+            <button className="primary" onClick={format}>
+              格式化
+            </button>
+            <span id="result" role="status">
+              {result}
+            </span>
+          </div>
+        </>
+      )}
+    </>
+  )
+}
+function Article({ item }: { item: Entry }) {
+  const { expanded, setExpanded } = useWorkspace()
+  if (item.page === 'toolbox') return <TextTools item={item} />
+  const label = item.created
+    ? '随手记　·　' + clock(item.created)
+    : item.example
+      ? item.description
+      : item.group
+  return (
+    <>
+      <div className="meta">
+        <Icon name={item.icon} />
+        {label}
+      </div>
+      <h2>{item.source || item.name}</h2>
+      {item.example ? (
+        <>
+          <button
+            className="soft"
+            aria-controls="answer"
+            aria-expanded={expanded}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? '收起' : '展开'}回答思路
+            <Icon name="down" />
+          </button>
+          <div id="answer" hidden={!expanded}>
+            <h3>回答思路</h3>
+            <p>{item.body}</p>
+            <p>{item.example}</p>
+          </div>
+        </>
+      ) : (
+        <p>{item.body}</p>
+      )}
+      {!item.created && <Memo draftKey={item.id} source={item.name} />}
+    </>
+  )
+}
+export default function Reader({ listing }: { listing: boolean }) {
+  const { current, page, go, show, focus, setFocus, setDetail, question } =
+    useWorkspace()
+  const index = pages.findIndex(([id]) => id === page)
+  const [, glyph, title] = pages[index]
+  const shuffle = (
+    <button
+      className="light"
+      data-do="shuffle"
+      onClick={() => go('interview', quiz[(question + 1) % quiz.length])}
+    >
+      <Icon name="shuffle" />
+      换一题
+    </button>
+  )
+  const manage =
+    page === 'resource' ? (
+      <button className="light" onClick={() => show('pins')}>
+        自定义常用工具
+      </button>
+    ) : page === 'projects' ? (
+      <button className="light" onClick={() => show('organize')}>
+        管理项目
+      </button>
+    ) : null
+  return (
+    <>
+      <div id="suite">
+        <aside>
+          <div className="header">
+            <Brand />
+            <div className="tools">
+              <button className="search" onClick={() => show('search')}>
+                <Icon name="search" />
+                搜索<kbd>Ctrl K</kbd>
+              </button>
+              <Square
+                label="设置"
+                icon="setting"
+                onClick={() => show('settings')}
+              />
+            </div>
+          </div>
+          <div id="left" key={page}>
+            <div className="between topline">
+              <h1>{title}</h1>
+              <div className="tools">
+                {manage}
+                {page === 'interview' && shuffle}
+                {page === 'library' && (
+                  <button className="light" onClick={() => show('notes')}>
+                    <Icon name="history" />
+                    笔记历史
+                  </button>
+                )}
+              </div>
+            </div>
+            {listing ? <Directory /> : <Entries />}
+          </div>
+          <div className="asidefoot">
+            <button className="light" onClick={() => show('recent')}>
+              <Icon name="history" />
+              最近使用
+            </button>
+            <button className="light" onClick={() => show('quick')}>
+              <Icon name="note" />
+              随手记
+            </button>
+            <button className="light" onClick={() => show('settings')}>
+              设置
+            </button>
+          </div>
+        </aside>
+        <main aria-label="内容区">
+          <div className="bar">
+            <div className="flex crumb">
+              <Square
+                className="back"
+                label="返回列表"
+                icon="back"
+                onClick={() => setDetail(false)}
+              />
+              <Icon name={glyph} />
+              <span>{title}</span>
+            </div>
+            <div className="tools">
+              {manage}
+              {current.example && shuffle}
+              {current.created && (
+                <button
+                  className="light"
+                  onClick={() => show({ removeNote: current.id })}
+                >
+                  删除笔记
+                </button>
+              )}
+              {!listing && (
+                <Square
+                  className="enlarge"
+                  label={focus ? '退出专注' : '专注阅读'}
+                  icon={focus ? 'shrink' : 'focus'}
+                  onClick={() => setFocus(!focus)}
+                />
+              )}
+            </div>
+          </div>
+          <div id="paper" tabIndex={-1} key={current.id}>
+            <article className="read">
+              {listing ? (
+                <>
+                  <h2>{title}</h2>
+                  <Directory />
+                </>
+              ) : (
+                <Article item={current} />
+              )}
+            </article>
+          </div>
+        </main>
+      </div>
+      <nav aria-label="主导航">
+        <div
+          id="dock"
+          className="dock"
+          style={{ '--pos': index } as CSSProperties}
+        >
+          {pages.map(([id, icon, label]) => (
+            <button
+              key={id}
+              aria-current={id === page ? 'page' : undefined}
+              onClick={() => go(id)}
+            >
+              <Icon name={icon} />
+              {label}
+            </button>
+          ))}
+        </div>
+      </nav>
+    </>
+  )
+}

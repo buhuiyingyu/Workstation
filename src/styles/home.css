@@ -1,0 +1,555 @@
+:root {
+  --ocean: #165e9b;
+  --mist: #ddf0ff;
+  --width: min(1112px, 88%);
+  --hairline: #1e578624;
+}
+body:has(#launch) {
+  background: white;
+  color: #143351;
+}
+#launch {
+  display: block;
+  min-height: 100dvh;
+}
+#blue {
+  background: linear-gradient(108deg, #f1f9ff 1%, #e4f3ff 50%, #c9e8ff 100%);
+  border-bottom: 1px solid #dcecf8;
+}
+#launch header,
+.inner {
+  width: var(--width);
+  margin-inline: auto;
+}
+#launch header {
+  padding-block: 24px;
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 370px) 1fr;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+#launch .brand {
+  justify-self: start;
+  font-size: 23px;
+  letter-spacing: -1.1px;
+  gap: 10px;
+}
+#launch .brand:hover {
+  background: transparent;
+}
+#launch .brand .i {
+  width: 15px;
+  height: 15px;
+  margin-left: 1px;
+}
+#launch .monogram {
+  font-size: 31px;
+  color: #186eaf;
+}
+#finder {
+  display: flex;
+  justify-content: flex-start;
+  gap: 11px;
+  background: #ffffffa8;
+  border: 1px solid #fff;
+  color: #456984;
+  font-size: 14px;
+  min-height: 42px;
+  border-radius: 11px;
+  padding: 7px 13px;
+  box-shadow:
+    0 2px 6px #245e8905,
+    inset 0 1px white;
+}
+#finder:hover {
+  background: white;
+}
+#finder kbd {
+  margin-left: auto;
+  border-radius: 5px;
+  color: #456984;
+  padding: 1px 5px;
+  border: 1px solid #d4e3f1;
+  white-space: nowrap;
+}
+#launch header .tools {
+  justify-content: flex-end;
+  gap: 13px;
+  color: #264c70;
+}
+#launch header .tools .light {
+  font-size: 14px;
+  color: #214865;
+  padding: 8px 12px;
+}
+#launch header .tools button:hover {
+  background: #fff8;
+}
+#launch header .tools .i {
+  width: 19px;
+  height: 19px;
+}
+#launch header .tools .sq .i {
+  width: 21px;
+  height: 21px;
+}
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.77fr) minmax(266px, 1fr);
+  column-gap: clamp(58px, 8vw, 140px);
+  padding: clamp(32px, 4.5vh, 68px) 0 clamp(36px, 5vh, 70px);
+}
+.opening > section {
+  min-width: 0;
+}
+#launch h1,
+#launch h2 {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 0;
+  color: #153754;
+}
+#launch h1 {
+  font-size: 22px;
+}
+.secHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+}
+.secHead .light {
+  color: #305677;
+  font-size: 14px;
+  gap: 6px;
+}
+.secHead .light .i {
+  height: 17px;
+  width: 17px;
+}
+.opening .secHead button:hover {
+  background: #ffffff94;
+}
+#shelf .secHead .flex {
+  gap: 1px;
+}
+.secHead .sq .i {
+  stroke-width: 3px;
+}
+#projectIndex {
+  margin-top: 17px;
+  position: relative;
+  isolation: isolate;
+}
+.utilities {
+  display: flex;
+  flex-direction: column;
+}
+#toolset {
+  display: grid;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 17px;
+}
+.launchTool {
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  min-height: clamp(43px, 5.4vh, 56px);
+  padding: 5px 8px;
+  margin: 0 -8px;
+}
+.launchTool:hover,
+.launchTool:focus-visible {
+  background: #ffffff83;
+}
+.launchTool > .i {
+  margin-left: auto;
+  width: 15px;
+  height: 15px;
+  color: #3f6686;
+  transition: transform 0.2s var(--ease);
+}
+.launchTool:hover > .i {
+  transform: translateX(2px);
+}
+.launchTool .toolGlyph {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  color: #1e5a8d;
+}
+.toolGlyph .i {
+  stroke-width: 1.8;
+  width: 21px;
+  height: 21px;
+}
+.toolGlyph .mono {
+  font:
+    600 18px/1 'Consolas',
+    monospace;
+  letter-spacing: -0.04em;
+}
+.allTools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+  margin-top: auto;
+}
+.allTools button {
+  color: #285982;
+  font-size: 14px;
+  margin-left: -4px;
+  padding: 4px;
+}
+.allTools button .i {
+  width: 15px;
+  height: 15px;
+}
+.allTools > span {
+  height: 12px;
+  width: 1px;
+  background: #abc5db;
+}
+#ground {
+  padding-block: clamp(30px, 4.4vh, 60px) 40px;
+}
+.recentHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#sampleTag {
+  font-size: 12px;
+  color: #566e82;
+}
+#ground .secHead {
+  gap: 30px;
+}
+#filter {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-right: auto;
+  gap: 0;
+}
+#filter button {
+  font-size: 14px;
+  color: #566e80;
+  min-height: 34px;
+  min-width: 56px;
+  position: relative;
+}
+#filter button:hover {
+  background: #edf6fc;
+}
+#filter button[aria-pressed='true'] {
+  font-weight: 600;
+  color: var(--ocean);
+}
+#filter:before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 25%;
+  background: #e2f2ff;
+  border-radius: 9px;
+  transform: translateX(calc(100% * var(--num, 0)));
+  transition: transform 240ms var(--ease);
+  z-index: -1;
+}
+#trail {
+  margin-top: 19px;
+  border-top: 1px solid #e3edf6;
+}
+#trail .record {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 19% 100px 22px;
+  gap: 14px;
+  align-items: center;
+  min-height: 63px;
+  border-radius: 0;
+  border-bottom: 1px solid #e5edf5;
+  justify-content: start;
+  text-align: left;
+  position: relative;
+}
+.record:hover {
+  background: #f5faff;
+}
+.record time {
+  color: #546e86;
+  font-size: 13px;
+}
+.record time {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.record:hover .name {
+  color: #185e99;
+}
+#trail.sample .record {
+  grid-template-columns: 28px minmax(0, 1fr) 23% 22px;
+}
+#panel .row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#panel .history {
+  max-height: 46vh;
+  overflow: auto;
+}
+#panel .shortError {
+  color: #993929;
+  font-size: 13px;
+}
+#panel .row .i {
+  height: 16px;
+  width: 16px;
+}
+#launch ~ #msg {
+  bottom: 26px;
+}
+#launch .warn {
+  white-space: normal;
+}
+#trail .empty {
+  padding: 28px 0;
+}
+@media (min-width: 761px) and (max-height: 815px) {
+  #launch header {
+    padding-block: 17px;
+  }
+  .opening {
+    padding-block: 24px 29px;
+  }
+  #projectIndex,
+  #toolset {
+    margin-top: 12px;
+  }
+
+  .launchTool {
+    min-height: 39px;
+  }
+  #ground {
+    padding-top: 23px;
+  }
+  #trail {
+    margin-top: 13px;
+  }
+  #trail .record {
+    min-height: 54px;
+  }
+  .allTools {
+    padding-top: 7px;
+  }
+}
+@media (max-width: 1050px) {
+  :root {
+    --width: 91%;
+  }
+  #launch header {
+    grid-template-columns: 1fr minmax(220px, 300px) 1fr;
+    gap: 14px;
+  }
+  #launch .brand {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .opening {
+    column-gap: 6vw;
+    grid-template-columns: minmax(0, 1.67fr) minmax(226px, 1fr);
+  }
+  #launch header .tools {
+    gap: 4px;
+  }
+
+  #ground .secHead {
+    gap: 18px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --width: calc(100% - 42px);
+  }
+  #launch header {
+    display: flex;
+    padding: 17px 0;
+    gap: 4px;
+    justify-content: space-between;
+  }
+  #launch header .brand {
+    margin-right: auto;
+    gap: 7px;
+    font-size: 20px;
+  }
+  #launch header .monogram {
+    font-size: 26px;
+  }
+  #finder {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    gap: 0;
+    min-height: 38px;
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+    color: #244765;
+  }
+  #finder .i {
+    width: 20px;
+    height: 20px;
+  }
+  #finder kbd {
+    display: none;
+  }
+  #launch header .tools .light {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+  #launch header .tools .light .i {
+    width: 20px;
+    height: 20px;
+  }
+  #blue {
+    background: linear-gradient(130deg, #f3faff, #def0ff 57%, #d1ebff);
+  }
+  .opening {
+    display: block;
+    padding: 21px 0 17px;
+  }
+  #launch h1,
+  #launch h2 {
+    font-size: 19px;
+  }
+  .secHead .light {
+    font-size: 13px;
+    padding: 5px;
+  }
+  .secHead {
+    min-height: 32px;
+  }
+  #projectIndex {
+    margin-top: 10px;
+  }
+
+  .utilities {
+    margin-top: 22px;
+  }
+  #toolset {
+    margin-top: 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 6vw;
+  }
+  .launchTool {
+    gap: 9px;
+    font-size: 14px;
+    min-height: 43px;
+  }
+  .toolGlyph .i {
+    width: 18px;
+    height: 18px;
+  }
+  .launchTool > .i {
+    width: 13px;
+    height: 13px;
+  }
+  .allTools {
+    margin-top: 9px;
+    padding-top: 8px;
+  }
+  .allTools button {
+    font-size: 13px;
+  }
+  #ground {
+    padding-top: 23px;
+  }
+  #ground .secHead {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  #filter {
+    order: 3;
+    flex-basis: 100%;
+    display: flex;
+  }
+  #filter:before {
+    width: 56px;
+  }
+  #filter button {
+    font-size: 13px;
+    min-height: 32px;
+  }
+  #trail {
+    margin-top: 10px;
+  }
+  #trail .record,
+  #trail.sample .record {
+    min-height: 55px;
+    font-size: 14px;
+    grid-template-columns: 21px minmax(0, 1fr) 68px 15px;
+    gap: 9px;
+  }
+  #trail time {
+    font-size: 12px;
+  }
+}
+@media (max-width: 390px) {
+  :root {
+    --width: calc(100% - 34px);
+  }
+  #launch .brand .i {
+    display: none;
+  }
+  #launch header .brand {
+    font-size: 18px;
+  }
+  #launch header .tools {
+    gap: 0;
+  }
+
+  #trail .record,
+  #trail.sample .record {
+    gap: 7px;
+    grid-template-columns: 20px minmax(0, 1fr) 55px 13px;
+  }
+  .launchTool {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .launchTool > .i {
+    margin-left: auto;
+  }
+}
+#ground .secHead {
+  position: relative;
+}
+#ground #sampleTag {
+  font-size: 12px;
+  line-height: 20px;
+}
+#ground #sampleTag.inactive {
+  visibility: hidden;
+}
+@media (max-width: 380px) {
+  #launch .brand .i {
+    display: block;
+  }
+}
