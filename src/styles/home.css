@@ -3,7 +3,6 @@
   --change: 480ms var(--ease);
   --gap: clamp(10px, 1.1vw, 16px);
   --tint: rgba(36, 20, 28, 0.3);
-  --glass-filter: blur(6px) saturate(118%);
   --edge: rgba(255, 255, 255, 0.46);
   --shine: rgba(255, 255, 255, 0.48);
   --shadow: rgba(57, 31, 16, 0.17);
@@ -201,8 +200,7 @@
       linear-gradient(120deg, #fff1, transparent 48%, #fff1), var(--tint);
     border-radius: 24px;
     border: 1px solid var(--edge);
-    backdrop-filter: var(--glass-filter);
-    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: blur(6px) saturate(118%);
     box-shadow:
       inset 0 1px 0 var(--shine),
       inset 1px 0 2px #ffffff2e,

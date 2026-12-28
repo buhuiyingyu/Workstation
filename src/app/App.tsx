@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import Home from './Home'
+import Companion from './Companion'
 import Overlay from './Overlay'
 import Reader from './Reader'
 import { Workspace, useWorkspaceState } from './workspace'
@@ -38,6 +39,7 @@ export default function App() {
           .join(' ')}
       >
         {page === 'home' ? <Home /> : <Reader listing={listing} />}
+        <Companion night={state.isDark} noteCount={state.data.notes.length} />
         {panel && <Overlay panel={panel} />}
         <Notice text={message} />
       </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { themeBurst } from './themeBurst'
 
 type Theme = 'light' | 'dark' | 'system'
 const themeKey = 'workstation.theme'
@@ -19,14 +20,23 @@ export function useTheme(notify: (text: string) => void) {
   )
   const [systemDark, setSystemDark] = useState(darkMode.matches)
   const transition = useRef<ViewTransition | null>(null)
+  const stopBurst = useRef<(() => void) | undefined>(undefined)
 
   function apply(next: Theme, origin?: HTMLElement) {
     const root = document.documentElement
     const scheme = next === 'system' ? '' : next
+    const rect = origin?.getBoundingClientRect()
+    const x = rect ? rect.left + rect.width / 2 : 0
+    const y = rect ? rect.top + rect.height / 2 : 0
     function syncScheme() {
       root.style.colorScheme = scheme
       root.classList.toggle('dark', isDark(next))
+      // Start after capture so the outgoing theme never contains the burst.
+      if (rect && !reducedMotion.matches) {
+        stopBurst.current = themeBurst(x, y, isDark(next))
+      }
     }
+    stopBurst.current?.()
     transition.current?.skipTransition()
     transition.current = null
     setTheme(next)
@@ -40,9 +50,6 @@ export function useTheme(notify: (text: string) => void) {
       return
     }
 
-    const rect = origin.getBoundingClientRect()
-    const x = rect.left + rect.width / 2
-    const y = rect.top + rect.height / 2
     const radius = Math.hypot(
       Math.max(x, innerWidth - x),
       Math.max(y, innerHeight - y),
@@ -80,9 +87,13 @@ export function useTheme(notify: (text: string) => void) {
         root.classList.toggle('dark', darkMode.matches)
     }
     update()
+    const cancelBurst = () => stopBurst.current?.()
+    reducedMotion.addEventListener('change', cancelBurst)
     darkMode.addEventListener('change', update)
     window.addEventListener('storage', sync)
     return () => {
+      cancelBurst()
+      reducedMotion.removeEventListener('change', cancelBurst)
       darkMode.removeEventListener('change', update)
       window.removeEventListener('storage', sync)
     }
