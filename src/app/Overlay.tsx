@@ -10,7 +10,8 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { pages } from './content'
-import { builtIn, clock, parseUrl, tools, type Panel } from './model'
+import { builtIn, clock, parseUrl, type Panel } from './model'
+import { PromptEditor, RemovePrompt } from './PromptLibrary'
 import { Icon, Open } from './Shared'
 import { arrowKeys } from './keyboard'
 import Memo from './Memo'
@@ -23,7 +24,8 @@ const titles = {
   notes: '笔记历史',
   addProject: '添加项目',
   organize: '管理项目',
-  pins: '自定义常用网站和工具',
+  pins: '自定义常用网站',
+  addPrompt: '新建提示词',
   recent: '最近使用',
   clearHistory: '清空最近使用？',
 }
@@ -89,7 +91,7 @@ function AddProject() {
   )
 }
 function Pins() {
-  const { data, change, show, notify } = useWorkspace()
+  const { data, change, show, notify, shelves } = useWorkspace()
   return (
     <form
       className="grid gap-4"
@@ -98,11 +100,11 @@ function Pins() {
         const ids = new FormData(e.currentTarget).getAll('site').map(String)
         if (change({ tools: ids })) {
           show(null)
-          notify('已更新常用网站和工具')
+          notify('已更新常用网站')
         }
       }}
     >
-      {tools.map((item) => (
+      {shelves.resource.map((item) => (
         <Label key={item.id}>
           <Checkbox
             name="site"
@@ -189,7 +191,7 @@ function Search() {
         type="search"
         id="query"
         aria-label="关键词"
-        placeholder="搜索项目、工具、笔记或面试题"
+        placeholder="搜索提示词、项目、工具或笔记"
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />
@@ -222,6 +224,8 @@ function PanelBody({ panel }: { panel: Panel }) {
       return <Memo />
     case 'addProject':
       return <AddProject />
+    case 'addPrompt':
+      return <PromptEditor />
     case 'pins':
       return <Pins />
     case 'organize':
@@ -304,6 +308,10 @@ function PanelBody({ panel }: { panel: Panel }) {
         </>
       )
     default: {
+      if ('editPrompt' in panel)
+        return <PromptEditor prompt={panel.editPrompt} />
+      if ('removePrompt' in panel)
+        return <RemovePrompt prompt={panel.removePrompt} />
       const project = 'removeProject' in panel
       const id = project ? panel.removeProject : panel.removeNote
       function remove() {
@@ -349,15 +357,19 @@ export default function Overlay({ panel }: { panel: Panel }) {
   const title =
     typeof panel === 'string'
       ? titles[panel]
-      : 'removeNote' in panel
-        ? '删除这条笔记？'
-        : '移除项目入口？'
+      : 'editPrompt' in panel
+        ? '编辑提示词'
+        : 'removePrompt' in panel
+          ? '删除这条提示词？'
+          : 'removeNote' in panel
+            ? '删除这条笔记？'
+            : '移除项目入口？'
   useLayoutEffect(() => {
     const el = panelRef.current
     if (!el) return
     el.scrollTop = 0
     const target =
-      el.querySelector<HTMLElement>('#projectname,#quick,#query') ??
+      el.querySelector<HTMLElement>('#projectname,#promptName,#quick,#query') ??
       el.querySelector('button') ??
       el
     target.focus()
@@ -373,11 +385,19 @@ export default function Overlay({ panel }: { panel: Panel }) {
         aria-describedby={undefined}
         onCloseAutoFocus={(event) => {
           event.preventDefault()
+          if (document.activeElement !== document.body) return
+          if (trigger instanceof HTMLElement) trigger.focus()
           if (
             document.activeElement === document.body &&
-            trigger instanceof HTMLElement
-          )
-            trigger.focus()
+            (panel === 'addPrompt' ||
+              (typeof panel === 'object' && 'removePrompt' in panel))
+          ) {
+            document
+              .querySelector<HTMLElement>(
+                '#prompts .title, .detail #paper, .focus #paper, .workspace:not(.detail, .focus) #left .topline button',
+              )
+              ?.focus()
+          }
         }}
       >
         <DialogHeader>

@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useLayoutEffect,
   useState,
   useRef,
   type FocusEvent,
@@ -14,8 +15,27 @@ const initialCard = () => (compact.matches ? 'practice' : undefined)
 
 export function useCardBoard(blocked: boolean) {
   const [active, setActive] = useState(initialCard)
+  const boardRef = useRef<HTMLDivElement>(null)
   const delay = useRef(0)
   const touch = useRef(false)
+
+  // Tie the reveal to card changes so button wave updates cannot restart it.
+  useLayoutEffect(() => {
+    if (!active || matchMedia('(prefers-reduced-motion: reduce)').matches)
+      return
+    const extras = boardRef.current?.querySelectorAll('.expanded .extra')
+    if (!extras?.length) return
+    const animations = Array.from(extras, (el) =>
+      el.animate(
+        [
+          { opacity: 0, transform: 'translateY(6px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 260, delay: 110, easing: 'ease', fill: 'backwards' },
+      ),
+    )
+    return () => animations.forEach((animation) => animation.cancel())
+  }, [active])
 
   useEffect(() => {
     function reset() {
@@ -74,6 +94,7 @@ export function useCardBoard(blocked: boolean) {
   }
 
   const board = {
+    ref: boardRef,
     'data-active': active,
     onBlur(event: FocusEvent<HTMLElement>) {
       if (

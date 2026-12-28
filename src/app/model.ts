@@ -1,10 +1,14 @@
 import { docs, pages, projects, questions, sites } from './content'
 import type { IconName } from './icons'
+import { defaultPrompts, effects, type Prompt } from './prompts'
 
 export type Page = (typeof pages)[number][0]
 export type Panel =
   | 'search'
   | 'quick'
+  | 'addPrompt'
+  | { editPrompt: Prompt }
+  | { removePrompt: Prompt }
   | 'notes'
   | 'addProject'
   | 'organize'
@@ -25,6 +29,7 @@ export type Entry = {
   url?: string
   body?: string
   example?: string
+  prompt?: Prompt
   created?: number
   source?: string
 }
@@ -33,6 +38,7 @@ export type Project = { name: string; url: string }
 export type Visit = { id: string; when: number }
 export type Data = {
   notes: Note[]
+  prompts: Prompt[]
   projects: Project[]
   tools: string[]
   drafts: Record<string, string>
@@ -72,7 +78,7 @@ export const tools: Entry[] = [
     url,
     page: 'resource',
     category: '工具',
-    group: '常用工具',
+    group: '常用网站',
     description: new URL(url).hostname.replace(/^www\./, ''),
     icon: 'tool',
   })),
@@ -96,6 +102,19 @@ export const tools: Entry[] = [
   },
 ]
 export const builtIn = projects.map(([name, url]) => ({ name, url }))
+export function promptEntry(prompt: Prompt): Entry {
+  return {
+    id: prompt.id,
+    name: prompt.name,
+    body: prompt.body,
+    page: 'prompts',
+    group: '提示词库',
+    category: '文稿',
+    icon: 'ai',
+    description: effects[prompt.effect],
+    prompt,
+  }
+}
 export function projectEntry({ name, url }: Project): Entry {
   return {
     id: 'project:' + url,
@@ -139,8 +158,9 @@ export function parseUrl(s: string) {
 export const storageKey = 'workstation.v1'
 const initialData: Data = {
   notes: [],
+  prompts: defaultPrompts,
   projects: [],
-  tools: tools.filter((_, i) => i < 4 || i >= 6).map((t) => t.id),
+  tools: tools.slice(0, 4).map((t) => t.id),
   drafts: {},
   recent: [],
   samples: true,
@@ -150,7 +170,18 @@ export function load() {
     const stored = localStorage.getItem(storageKey)
     if (!stored) return { data: initialData, failed: false }
     const data: Data = JSON.parse(stored)
+    if (data.prompts === undefined) data.prompts = defaultPrompts
     if (
+      !data.prompts.every(
+        (p) =>
+          typeof p.id === 'string' &&
+          p.id.startsWith('prompt:') &&
+          typeof p.name === 'string' &&
+          p.name.trim() &&
+          typeof p.body === 'string' &&
+          p.body.trim() &&
+          Object.hasOwn(effects, p.effect),
+      ) ||
       !data.projects.every(
         (x) =>
           typeof x.name === 'string' &&

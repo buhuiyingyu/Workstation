@@ -7,6 +7,7 @@ import { Brand, Icon, Open, Square, ThemeToggle } from './Shared'
 import { arrowKeys } from './keyboard'
 import { useWorkspace } from './workspace'
 import Memo from './Memo'
+import { PromptDetail } from './PromptLibrary'
 
 function Directory() {
   const { page, shelves, notify } = useWorkspace()
@@ -45,13 +46,14 @@ function Entries() {
   const { shelves, page, current, go } = useWorkspace()
   const list = shelves[page]
   function group(item: Entry) {
-    if (page === 'toolbox') return ''
+    if (page === 'toolbox' || page === 'prompts') return ''
     return page === 'interview' && item.group === '面试笔记'
       ? '经验复盘'
       : item.group
   }
   return (
     <div className="items" onKeyDown={(e) => arrowKeys(e, '.pick')}>
+      {!list.length && <p className="empty min-[821px]:hidden">还没有提示词</p>}
       {list.map((item, i) => {
         const selected = item.id === current.id
         return (
@@ -131,6 +133,7 @@ function TextTools({ item }: { item: Entry }) {
 function Article({ item }: { item: Entry }) {
   const { expanded, setExpanded } = useWorkspace()
   if (item.page === 'toolbox') return <TextTools item={item} />
+  if (item.prompt) return <PromptDetail prompt={item.prompt} />
   const label = item.created
     ? '随手记　·　' + clock(item.created)
     : item.example
@@ -186,7 +189,12 @@ export default function Reader({ listing }: { listing: boolean }) {
   const manage =
     page === 'resource' ? (
       <Button variant="ghost" size="sm" onClick={() => show('pins')}>
-        自定义常用工具
+        自定义常用网站
+      </Button>
+    ) : page === 'prompts' ? (
+      <Button size="sm" onClick={() => show('addPrompt')}>
+        <Icon name="plus" />
+        新建提示词
       </Button>
     ) : page === 'projects' ? (
       <Button variant="ghost" size="sm" onClick={() => show('organize')}>
@@ -253,10 +261,10 @@ export default function Reader({ listing }: { listing: boolean }) {
               <span>{title}</span>
             </div>
             <div className="tools">
-              {manage}
-              {current.example && shuffle}
+              {(page !== 'prompts' || focus) && manage}
+              {current?.example && shuffle}
               <ThemeToggle />
-              {current.created && (
+              {current?.created && (
                 <Button
                   variant="ghost"
                   size="sm"
@@ -275,13 +283,17 @@ export default function Reader({ listing }: { listing: boolean }) {
               )}
             </div>
           </div>
-          <div id="paper" tabIndex={-1} key={current.id}>
+          <div id="paper" tabIndex={-1} key={current?.id}>
             <article className="read">
               {listing ? (
                 <>
                   <h2>{title}</h2>
                   <Directory />
                 </>
+              ) : !current ? (
+                <div className="grid justify-items-center gap-4">
+                  <h2>还没有提示词</h2>
+                </div>
               ) : (
                 <Article item={current} />
               )}
@@ -293,7 +305,7 @@ export default function Reader({ listing }: { listing: boolean }) {
         <div
           id="dock"
           className="dock"
-          style={{ '--pos': index } as CSSProperties}
+          style={{ '--pos': index, '--pages': pages.length } as CSSProperties}
         >
           {pages.map(([id, icon, label]) => (
             <button

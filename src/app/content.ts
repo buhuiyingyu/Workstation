@@ -64,6 +64,7 @@ export const pages = [
   ['projects', 'link', '项目空间'],
   ['interview', 'interview', '面试笔记'],
   ['library', 'book', '知识库'],
+  ['prompts', 'ai', '提示词库'],
   ['toolbox', 'tool', '工具箱'],
   ['resource', 'bookmark', '资源库'],
 ] as const

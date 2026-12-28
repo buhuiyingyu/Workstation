@@ -5,12 +5,14 @@ import {
   load,
   noteEntry,
   projectEntry,
+  promptEntry,
   quiz,
   storageKey,
   tools,
   visited,
 } from './model'
 import type { Data, Entry, Page, Panel } from './model'
+import type { Prompt } from './prompts'
 import { useTheme } from './theme'
 
 export function useWorkspaceState() {
@@ -31,8 +33,16 @@ export function useWorkspaceState() {
   const [raw, setRaw] = useState('')
   const [countText, setCountText] = useState('')
   const savedNotes = data.notes.map(noteEntry)
+  const prompts = data.prompts.map(promptEntry)
   const links = [...builtIn, ...data.projects].map(projectEntry)
-  const items = [...savedNotes, ...articles, ...quiz, ...tools, ...links]
+  const items = [
+    ...savedNotes,
+    ...prompts,
+    ...articles,
+    ...quiz,
+    ...tools,
+    ...links,
+  ]
   const catalog = new Map(items.map((item) => [item.id, item]))
   const isSample = !data.recent.length && data.samples
   const recents = isSample
@@ -46,6 +56,7 @@ export function useWorkspaceState() {
     projects: links,
     interview: [...quiz, ...articles.filter((a) => a.page === 'interview')],
     library: [...savedNotes, ...articles],
+    prompts,
     toolbox: tools.filter((t) => !t.url),
     resource: tools.filter((t) => t.url),
   }
@@ -99,6 +110,20 @@ export function useWorkspaceState() {
   }
   function saveDraft(key: string, text: string) {
     change({ drafts: { ...data.drafts, [key]: text } }, true)
+  }
+  function savePrompt(prompt: Prompt) {
+    if (
+      !change({
+        prompts: [prompt, ...data.prompts.filter((p) => p.id !== prompt.id)],
+        recent: visited(data.recent, prompt.id),
+      })
+    )
+      return
+    setSelected((prev) => ({ ...prev, prompts: prompt.id }))
+    setDetail(true)
+    setFilter(0)
+    show(null)
+    notify('提示词已保存')
   }
   function saveNote(key: string, source: string) {
     const text = data.drafts[key]?.trim()
@@ -173,6 +198,7 @@ export function useWorkspaceState() {
     filter,
     setFilter,
     saveNote,
+    savePrompt,
     saveDraft,
     raw,
     setRaw,
